@@ -27,7 +27,7 @@ export function getDiscountPercentage(price, oldPrice) {
 }
 
 /**
- * Devuelve la etiqueta visual de disponibilidad según el campo stock almacenado en MongoDB.
+ * Devuelve la etiqueta visual de disponibilidad según el campo stock almacenado en Dolibarr.
  */
 export function getStockBadgeInfo(stock) {
   const units = Number(stock) || 0;

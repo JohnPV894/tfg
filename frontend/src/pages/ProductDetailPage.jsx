@@ -46,6 +46,8 @@ export default function ProductDetailPage({ onDemoAction }) {
   }, [id]);
 
   useEffect(() => {
+    setVisualQty(1);
+    setActiveTab('specs');
     loadProduct();
   }, [loadProduct]);
 
@@ -53,7 +55,7 @@ export default function ProductDetailPage({ onDemoAction }) {
     return (
       <div className="detail-page">
         <div className="container">
-          <LoadingState message="Consultando ficha del producto en MongoDB..." />
+          <LoadingState message="Consultando ficha del producto en Dolibarr..." />
         </div>
       </div>
     );
@@ -64,7 +66,7 @@ export default function ProductDetailPage({ onDemoAction }) {
       <div className="detail-page">
         <div className="container">
           <ErrorState
-            message={error || 'No se pudo cargar el producto desde MongoDB.'}
+            message={error || 'No se pudo cargar el producto desde Dolibarr.'}
             onRetry={loadProduct}
           />
           <div style={{ marginTop: 18 }}>
@@ -78,6 +80,7 @@ export default function ProductDetailPage({ onDemoAction }) {
     );
   }
 
+  const description = product.description.replace('Precio sin IVA y stock de ejemplo.', '').trim();
   const discount = getDiscountPercentage(product.price, product.oldPrice);
   const stockInfo = getStockBadgeInfo(product.stock);
 
@@ -112,7 +115,7 @@ export default function ProductDetailPage({ onDemoAction }) {
                 alt={product.name}
                 onError={(e) => {
                   e.currentTarget.onerror = null;
-                  e.currentTarget.src = '/images/products/cpu-ryzen7.svg';
+                  e.currentTarget.src = '/images/products/unavailable.svg';
                 }}
               />
             </div>
@@ -134,7 +137,7 @@ export default function ProductDetailPage({ onDemoAction }) {
             </div>
 
             <h1>{product.name}</h1>
-            <p className="detail-short-desc">{product.description}</p>
+            <p className="detail-short-desc">{description}</p>
 
             {Array.isArray(product.highlights) && product.highlights.length > 0 && (
               <ul className="detail-highlights">
@@ -168,6 +171,7 @@ export default function ProductDetailPage({ onDemoAction }) {
                   <button
                     type="button"
                     onClick={() => setVisualQty((q) => Math.max(1, q - 1))}
+                    disabled={visualQty <= 1}
                     aria-label="Reducir cantidad visual"
                   >
                     <Minus size={15} />
@@ -175,7 +179,8 @@ export default function ProductDetailPage({ onDemoAction }) {
                   <span>{visualQty}</span>
                   <button
                     type="button"
-                    onClick={() => setVisualQty((q) => q + 1)}
+                    onClick={() => setVisualQty((q) => Math.min(Math.max(1, product.stock), q + 1))}
+                    disabled={product.stock <= 0 || visualQty >= product.stock}
                     aria-label="Aumentar cantidad visual"
                   >
                     <Plus size={15} />
@@ -185,6 +190,7 @@ export default function ProductDetailPage({ onDemoAction }) {
                 <button
                   type="button"
                   className="btn btn-primary detail-buy-btn"
+                  disabled={product.stock <= 0}
                   onClick={() =>
                     onDemoAction?.(
                       'Añadir al carrito (visual)',
@@ -206,7 +212,7 @@ export default function ProductDetailPage({ onDemoAction }) {
                     )
                   }
                 >
-                  Comprar ahora
+                  Consultar compra
                 </button>
               </div>
 
@@ -232,29 +238,7 @@ export default function ProductDetailPage({ onDemoAction }) {
               </div>
             </div>
 
-            <div className="detail-logistics">
-              <div className="detail-logistics__item">
-                <Truck size={18} />
-                <div>
-                  <strong>Envío urgente 24/48h</strong>
-                  <span>Gratis en pedidos superiores a 99 €</span>
-                </div>
-              </div>
-              <div className="detail-logistics__item">
-                <Store size={18} />
-                <div>
-                  <strong>Recogida en tienda Vigo</strong>
-                  <span>Disponible hoy con confirmación</span>
-                </div>
-              </div>
-              <div className="detail-logistics__item">
-                <ShieldCheck size={18} />
-                <div>
-                  <strong>Garantía oficial 3 años</strong>
-                  <span>Soporte directo con fabricante autorizado</span>
-                </div>
-              </div>
-            </div>
+            <p className="detail-demo-note">Catálogo de demostración. La compra y los envíos todavía no están disponibles.</p>
           </div>
         </div>
 
@@ -306,7 +290,7 @@ export default function ProductDetailPage({ onDemoAction }) {
                   </table>
                 ) : (
                   <p className="detail-panel-text">
-                    Este documento de MongoDB no incluye especificaciones técnicas detalladas.
+                    Este producto no incluye especificaciones técnicas adicionales.
                   </p>
                 )}
               </div>
@@ -315,7 +299,7 @@ export default function ProductDetailPage({ onDemoAction }) {
             {activeTab === 'desc' && (
               <div className="detail-panel-text">
                 <h3>{product.name}</h3>
-                <p>{product.description}</p>
+                <p>{description}</p>
               </div>
             )}
 
@@ -323,8 +307,7 @@ export default function ProductDetailPage({ onDemoAction }) {
               <div className="detail-panel-text">
                 <h3>Condiciones de envío y garantía (vista informativa)</h3>
                 <p>
-                  Todos los productos de CoreByte cuentan con garantía legal de 3 años y
-                  embalaje antiestático reforzado para componentes sensibles.
+                  Esta tienda es un proyecto académico. Las condiciones de envío, devolución y garantía comercial todavía no están configuradas.
                 </p>
               </div>
             )}

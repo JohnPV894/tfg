@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowRight, Flame, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { fetchProducts } from '../services/productService';
 import CategoryShowcase from '../components/home/CategoryShowcase';
 import BrandsStrip from '../components/home/BrandsStrip';
@@ -47,13 +47,12 @@ export default function HomePage({ onDemoAction }) {
   const featuredProducts = products.filter((item) => item.isFeatured);
 
   const visibleOffers = (offerProducts.length > 0 ? offerProducts : products).slice(0, 4);
-  const visibleFeatured = (featuredProducts.length > 0 ? featuredProducts : products).slice(
-    0,
-    8
-  );
+  const offerIds = new Set(visibleOffers.map(p => p._id));
+  const visibleFeatured = (featuredProducts.length > 0 ? featuredProducts : products).filter(p => !offerIds.has(p._id)).slice(0, 8);
 
   return (
     <div className="home-page">
+      <div className="container home-intro"><h1>Ordenadores y componentes</h1><p>Encuentra tu próximo equipo o la pieza que necesitas cambiar.</p></div>
       <CategoryShowcase />
 
       {/* Sección Ofertas */}
@@ -61,14 +60,10 @@ export default function HomePage({ onDemoAction }) {
         <div className="container">
           <div className="section-header">
             <div className="section-title-group">
-              <h2 className="section-title">Ofertas y descuentos</h2>
-              <span className="section-badge">
-                <Flame size={13} />
-                Ofertas Flash
-              </span>
+              <h2 className="section-title">{offerProducts.length ? "Ofertas" : "En el catálogo"}</h2>
             </div>
             <Link to="/catalogo" className="section-link">
-              <span>Ver todas las ofertas</span>
+              <span>Ver productos</span>
               <ArrowRight size={16} />
             </Link>
           </div>
@@ -98,11 +93,10 @@ export default function HomePage({ onDemoAction }) {
         <div className="container">
           <div className="promo-mid-banner">
             <div className="promo-mid-banner__text">
-              <span className="promo-mid-banner__eyebrow">Servicio Técnico CoreByte</span>
-              <h3>Montaje profesional, actualización de BIOS y envío asegurado en 24/48h</h3>
+              <span className="promo-mid-banner__eyebrow">Componentes</span>
+              <h3>¿Vas a ampliar tu equipo?</h3>
               <p>
-                Cada equipo sobremesa y componente pasa pruebas térmicas y de estabilidad antes
-                de salir de nuestro centro logístico.
+                Más memoria, un SSD o una nueva gráfica. Consulta las opciones del catálogo.
               </p>
             </div>
             <Link to="/catalogo" className="btn btn-accent">
@@ -113,16 +107,11 @@ export default function HomePage({ onDemoAction }) {
         </div>
       </section>
 
-      {/* Sección Productos Destacados desde MongoDB */}
-      <section className="section-block">
+      {visibleFeatured.length > 0 && <section className="section-block">
         <div className="container">
           <div className="section-header">
             <div className="section-title-group">
               <h2 className="section-title">Productos destacados</h2>
-              <span className="section-badge section-badge--cyan">
-                <Sparkles size={13} />
-                Desde MongoDB
-              </span>
             </div>
             <Link to="/catalogo" className="section-link">
               <span>Ir al catálogo completo</span>
@@ -148,9 +137,9 @@ export default function HomePage({ onDemoAction }) {
             </div>
           )}
         </div>
-      </section>
+      </section>}
 
-      <BrandsStrip />
+      <BrandsStrip products={products} />
     </div>
   );
 }

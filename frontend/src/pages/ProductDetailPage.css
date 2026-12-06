@@ -339,3 +339,5 @@
     width: 100%;
   }
 }
+
+.detail-demo-note { font-size:.84rem; line-height:1.5; color:var(--color-text-muted); padding:12px 0; border-top:1px solid var(--color-border); }

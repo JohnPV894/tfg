@@ -1,3 +1,4 @@
+import { categoryUrl } from '../../utils/catalog';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -148,7 +149,7 @@ export default function MegaMenu({ onClose, onDemoAction }) {
               <span className="mega-menu-content__eyebrow">Categoría del catálogo</span>
               <h3>{current.name}</h3>
             </div>
-            <Link to="/catalogo" className="btn btn-primary" onClick={onClose}>
+            <Link to={categoryUrl(current.name)} className="btn btn-primary" onClick={onClose}>
               Ver catálogo completo
             </Link>
           </div>
@@ -157,7 +158,7 @@ export default function MegaMenu({ onClose, onDemoAction }) {
             {current.subcategories.map((sub) => (
               <Link
                 key={sub}
-                to="/catalogo"
+                to={categoryUrl(current.name, sub)}
                 className="mega-menu-sublink"
                 onClick={onClose}
               >
@@ -167,10 +168,7 @@ export default function MegaMenu({ onClose, onDemoAction }) {
             ))}
           </div>
 
-          <div className="mega-menu-promo-strip">
-            <span className="mega-menu-promo-strip__badge">Destacado</span>
-            <span>{current.featuredPromo}</span>
-          </div>
+
         </div>
       </div>
     </div>

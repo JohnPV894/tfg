@@ -2,6 +2,7 @@ import { Star } from 'lucide-react';
 import './RatingStars.css';
 
 export default function RatingStars({ rating = 4.5, reviewsCount = 0 }) {
+  if (!reviewsCount) return <span className="rating-empty">Sin opiniones</span>;
   const rounded = Math.round(Number(rating) || 0);
 
   return (

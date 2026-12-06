@@ -1,0 +1,13 @@
+category-processor.jpg
+https://commons.wikimedia.org/wiki/File:AMD_Ryzen_7_5800X_19339.jpg
+Autor: Michael Wolf (Webseite)
+Licencia: CC BY-SA 3.0
+https://creativecommons.org/licenses/by-sa/3.0
+Cambios: reducción de tamaño y conversión a JPEG.
+
+category-ssd.jpg
+https://commons.wikimedia.org/wiki/File:1TB_2280_NVME_SSD.jpg
+Autor: User5515
+Licencia: CC0
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+Cambios: reducción de tamaño y conversión a JPEG.

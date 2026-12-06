@@ -1,54 +1,44 @@
-import mongoose from 'mongoose';
+import { readFileSync } from 'node:fs';
+import mysql from 'mysql2/promise';
 
-let connectionPromise = null;
+let pool;
 
-/**
- * Conecta con MongoDB usando la URI definida en variables de entorno.
- * No sustituye fallos con datos ficticios: propaga el estado real de la conexión.
- */
-export async function connectDB() {
-  const mongoUri = process.env.MONGO_URI;
+export function getPool() {
+  if (pool) return pool;
 
-  if (!mongoUri) {
-    throw new Error(
-      'Falta la variable de entorno MONGO_URI. Configura backend/.env antes de iniciar el servidor.'
-    );
+  const { DB_HOST, DB_PORT = '3306', DB_NAME, DB_USER, DB_PASSWORD } = process.env;
+  const port = Number(DB_PORT);
+
+  if (!DB_HOST || !DB_NAME || !DB_USER || !DB_PASSWORD) {
+    throw new Error('Configura DB_HOST, DB_NAME, DB_USER y DB_PASSWORD en backend/.env.');
+  }
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    throw new Error('DB_PORT debe ser un número de puerto válido.');
   }
 
-  if (mongoose.connection.readyState === 1) {
-    return mongoose.connection;
-  }
+  const keyFile = process.env.DB_SERVER_PUBLIC_KEY_FILE;
+  const serverPublicKey = keyFile ? readFileSync(keyFile, 'utf8') : undefined;
 
-  if (!connectionPromise) {
-    connectionPromise = mongoose
-      .connect(mongoUri, {
-        serverSelectionTimeoutMS: 8000,
-      })
-      .then((conn) => {
-        console.log(`MongoDB conectado: ${conn.connection.host}/${conn.connection.name}`);
-        return conn.connection;
-      })
-      .finally(() => {
-        connectionPromise = null;
-      });
-  }
+  pool = mysql.createPool({
+    serverPublicKey,
+    host: DB_HOST,
+    port,
+    database: DB_NAME,
+    user: DB_USER,
+    password: DB_PASSWORD,
+    charset: 'utf8mb4',
+    timezone: 'Z',
+    connectTimeout: 5000,
+    connectionLimit: 5,
+    queueLimit: 20,
+  });
 
-  return connectionPromise;
+  return pool;
 }
 
-/**
- * Garantiza que existe una conexión activa antes de ejecutar consultas.
- */
-export async function ensureDatabaseReady() {
-  if (mongoose.connection.readyState === 1) {
-    return true;
-  }
+export async function closePool() {
+  if (!pool) return;
 
-  try {
-    await connectDB();
-    return mongoose.connection.readyState === 1;
-  } catch {
-    return false;
-  }
+  await pool.end();
+  pool = undefined;
 }
-

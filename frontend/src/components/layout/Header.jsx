@@ -1,48 +1,49 @@
-import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   ChevronDown,
   Cpu,
-  Flame,
   GitCompareArrows,
   Heart,
   LayoutGrid,
-  MapPin,
   Menu,
-  Phone,
   Search,
   ShoppingCart,
   User,
   X,
 } from 'lucide-react';
+import { categoryUrl } from '../../utils/catalog';
 import MegaMenu from './MegaMenu';
 import './Header.css';
 
-const QUICK_CATEGORIES = [
-  { label: 'Todos los productos', to: '/catalogo' },
-  { label: 'Portátiles', to: '/catalogo' },
-  { label: 'Tarjetas Gráficas', to: '/catalogo' },
-  { label: 'Procesadores', to: '/catalogo' },
-  { label: 'Placas Base', to: '/catalogo' },
-  { label: 'Memoria RAM', to: '/catalogo' },
-  { label: 'Almacenamiento SSD', to: '/catalogo' },
-  { label: 'Monitores', to: '/catalogo' },
-  { label: 'Periféricos', to: '/catalogo' },
+const QUICK_CATEGORIES = [{ label: 'Todos los productos', to: '/catalogo' },
+  { label: 'Ordenadores', to: categoryUrl('Ordenadores y Portátiles') },
+  { label: 'Componentes', to: categoryUrl('Componentes para PC') },
+  { label: 'Almacenamiento', to: categoryUrl('Almacenamiento SSD y HDD') },
+  { label: 'Monitores', to: categoryUrl('Monitores y Pantallas') },
+  { label: 'Periféricos', to: categoryUrl('Periféricos y Oficina') },
+  { label: 'Redes', to: categoryUrl('Redes y Conectividad') },
 ];
 
-export default function Header({ onDemoAction }) {
+export default function Header({ onDemoAction, user }) {
   const [megaMenuOpen, setMegaMenuOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
 
+  const navigate = useNavigate();
+  const location = useLocation();
+  useEffect(() => {
+    setSearchTerm(new URLSearchParams(location.search).get('q') || '');
+    setMegaMenuOpen(false); setMobileNavOpen(false);
+  }, [location.pathname, location.search]);
+  useEffect(() => {
+    const close = e => { if(e.key === 'Escape') {setMegaMenuOpen(false);setMobileNavOpen(false);} };
+    window.addEventListener('keydown', close);
+    return () => window.removeEventListener('keydown', close);
+  }, []);
   function handleVisualSearch(event) {
     event.preventDefault();
-    onDemoAction?.(
-      'Buscador visual (sin lógica funcional)',
-      searchTerm.trim()
-        ? `La búsqueda para "${searchTerm.trim()}" es estética en esta demo. Todos los productos visibles proceden directamente de MongoDB.`
-        : 'La barra de búsqueda es exclusivamente visual en esta primera fase de diseño.'
-    );
+    navigate(searchTerm.trim() ? '/catalogo?' + new URLSearchParams({q:searchTerm.trim()}) : '/catalogo');
   }
 
   function handleVisualAction(title, message) {
@@ -51,83 +52,6 @@ export default function Header({ onDemoAction }) {
 
   return (
     <header className="site-header">
-      {/* Barra superior informativa inspirada en xcom-shop.ru */}
-      <div className="top-utility-bar">
-        <div className="container top-utility-bar__inner">
-          <div className="top-utility-bar__left">
-            <button
-              type="button"
-              className="utility-location-btn"
-              onClick={() =>
-                handleVisualAction(
-                  'Selector de zona visual',
-                  'Mostrando disponibilidad y envíos estimados para Vigo / Península (solo visual).'
-                )
-              }
-            >
-              <MapPin size={14} />
-              <span>Vigo · Envío 24/48h</span>
-            </button>
-            <nav className="top-utility-links" aria-label="Información de tienda">
-              <button
-                type="button"
-                className="utility-link-btn"
-                onClick={() =>
-                  handleVisualAction('Marcas oficiales', 'Catálogo visual de fabricantes autorizados.')
-                }
-              >
-                Marcas
-              </button>
-              <button
-                type="button"
-                className="utility-link-btn"
-                onClick={() =>
-                  handleVisualAction('Configurador PC', 'Módulo visual de configuración a medida.')
-                }
-              >
-                Configurador PC
-              </button>
-              <button
-                type="button"
-                className="utility-link-btn"
-                onClick={() =>
-                  handleVisualAction('Empresas B2B', 'Sección informativa visual para empresas y centros.')
-                }
-              >
-                Empresas
-              </button>
-              <button
-                type="button"
-                className="utility-link-btn"
-                onClick={() =>
-                  handleVisualAction('Envío y Garantía', 'Garantía oficial de 3 años y soporte técnico.')
-                }
-              >
-                Envío y Garantía
-              </button>
-            </nav>
-          </div>
-
-          <div className="top-utility-bar__right">
-            <span className="utility-schedule">Lun–Vie 09:00–20:00</span>
-            <a
-              href="#soporte"
-              className="utility-phone"
-              onClick={(e) => {
-                e.preventDefault();
-                handleVisualAction(
-                  'Atención telefónica',
-                  'Teléfono de soporte comercial visual: 900 123 456.'
-                );
-              }}
-            >
-              <Phone size={13} />
-              <span>900 123 456</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
       {/* Cabecera principal */}
       <div className="main-header">
         <div className="container main-header__inner">
@@ -135,7 +59,8 @@ export default function Header({ onDemoAction }) {
             <button
               type="button"
               className="mobile-menu-toggle"
-              aria-label="Abrir menú"
+              aria-label={mobileNavOpen ? "Cerrar menú" : "Abrir menú"}
+              aria-expanded={mobileNavOpen}
               onClick={() => setMobileNavOpen((prev) => !prev)}
             >
               {mobileNavOpen ? <X size={22} /> : <Menu size={22} />}
@@ -149,7 +74,7 @@ export default function Header({ onDemoAction }) {
                 <span className="brand-logo__name">
                   Core<span>Byte</span>
                 </span>
-                <span className="brand-logo__tagline">Hardware &amp; Tech Store</span>
+                <span className="brand-logo__tagline">Informática y componentes</span>
               </span>
             </Link>
 
@@ -172,7 +97,7 @@ export default function Header({ onDemoAction }) {
             <input
               type="search"
               className="header-search__input"
-              placeholder="Buscar ordenadores, RTX 4070, Ryzen 7, monitores..."
+              placeholder="Buscar por producto, marca o referencia"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               aria-label="Buscar productos"
@@ -197,7 +122,7 @@ export default function Header({ onDemoAction }) {
             >
               <span className="header-action-item__icon">
                 <Heart size={20} />
-                <span className="action-badge action-badge--cyan">2</span>
+                
               </span>
               <span className="header-action-item__label">Favoritos</span>
             </button>
@@ -222,13 +147,13 @@ export default function Header({ onDemoAction }) {
               <span className="header-action-item__icon">
                 <User size={20} />
               </span>
-              <span className="header-action-item__label">Acceder</span>
+              <span className="header-action-item__label">{user ? 'Mi cuenta' : 'Acceder'}</span>
             </NavLink>
 
             <NavLink to="/carrito" className="header-action-item header-action-item--cart">
               <span className="header-action-item__icon">
                 <ShoppingCart size={20} />
-                <span className="action-badge action-badge--amber">3</span>
+                
               </span>
               <span className="header-action-item__label">Carrito</span>
             </NavLink>
@@ -263,14 +188,6 @@ export default function Header({ onDemoAction }) {
             ))}
           </div>
 
-          <Link
-            to="/#ofertas"
-            className="category-nav-offer"
-            onClick={() => setMobileNavOpen(false)}
-          >
-            <Flame size={15} />
-            <span>Ofertas Flash</span>
-          </Link>
         </div>
       </nav>
     </header>

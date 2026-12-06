@@ -1,97 +1,75 @@
-import mongoose from 'mongoose';
-import Product from '../models/Product.js';
-import { ensureDatabaseReady } from '../config/db.js';
+import {
+  checkDolibarr,
+  DolibarrError,
+  getProduct,
+  getProductImage,
+  isProductId,
+  listProducts,
+} from '../services/dolibarrService.js';
 
-/**
- * Comprueba el estado de salud del backend y la conexión real con MongoDB.
- */
-export async function getHealth(_req, res) {
-  const isConnected = await ensureDatabaseReady();
-
-  if (!isConnected) {
-    return res.status(503).json({
-      ok: false,
-      database: 'disconnected',
-      message: 'La base de datos MongoDB no está disponible en este momento.',
-    });
-  }
-
-  return res.status(200).json({
-    ok: true,
-    database: 'connected',
-    name: mongoose.connection.name,
+function sendError(res, error) {
+  const known = error instanceof DolibarrError;
+  if (!known) console.error('Error inesperado al consultar Dolibarr:', error);
+  return res.status(known ? error.status : 500).json({
+    error: 'Error al consultar Dolibarr',
+    message: known ? error.message : 'Ocurrió un error al consultar el catálogo.',
   });
 }
 
-/**
- * Obtiene todos los productos almacenados en MongoDB (solo lectura).
- */
-export async function getProducts(_req, res) {
-  const isConnected = await ensureDatabaseReady();
-
-  if (!isConnected) {
-    return res.status(503).json({
-      error: 'Base de datos no disponible',
-      message:
-        'No se pudo establecer conexión con MongoDB. Verifica que el servicio esté activo y la URI configurada en backend/.env.',
-    });
-  }
-
-  try {
-    const products = await Product.find().sort({ createdAt: 1 }).lean();
-    return res.status(200).json({
-      count: products.length,
-      products,
-    });
-  } catch (error) {
-    console.error('Error al consultar productos en MongoDB:', error.message);
-    return res.status(500).json({
-      error: 'Error al obtener productos',
-      message: 'Ocurrió un error al leer la colección de productos desde MongoDB.',
-    });
-  }
-}
-
-/**
- * Obtiene un producto concreto por su ObjectId desde MongoDB (solo lectura).
- */
-export async function getProductById(req, res) {
-  const { id } = req.params;
-
-  if (!mongoose.Types.ObjectId.isValid(id)) {
-    return res.status(400).json({
-      error: 'Identificador inválido',
-      message: 'El ID de producto proporcionado no tiene un formato válido.',
-    });
-  }
-
-  const isConnected = await ensureDatabaseReady();
-
-  if (!isConnected) {
-    return res.status(503).json({
-      error: 'Base de datos no disponible',
-      message:
-        'No se pudo conectar con MongoDB para consultar el detalle del producto.',
-    });
-  }
-
-  try {
-    const product = await Product.findById(id).lean();
-
-    if (!product) {
-      return res.status(404).json({
-        error: 'Producto no encontrado',
-        message: 'No existe ningún producto en MongoDB con el identificador indicado.',
+function withProductId(handler) {
+  return async (req, res) => {
+    const { id } = req.params;
+    if (!isProductId(id)) {
+      return res.status(400).json({
+        error: 'Identificador inválido',
+        message: 'El identificador debe ser un ID numérico de producto de Dolibarr.',
       });
     }
 
-    return res.status(200).json({ product });
+    try {
+      return await handler(id, res);
+    } catch (error) {
+      return sendError(res, error);
+    }
+  };
+}
+
+export async function getHealth(_req, res) {
+  try {
+    await checkDolibarr();
+    return res.json({ ok: true, database: 'connected', name: 'dolibarr' });
   } catch (error) {
-    console.error('Error al consultar detalle de producto en MongoDB:', error.message);
-    return res.status(500).json({
-      error: 'Error al obtener el producto',
-      message: 'Ocurrió un error al consultar el producto en MongoDB.',
+    return res.status(503).json({
+      ok: false,
+      database: 'disconnected',
+      name: 'dolibarr',
+      message: error instanceof DolibarrError ? error.message : 'Falló la comprobación de Dolibarr.',
     });
   }
 }
 
+export async function getProducts(_req, res) {
+  try {
+    const products = await listProducts();
+    return res.json({ count: products.length, products });
+  } catch (error) {
+    return sendError(res, error);
+  }
+}
+
+export const getProductById = withProductId(async (id, res) => {
+  const product = await getProduct(id);
+  if (!product) {
+    return res.status(404).json({
+      error: 'Producto no encontrado',
+      message: 'No existe un producto a la venta con ese identificador.',
+    });
+  }
+  return res.json({ product });
+});
+
+export const getImage = withProductId(async (id, res) => {
+  const image = await getProductImage(id);
+  if (!image) return res.status(404).end();
+  return res.set('X-Content-Type-Options', 'nosniff').type(image.type).send(image.bytes);
+});

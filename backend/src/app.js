@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import productRoutes from './routes/productRoutes.js';
+import createAuthRoutes from './routes/authRoutes.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -20,10 +21,12 @@ const allowedOrigins = (process.env.CLIENT_ORIGIN || 'http://localhost:5173')
 app.use(
   cors({
     origin: allowedOrigins,
+    credentials: true,
   })
 );
 app.use(express.json());
 
+app.use('/api/auth', createAuthRoutes(allowedOrigins));
 app.use('/api', productRoutes);
 
 app.use('/api', (_req, res) => {

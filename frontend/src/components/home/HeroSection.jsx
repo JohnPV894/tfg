@@ -117,9 +117,9 @@ export default function HeroSection({ spotlightProduct, onDemoAction }) {
               </Link>
             ) : (
               <div className="spotlight-placeholder">
-                <h4>Oferta especial conectada a MongoDB</h4>
+                <h4>Oferta especial conectada a Dolibarr</h4>
                 <p>
-                  Cuando la colección de productos responde desde MongoDB, aquí se muestra una
+                  Cuando la colección de productos responde desde Dolibarr, aquí se muestra una
                   oferta real destacada.
                 </p>
               </div>

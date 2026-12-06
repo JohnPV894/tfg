@@ -1,19 +1,20 @@
 {
   "name": "corebyte-backend",
   "version": "1.0.0",
-  "description": "API REST en Express y MongoDB para la demo visual de tienda de informática TFG DAW",
+  "description": "API REST de CoreByte con Express, Dolibarr y MySQL",
   "main": "src/server.js",
   "type": "module",
   "scripts": {
     "start": "node src/server.js",
+    "test": "node --test",
     "dev": "node --watch src/server.js",
-    "seed": "node src/seeds/seedProducts.js"
+    "db:check": "node src/config/checkDb.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
-    "mongoose": "^8.12.1"
+    "express-rate-limit": "^8.7.5",
+    "mysql2": "^3.26.0"
   }
 }
-

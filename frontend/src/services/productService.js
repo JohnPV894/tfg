@@ -5,7 +5,7 @@ const API_BASE_URL = (import.meta.env.VITE_API_URL || '/api').replace(
 
 /**
  * Realiza una petición a la API REST del backend y lanza un error legible
- * si el servidor Express o MongoDB no responden. Nunca devuelve datos ficticios.
+ * si el servidor Express o Dolibarr no responden. Nunca devuelve datos ficticios.
  */
 async function requestJson(endpoint) {
   let response;
@@ -29,7 +29,7 @@ async function requestJson(endpoint) {
     const message =
       payload?.message ||
       payload?.error ||
-      `Error HTTP ${response.status} al consultar los productos en MongoDB.`;
+      `Error HTTP ${response.status} al consultar los productos en Dolibarr.`;
     throw new Error(message);
   }
 
@@ -47,7 +47,7 @@ export async function fetchProducts() {
 export async function fetchProductById(id) {
   const data = await requestJson(`/products/${encodeURIComponent(id)}`);
   if (!data?.product) {
-    throw new Error('No se encontró el producto solicitado en MongoDB.');
+    throw new Error('No se encontró el producto solicitado en Dolibarr.');
   }
   return data.product;
 }

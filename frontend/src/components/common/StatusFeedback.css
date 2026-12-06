@@ -20,7 +20,7 @@
 }
 
 .status-card--empty {
-  border-style: dashed;
+  border-style: solid;
   border-color: var(--color-border-strong);
 }
 

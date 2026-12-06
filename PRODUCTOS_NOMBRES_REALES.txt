@@ -1,0 +1,355 @@
+﻿CATÁLOGO CON NOMBRES COMERCIALES REALES — 30/11/2026
+87 nombres y marcas actualizados en Dolibarr.
+Referencias, precios, impuestos, existencias e imágenes conservados.
+Precios y stock siguen siendo de demostración. Las fotos son representativas.
+Las especificaciones genéricas anteriores se han sustituido por descripciones generales del tipo de producto.
+
+Respaldo: C:\Users\ramir\Desktop\CoreByte-respaldo-nombres-reales-20261130-162448
+
+DEMO-01-001 — ASUS TUF Gaming A15
+Marca: ASUS
+Fuente: https://www.asus.com/ph/laptops/for-gaming/tuf-gaming/filter?Series=TUF-Gaming
+
+DEMO-01-002 — ASUS TUF Gaming F15
+Marca: ASUS
+Fuente: https://www.asus.com/ph/laptops/for-gaming/tuf-gaming/filter?Series=TUF-Gaming
+
+DEMO-01-003 — ASUS TUF Gaming A17
+Marca: ASUS
+Fuente: https://www.asus.com/ph/laptops/for-gaming/tuf-gaming/filter?Series=TUF-Gaming
+
+DEMO-02-001 — ASUS Zenbook 14 OLED UX3402
+Marca: ASUS
+Fuente: https://www.asus.com/us/support/article/1294/
+
+DEMO-02-002 — ASUS Vivobook 15 X1504
+Marca: ASUS
+Fuente: https://www.asus.com/us/support/article/1294/
+
+DEMO-02-003 — ASUS ExpertBook B1 B1402
+Marca: ASUS
+Fuente: https://www.asus.com/us/support/article/1294/
+
+DEMO-03-001 — Dell Precision 3660 Tower
+Marca: Dell
+Fuente: https://www.dell.com/support/kbdoc/en-kg/000054430/dell-windows-as-a-service-waas-supported-products
+
+DEMO-03-002 — Dell Precision 3680 Tower
+Marca: Dell
+Fuente: https://www.dell.com/support/kbdoc/en-kg/000054430/dell-windows-as-a-service-waas-supported-products
+
+DEMO-03-003 — Dell Precision 7960 Tower
+Marca: Dell
+Fuente: https://www.dell.com/support/kbdoc/en-kg/000054430/dell-windows-as-a-service-waas-supported-products
+
+DEMO-04-001 — ASUS ExpertCenter PN42
+Marca: ASUS
+Fuente: https://www.asus.com/fr/displays-desktops/mini-pcs/pn-series/filter?SubSeries=PN-Series-Intel-System
+
+DEMO-04-002 — ASUS ExpertCenter PN64
+Marca: ASUS
+Fuente: https://www.asus.com/fr/displays-desktops/mini-pcs/pn-series/filter?SubSeries=PN-Series-Intel-System
+
+DEMO-04-003 — ASUS ExpertCenter PN65
+Marca: ASUS
+Fuente: https://www.asus.com/fr/displays-desktops/mini-pcs/pn-series/filter?SubSeries=PN-Series-Intel-System
+
+DEMO-05-001 — ASUS M3402WFA
+Marca: ASUS
+Fuente: https://www.asus.com/jp/displays-desktops/all-in-one-pcs/expertcenter-aio/filter?Category=For-Home
+
+DEMO-05-002 — ASUS M3702WFA
+Marca: ASUS
+Fuente: https://www.asus.com/jp/displays-desktops/all-in-one-pcs/expertcenter-aio/filter?Category=For-Home
+
+DEMO-05-003 — ASUS ExpertCenter E5 AiO 24 E5402
+Marca: ASUS
+Fuente: https://www.asus.com/jp/displays-desktops/all-in-one-pcs/expertcenter-aio/filter?Category=For-Home
+
+DEMO-06-001 — Dell PowerEdge T150
+Marca: Dell
+Fuente: https://i.dell.com/sites/csdocuments/Product_Docs/en/dell-emc-poweredge-tower-quick-reference-guide.pdf
+
+DEMO-06-002 — Dell PowerEdge T350
+Marca: Dell
+Fuente: https://i.dell.com/sites/csdocuments/Product_Docs/en/dell-emc-poweredge-tower-quick-reference-guide.pdf
+
+DEMO-06-003 — Dell PowerEdge T550
+Marca: Dell
+Fuente: https://i.dell.com/sites/csdocuments/Product_Docs/en/dell-emc-poweredge-tower-quick-reference-guide.pdf
+
+DEMO-07-001 — NVIDIA GeForce RTX 4060 8 GB
+Marca: NVIDIA
+Fuente: https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/
+
+DEMO-07-002 — NVIDIA GeForce RTX 4070 SUPER 12 GB
+Marca: NVIDIA
+Fuente: https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/
+
+DEMO-07-003 — NVIDIA GeForce RTX 4080 SUPER 16 GB
+Marca: NVIDIA
+Fuente: https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/
+
+DEMO-08-001 — AMD Ryzen 5 5600
+Marca: AMD
+Fuente: https://www.amd.com/content/dam/amd/en/documents/products/processors/ryzen/5000/amd-ryzen-5000-datasheet.pdf
+
+DEMO-08-002 — AMD Ryzen 7 5700X
+Marca: AMD
+Fuente: https://www.amd.com/content/dam/amd/en/documents/products/processors/ryzen/5000/amd-ryzen-5000-datasheet.pdf
+
+DEMO-08-003 — AMD Ryzen 9 5900X
+Marca: AMD
+Fuente: https://www.amd.com/content/dam/amd/en/documents/products/processors/ryzen/5000/amd-ryzen-5000-datasheet.pdf
+
+DEMO-09-001 — MSI PRO B650-P WIFI
+Marca: MSI
+Fuente: https://es.msi.com/Landing/amd-am5-x670-b650-motherboard
+
+DEMO-09-002 — MSI MAG B650M MORTAR WIFI
+Marca: MSI
+Fuente: https://es.msi.com/Landing/amd-am5-x670-b650-motherboard
+
+DEMO-09-003 — MSI MAG B650 TOMAHAWK WIFI
+Marca: MSI
+Fuente: https://es.msi.com/Landing/amd-am5-x670-b650-motherboard
+
+DEMO-10-001 — Corsair VENGEANCE LPX 16 GB DDR4
+Marca: Corsair
+Fuente: https://www.corsair.com/us/en/c/memory/ddr4-ram?filter-memory-series=vengeance-lpx
+
+DEMO-10-002 — Corsair VENGEANCE LPX 32 GB DDR4
+Marca: Corsair
+Fuente: https://www.corsair.com/us/en/c/memory/ddr4-ram?filter-memory-series=vengeance-lpx
+
+DEMO-10-003 — Corsair VENGEANCE LPX 64 GB DDR4
+Marca: Corsair
+Fuente: https://www.corsair.com/us/en/c/memory/ddr4-ram?filter-memory-series=vengeance-lpx
+
+DEMO-11-001 — Corsair RM650e
+Marca: Corsair
+Fuente: https://www.corsair.com/us/en/search?q=RM650
+
+DEMO-11-002 — Corsair RM750e
+Marca: Corsair
+Fuente: https://www.corsair.com/us/en/search?q=RM650
+
+DEMO-11-003 — Corsair RM850e
+Marca: Corsair
+Fuente: https://www.corsair.com/us/en/search?q=RM650
+
+DEMO-12-001 — Corsair 4000D AIRFLOW
+Marca: Corsair
+Fuente: https://www.corsair.com/uk/en/explorer/diy-builder/cases/corsair-4000-5000-and-7000-series-pc-cases/
+
+DEMO-12-002 — Corsair 5000D AIRFLOW
+Marca: Corsair
+Fuente: https://www.corsair.com/uk/en/explorer/diy-builder/cases/corsair-4000-5000-and-7000-series-pc-cases/
+
+DEMO-12-003 — Corsair 7000D AIRFLOW
+Marca: Corsair
+Fuente: https://www.corsair.com/uk/en/explorer/diy-builder/cases/corsair-4000-5000-and-7000-series-pc-cases/
+
+DEMO-13-001 — Samsung 980 PRO 500 GB
+Marca: Samsung
+Fuente: https://www.samsung.com/us/memory-storage/ssd/
+
+DEMO-13-002 — Samsung 990 PRO 1 TB
+Marca: Samsung
+Fuente: https://www.samsung.com/us/memory-storage/ssd/
+
+DEMO-13-003 — Samsung 990 PRO 2 TB
+Marca: Samsung
+Fuente: https://www.samsung.com/us/memory-storage/ssd/
+
+DEMO-14-001 — Samsung 870 EVO 500 GB
+Marca: Samsung
+Fuente: https://www.samsung.com/us/memory-storage/ssd/
+
+DEMO-14-002 — Samsung 870 EVO 1 TB
+Marca: Samsung
+Fuente: https://www.samsung.com/us/memory-storage/ssd/
+
+DEMO-14-003 — Samsung 870 EVO 2 TB
+Marca: Samsung
+Fuente: https://www.samsung.com/us/memory-storage/ssd/
+
+DEMO-15-001 — WD Red Plus 4 TB
+Marca: Western Digital
+Fuente: https://studio.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-plus-hdd/data-sheet-western-digital-wd-red-plus-hdd.pdf
+
+DEMO-15-002 — WD Red Plus 8 TB
+Marca: Western Digital
+Fuente: https://studio.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-plus-hdd/data-sheet-western-digital-wd-red-plus-hdd.pdf
+
+DEMO-15-003 — WD Red Plus 12 TB
+Marca: Western Digital
+Fuente: https://studio.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-plus-hdd/data-sheet-western-digital-wd-red-plus-hdd.pdf
+
+DEMO-16-001 — Samsung Portable SSD T7 1 TB
+Marca: Samsung
+Fuente: https://www.samsung.com/us/support/answer/ANS10002047/
+
+DEMO-16-002 — Samsung Portable SSD T7 Shield 1 TB
+Marca: Samsung
+Fuente: https://www.samsung.com/us/support/answer/ANS10002047/
+
+DEMO-16-003 — Samsung Portable SSD T9 2 TB
+Marca: Samsung
+Fuente: https://www.samsung.com/us/support/answer/ANS10002047/
+
+DEMO-17-001 — ASUS TUF Gaming VG249Q1A
+Marca: ASUS
+Fuente: https://www.asus.com/ro/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27aq1a/techspec/
+
+DEMO-17-002 — ASUS TUF Gaming VG27AQ1A
+Marca: ASUS
+Fuente: https://www.asus.com/ro/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27aq1a/techspec/
+
+DEMO-17-003 — ASUS TUF Gaming VG259QM
+Marca: ASUS
+Fuente: https://www.asus.com/ro/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27aq1a/techspec/
+
+DEMO-18-001 — LG 27UL500-W
+Marca: LG
+Fuente: https://www.lg.com/us/monitors/lg-27ul500-w-4k-uhd-led-monitor
+
+DEMO-18-002 — LG 27UP850-W
+Marca: LG
+Fuente: https://www.lg.com/us/monitors/lg-27ul500-w-4k-uhd-led-monitor
+
+DEMO-18-003 — LG 32UN650-W
+Marca: LG
+Fuente: https://www.lg.com/us/monitors/lg-27ul500-w-4k-uhd-led-monitor
+
+DEMO-19-001 — LG UltraWide 34WP65C-B
+Marca: LG
+Fuente: https://www.lg.com/us/monitors/lg-34gn850-b-gaming-monitor
+
+DEMO-19-002 — LG UltraGear 34GN850-B
+Marca: LG
+Fuente: https://www.lg.com/us/monitors/lg-34gn850-b-gaming-monitor
+
+DEMO-19-003 — LG UltraGear 34GP63A-B
+Marca: LG
+Fuente: https://www.lg.com/us/monitors/lg-34gn850-b-gaming-monitor
+
+DEMO-20-001 — Ergotron LX Desk Monitor Arm
+Marca: Ergotron
+Fuente: https://www.ergotron.com/en-us/products/mounts/desk-mounts
+
+DEMO-20-002 — Ergotron LX Dual Side-by-Side Arm
+Marca: Ergotron
+Fuente: https://www.ergotron.com/en-us/products/mounts/desk-mounts
+
+DEMO-20-003 — Ergotron HX Desk Monitor Arm
+Marca: Ergotron
+Fuente: https://www.ergotron.com/en-us/products/mounts/desk-mounts
+
+DEMO-21-001 — Logitech G413 TKL SE
+Marca: Logitech
+Fuente: https://www.logitechg.com/es-es/shop/c/gaming-keyboards
+
+DEMO-21-002 — Logitech G515 LIGHTSPEED TKL
+Marca: Logitech
+Fuente: https://www.logitechg.com/es-es/shop/c/gaming-keyboards
+
+DEMO-21-003 — Logitech G915 TKL
+Marca: Logitech
+Fuente: https://www.logitechg.com/es-es/shop/c/gaming-keyboards
+
+DEMO-22-001 — Logitech G PRO Wireless
+Marca: Logitech
+Fuente: https://www.logitechg.com/en-us/shop/c/gaming-mice
+
+DEMO-22-002 — Logitech G PRO X SUPERLIGHT
+Marca: Logitech
+Fuente: https://www.logitechg.com/en-us/shop/c/gaming-mice
+
+DEMO-22-003 — Logitech G PRO X SUPERLIGHT 2
+Marca: Logitech
+Fuente: https://www.logitechg.com/en-us/shop/c/gaming-mice
+
+DEMO-23-001 — Logitech G PRO X
+Marca: Logitech
+Fuente: https://www.logitechg.com/en-us/shop/c/gaming-headsets-audio
+
+DEMO-23-002 — Logitech G733 LIGHTSPEED
+Marca: Logitech
+Fuente: https://www.logitechg.com/en-us/shop/c/gaming-headsets-audio
+
+DEMO-23-003 — Logitech G435 LIGHTSPEED
+Marca: Logitech
+Fuente: https://www.logitechg.com/en-us/shop/c/gaming-headsets-audio
+
+DEMO-24-001 — Logitech BRIO 4K
+Marca: Logitech
+Fuente: https://secure.logitech.com/en-gb/discover/a/setup-webcams-and-headsets
+
+DEMO-24-002 — Logitech StreamCam
+Marca: Logitech
+Fuente: https://secure.logitech.com/en-gb/discover/a/setup-webcams-and-headsets
+
+DEMO-24-003 — Logitech C922 Pro Stream
+Marca: Logitech
+Fuente: https://secure.logitech.com/en-gb/discover/a/setup-webcams-and-headsets
+
+DEMO-25-001 — Brother DCP-L2530DW
+Marca: Brother
+Fuente: https://www.brother.es/-/media/product-downloads/devices/printers/hl/hll2310d/es/folleto-l2000-mono.pdf
+
+DEMO-25-002 — Brother DCP-L2550DN
+Marca: Brother
+Fuente: https://www.brother.es/-/media/product-downloads/devices/printers/hl/hll2310d/es/folleto-l2000-mono.pdf
+
+DEMO-25-003 — Brother MFC-L2710DW
+Marca: Brother
+Fuente: https://www.brother.es/-/media/product-downloads/devices/printers/hl/hll2310d/es/folleto-l2000-mono.pdf
+
+DEMO-26-001 — TP-Link Archer AXE75
+Marca: TP-Link
+Fuente: https://www.tp-link.com/sg/support/faq/3182/
+
+DEMO-26-002 — TP-Link Archer BE550
+Marca: TP-Link
+Fuente: https://www.tp-link.com/sg/support/faq/3182/
+
+DEMO-26-003 — TP-Link Archer BE800
+Marca: TP-Link
+Fuente: https://www.tp-link.com/sg/support/faq/3182/
+
+DEMO-27-001 — TP-Link TL-SG108E
+Marca: TP-Link
+Fuente: https://static.tp-link.com/upload/psti/Statements%20of%20PSTI%20Compliance_TP_Link%28TL-SG2008P%29.pdf
+
+DEMO-27-002 — TP-Link TL-SG108PE
+Marca: TP-Link
+Fuente: https://static.tp-link.com/upload/psti/Statements%20of%20PSTI%20Compliance_TP_Link%28TL-SG2008P%29.pdf
+
+DEMO-27-003 — TP-Link TL-SG2008P
+Marca: TP-Link
+Fuente: https://static.tp-link.com/upload/psti/Statements%20of%20PSTI%20Compliance_TP_Link%28TL-SG2008P%29.pdf
+
+DEMO-28-001 — TP-Link Deco X20
+Marca: TP-Link
+Fuente: https://static.tp-link.com/upload/manual/2024/202406/20240627/1910013097_Deco%20XE75%201.0_User%20Guide.pdf
+
+DEMO-28-002 — TP-Link Deco X50
+Marca: TP-Link
+Fuente: https://static.tp-link.com/upload/manual/2024/202406/20240627/1910013097_Deco%20XE75%201.0_User%20Guide.pdf
+
+DEMO-28-003 — TP-Link Deco XE75
+Marca: TP-Link
+Fuente: https://static.tp-link.com/upload/manual/2024/202406/20240627/1910013097_Deco%20XE75%201.0_User%20Guide.pdf
+
+DEMO-29-001 — Synology DiskStation DS223j
+Marca: Synology
+Fuente: https://www.synology.com/en-global/products/status?status=all&tab=software
+
+DEMO-29-002 — Synology DiskStation DS224+
+Marca: Synology
+Fuente: https://www.synology.com/en-global/products/status?status=all&tab=software
+
+DEMO-29-003 — Synology DiskStation DS423+
+Marca: Synology
+Fuente: https://www.synology.com/en-global/products/status?status=all&tab=software

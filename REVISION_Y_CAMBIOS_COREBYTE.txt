@@ -1,0 +1,166 @@
+﻿COREBYTE — REVISIÓN FUNCIONAL Y CAMBIOS VISUALES
+Fecha: 30 de noviembre de 2026
+Proyecto: C:/Users/ramir/Desktop/tfg - copia/tfg - copia
+Web local: http://localhost:5173
+
+OBJETIVO
+Dar a la versión conectada con Dolibarr una presentación más sencilla y coherente, con textos naturales, fotografías y menos elementos decorativos o reclamos de ejemplo. Revisar las funciones disponibles y separar claramente las operaciones reales de las demostraciones.
+
+1. TODAS LAS MODIFICACIONES VISUALES REALIZADAS EN ESTA REVISIÓN
+
+CABECERA Y NAVEGACIÓN
+01. Retirada de la barra superior con ciudad, horario, teléfono de ejemplo y accesos promocionales que recargaban la cabecera.
+02. Cambio del subtítulo de marca de “Hardware & Tech Store” a “Informática y componentes”. Se oculta en pantallas pequeñas para mantener compacta la cabecera.
+03. Retirada de los contadores fijos de favoritos (2) y carrito (3). No representaban actividad del visitante.
+04. Buscador con texto breve: “Buscar por producto, marca o referencia”.
+05. Navegación principal simplificada a las categorías reales: ordenadores, componentes, almacenamiento, monitores, periféricos y redes.
+06. Retirada del acceso duplicado de “Ofertas Flash” en la barra de navegación.
+07. Menú móvil con nombres y estado de apertura accesibles. Cierre de menús al navegar y mediante Escape.
+08. Retirada del bloque promocional y sus reclamos genéricos del megamenú.
+
+PORTADA
+09. Incorporación de un título claro, “Ordenadores y componentes”, y una sola frase introductoria. Se mantiene la portada sin el gran banner publicitario de versiones anteriores.
+10. Sustitución de los ocho iconos de categoría por fotografías de productos. Las fotos no se estiran: conservan su proporción.
+11. Nombres de categorías más cortos y eliminación de subtítulos con acumulaciones de siglas y tecnologías.
+12. Tarjetas de categoría con fondo blanco, borde discreto e imágenes más visibles. En móvil se organizan en dos columnas.
+13. Cambio de “Ofertas y descuentos / Ofertas Flash” a “En el catálogo” cuando no hay descuentos reales. Si Dolibarr proporciona descuentos, se usa el título “Ofertas”.
+14. Retirada de iconos de llama y destellos y de la etiqueta técnica “Desde Dolibarr” en los encabezados de la portada.
+15. Eliminación de productos repetidos entre el primer bloque y el de destacados. El bloque de destacados se oculta si no tiene productos que añadir.
+16. Sustitución del reclamo de montaje, pruebas térmicas y envío garantizado por un texto concreto sobre ampliar el equipo. El bloque pasa a fondo gris claro con un acento azul lateral.
+17. El bloque de marcas utiliza únicamente marcas presentes en los datos. Se oculta cuando hay menos de dos, evitando una lista ficticia de fabricantes y afirmaciones de distribuidor oficial.
+
+CATÁLOGO Y FILTROS
+18. Nuevo encabezado que muestra la categoría, subcategoría o búsqueda actual, acompañado del número de resultados y del total del catálogo.
+19. Lista de marcas y categorías obtenida de los productos disponibles, en lugar de opciones estáticas ajenas al catálogo DemoTech.
+20. Filtros desplegables en móvil para que no ocupen toda la pantalla antes de los productos; permanecen abiertos inicialmente en escritorio.
+21. Estado específico para una búsqueda sin resultados, con un botón para volver al catálogo completo.
+22. Mensaje junto a los filtros cuando el precio mínimo supera al máximo. Los botones de vista indican cuál está seleccionado.
+
+TARJETAS Y FICHAS
+23. Sustitución de las cinco estrellas vacías y el “0.0” por “Sin opiniones” cuando no hay reseñas.
+24. Imagen de sustitución neutra, “Imagen no disponible”, cuando falla una fotografía. Ya no se muestra un procesador como sustituto de cualquier producto.
+25. Retirada de los bloques de envío urgente, recogida en tienda y garantía comercial de la ficha. Se sustituyen por una nota discreta que identifica el catálogo de demostración.
+26. Eliminación, solo en la presentación de la descripción, de la frase importada “Precio sin IVA y stock de ejemplo”. El importe visible sigue siendo el precio con IVA de Dolibarr. Los registros del ERP no se han modificado.
+27. Texto de condiciones de envío y garantía ajustado al estado real del proyecto, sin promesas comerciales que todavía no están configuradas.
+28. El botón de compra rápida pasa a “Consultar compra”, con aviso de función pendiente. El selector de cantidad muestra visualmente sus límites mediante botones desactivados.
+
+ACCESO, CARRITO Y AVISOS
+29. Pantalla de acceso con el título “Tu cuenta en CoreByte” y una explicación directa de que el formulario está en desarrollo. Se retira la lista de ventajas genéricas de cuentas que todavía no existen.
+30. Incorporación de la nota “Demostración: no se guardan credenciales” y de un mensaje visible si las contraseñas del registro no coinciden.
+31. Aviso al principio del carrito que explica que sus artículos son de ejemplo y que no permite realizar pedidos.
+32. Cambio de la indicación de envío del carrito de “Gratis / 24-48h” a “Sin configurar”, y de la disponibilidad de los artículos a “Artículo de ejemplo”.
+33. Cambio del botón final del carrito a “Consultar pedido”. No se presenta una compra real como una operación completada.
+34. Recuperación de los avisos visibles, con cierre manual y desaparición automática, al pulsar funciones pendientes. La versión recibida tenía una función vacía que silenciaba esas acciones.
+35. Mensajes de carga y error redactados para el usuario. Los detalles técnicos de error se pueden desplegar sin ocupar todo el aviso.
+
+PIE Y ESTILO GENERAL
+36. Pie simplificado en tres bloques: marca, navegación e información. Retirada del teléfono, dirección y correo de ejemplo, formulario de boletín y franja de ventajas comerciales.
+37. Aviso académico visible al final: “Proyecto académico · Tienda de demostración, sin venta real”.
+38. Fondo general más neutro (#fafafa), separadores de sección más finos y uso del naranja reservado a acciones concretas. Se mantienen la paleta azul de CoreByte y los bordes pequeños que ya tenía esta versión.
+39. Indicador de foco visible para navegar con teclado y apariencia desactivada para botones que alcanzan un límite.
+40. Página de enlace inexistente con explicación y vuelta al catálogo, en lugar de mostrar silenciosamente la portada.
+41. Restauración de la posición superior al cambiar de página, para que una ficha o formulario no se abra a mitad de pantalla.
+
+2. CORRECCIONES FUNCIONALES REALIZADAS
+
+- Buscador conectado al catálogo: busca por palabras en nombre, referencia, marca, descripción, subcategoría y especificaciones disponibles. Ignora diferencias de mayúsculas y tildes.
+- Categorías del encabezado, tarjetas de portada y subcategorías del megamenú enlazan a resultados concretos.
+- Filtros por categoría/subcategoría, precio mínimo y máximo, marca, existencias y características disponibles. Las marcas seleccionadas se combinan como alternativas; las características, como condiciones simultáneas.
+- Ordenación real por precio ascendente, precio descendente y nombre. Se mantiene el orden recibido para relevancia.
+- Filtros y búsqueda guardados en la URL: se conservan al recargar y permiten volver con el navegador.
+- Botones para restablecer filtros y recuperar todos los resultados.
+- Validación del intervalo de precios; campos de acceso obligatorios, correo con formato de email, contraseña de al menos ocho caracteres y coincidencia de contraseñas en el registro de demostración.
+- El selector de cantidad de la ficha no baja de una unidad ni supera el stock informado. Se reinicia junto con la pestaña seleccionada al cambiar de producto. Esto no implementa un carrito persistente.
+- Las funciones pendientes recuperan una respuesta visible; no se simula que una compra o un registro hayan tenido éxito.
+
+La búsqueda, filtros y ordenación se calculan en el navegador sobre el catálogo leído de Dolibarr. No son todavía una búsqueda paginada en el servidor.
+
+3. RESULTADO DE LA REVISIÓN FUNCIONAL
+
+OPERATIVO Y COMPROBADO
+- Conexión con Dolibarr: correcta.
+- Lectura del catálogo: 87 productos, referencias únicas, precios y existencias válidos.
+- Imágenes: 87 de 87 descargables desde los endpoints públicos de la web.
+- Fichas: respuestas coherentes con el catálogo; IDs inválidos e inexistentes controlados.
+- Búsqueda sin tildes: “portatil” devuelve tres productos.
+- Búsqueda combinada con precio de 1000 a 1700 euros y stock: dos productos; orden descendente verificado en pantalla (1633,50 y 1089 euros).
+- Intervalo de precios invertido: muestra el error y no aplica el filtro inválido.
+- Restablecer: recupera 87 de 87 productos.
+- Categoría Redes y Conectividad con marca DemoTech: 12 resultados.
+- Categoría Monitores y Pantallas: 12 resultados.
+- Subcategoría Portátiles Gaming desde el megamenú: tres resultados, conservados al recargar.
+- Búsqueda inexistente: estado sin resultados y recuperación del catálogo.
+- Ficha: foto servida desde Dolibarr, pestaña de descripción y cambio de cantidad de una a dos unidades.
+- Menús y cierre con Escape: comprobados.
+- Formularios: foco en el email cuando está vacío; contraseñas diferentes generan error; datos de prueba válidos muestran el aviso de desarrollo y no crean cuentas.
+- Carrito de ejemplo: tres artículos y total visible de 912 euros. Sus acciones muestran aviso de demostración.
+- Enlace inexistente: página de error de navegación con salida al catálogo.
+- Diseño: revisado en escritorio de 1366 px y en móvil de 390 px, además del tamaño normal del navegador. Sin desbordamiento horizontal observado en inicio, catálogo, ficha, carrito ni acceso. Las ocho imágenes de categoría cargan.
+- Compilación del frontend: correcta.
+- Pruebas automatizadas: seis pruebas del catálogo y cinco del servicio Dolibarr, todas superadas.
+- Comprobación de integración: superada para catálogo, fichas, 87 imágenes y rutas React en desarrollo y compilación.
+
+PENDIENTE DE IMPLEMENTAR
+- Registro, inicio de sesión y persistencia de sesiones reales; recuperación de contraseña.
+- Carrito real: añadir, quitar y cambiar unidades de productos de Dolibarr y conservarlos al recargar.
+- Favoritos y comparador persistentes.
+- Pedidos, clientes y facturas creados desde la tienda en Dolibarr.
+- Pago, finalización de compra, direcciones, cálculo de envíos y cupones.
+- Configurador de PC y comprobación de compatibilidad.
+- Publicación y gestión de opiniones de clientes.
+- Atención al cliente y condiciones comerciales definitivas.
+
+Estos apartados no están terminados ni deben presentarse como funcionalidades reales en la demostración al tutor. Sus botones muestran un aviso. No se han realizado compras, creado cuentas ni escrito pedidos durante las comprobaciones.
+
+4. ALCANCE Y LÍMITES
+
+Se han revisado las funciones existentes mediante código, pruebas automáticas y recorridos representativos en un navegador. Esto no equivale a certificar un comercio electrónico listo para producción. No se han probado pagos reales, pedidos reales ni autenticación de usuarios porque esas funciones no existen todavía. Tampoco se ha hecho una auditoría exhaustiva de seguridad, carga o accesibilidad.
+
+Se conserva la integración de lectura con Dolibarr, su configuración y sus 87 productos. No se han modificado los datos del ERP. Las fotografías son representativas de productos de demostración y conservan los créditos existentes.
+
+5. ARCHIVOS DEL FRONTEND MODIFICADOS O AÑADIDOS
+- frontend/package.json
+- frontend/public/images/products/unavailable.svg
+- frontend/src/App.jsx
+- frontend/src/components/common/RatingStars.jsx
+- frontend/src/components/common/StatusFeedback.css
+- frontend/src/components/common/StatusFeedback.jsx
+- frontend/src/components/home/BrandsStrip.jsx
+- frontend/src/components/home/CategoryShowcase.css
+- frontend/src/components/home/CategoryShowcase.jsx
+- frontend/src/components/layout/Footer.css
+- frontend/src/components/layout/Footer.jsx
+- frontend/src/components/layout/Header.css
+- frontend/src/components/layout/Header.jsx
+- frontend/src/components/layout/MegaMenu.jsx
+- frontend/src/components/products/CatalogSidebar.css
+- frontend/src/components/products/CatalogSidebar.jsx
+- frontend/src/components/products/ProductCard.jsx
+- frontend/src/pages/AuthPage.css
+- frontend/src/pages/AuthPage.jsx
+- frontend/src/pages/CartPage.jsx
+- frontend/src/pages/CatalogPage.css
+- frontend/src/pages/CatalogPage.jsx
+- frontend/src/pages/HomePage.css
+- frontend/src/pages/HomePage.jsx
+- frontend/src/pages/ProductDetailPage.css
+- frontend/src/pages/ProductDetailPage.jsx
+- frontend/src/styles/global.css
+- frontend/src/styles/tokens.css
+- frontend/src/utils/catalog.js
+- frontend/test/catalog.test.js
+
+6. CÓMO REPETIR LAS COMPROBACIONES
+
+- Arranque local: ejecutar Iniciar-CoreByte.ps1 desde la raíz del proyecto.
+- Pruebas del servicio: npm test dentro de backend.
+- Pruebas del catálogo: npm test dentro de frontend.
+- Compilación: npm run build dentro de frontend.
+- Integración: node scripts/comprobar-corebyte.mjs desde la raíz, con los servicios arrancados.
+
+RESPALDO ANTERIOR A ESTA REVISIÓN
+C:/Users/ramir/Desktop/CoreByte-respaldo-revision-20261130-160816
+
+
+ACTUALIZACIÓN POSTERIOR: NOMBRES REALES (30/11/2026)
+Se han sustituido los 87 nombres y marcas ficticios en Dolibarr por modelos comerciales reales, con descripciones generales. Precios y stock de demostración; fotografías representativas conservadas. Véase PRODUCTOS_NOMBRES_REALES.txt.

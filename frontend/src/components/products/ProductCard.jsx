@@ -67,7 +67,7 @@ export default function ProductCard({ product, onDemoAction }) {
           loading="lazy"
           onError={(e) => {
             e.currentTarget.onerror = null;
-            e.currentTarget.src = '/images/products/cpu-ryzen7.svg';
+            e.currentTarget.src = '/images/products/unavailable.svg';
           }}
         />
       </Link>

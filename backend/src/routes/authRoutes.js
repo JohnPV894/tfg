@@ -1,0 +1,104 @@
+import { Router } from 'express';
+import { rateLimit } from 'express-rate-limit';
+import {
+  AuthError,
+  discardPasswordReset,
+  getSessionUser,
+  issuePasswordReset,
+  login,
+  register,
+  removeSession,
+  resetPassword,
+} from '../services/authService.js';
+import { passwordResetLink, sendPasswordReset, sendWelcome } from '../services/accountMailService.js';
+
+async function emailPasswordReset(body) {
+  const request = await issuePasswordReset(body);
+  if (!request) return;
+  try {
+    await sendPasswordReset(request.email, passwordResetLink(request.token));
+  } catch (error) {
+    await discardPasswordReset(request.userId, request.token);
+    throw error;
+  }
+}
+
+function reportMailError(error) {
+  console.error('CoreByte: no se pudo enviar un correo de cuenta.', error.message);
+}
+
+const cookieName = 'corebyte_session';
+
+function readToken(req) {
+  return req.headers.cookie?.match(/(?:^|;\s*)corebyte_session=([a-f0-9]{64})(?:;|$)/)?.[1] ?? '';
+}
+
+function cookieOptions(req) {
+  return { httpOnly: true, sameSite: 'lax', secure: req.secure || process.env.NODE_ENV === 'production', path: '/api/auth' };
+}
+
+function handle(handler) {
+  return async (req, res, next) => {
+    try {
+      await handler(req, res);
+    } catch (error) {
+      if (error instanceof AuthError) {
+        return res.status(error.status).json({ message: error.message });
+      }
+      return next(error);
+    }
+  };
+}
+
+export default function createAuthRoutes(allowedOrigins) {
+  const router = Router();
+  const limitAttempts = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 20,
+    standardHeaders: 'draft-7',
+    legacyHeaders: false,
+    message: { message: 'Demasiados intentos. Inténtalo de nuevo en unos minutos.' },
+  });
+
+  router.use((req, res, next) => {
+    res.set('Cache-Control', 'no-store');
+    if (req.method !== 'POST') return next();
+    const origin = req.get('Origin');
+    if ((origin && origin !== req.protocol + '://' + req.get('host') && !allowedOrigins.includes(origin)) ||
+        req.get('Sec-Fetch-Site') === 'cross-site') {
+      return res.status(403).json({ message: 'Origen de la solicitud no permitido.' });
+    }
+    if (!req.is('application/json')) {
+      return res.status(415).json({ message: 'La solicitud debe enviar JSON.' });
+    }
+    return next();
+  });
+
+  function startSession(operation, status) {
+    return handle(async (req, res) => {
+      const { token, maxAge, user } = await operation(req.body, readToken(req));
+      res.cookie(cookieName, token, { ...cookieOptions(req), maxAge });
+      res.status(status).json({ user });
+    if (status === 201) void sendWelcome(user).catch(reportMailError);
+    });
+  }
+
+  router.post('/register', limitAttempts, startSession(register, 201));
+  router.post('/login', limitAttempts, startSession(login, 200));
+  router.post('/forgot-password', limitAttempts, (req, res) => {
+    res.status(202).json({ message: 'Si existe una cuenta con ese correo, te enviaremos un enlace para cambiar la contraseña.' });
+    void emailPasswordReset(req.body).catch(reportMailError);
+  });
+  router.post('/reset-password', limitAttempts, handle(async (req, res) => {
+    await resetPassword(req.body);
+    res.clearCookie(cookieName, cookieOptions(req)).status(204).end();
+  }));
+  router.get('/me', handle(async (req, res) => {
+    res.json({ user: await getSessionUser(readToken(req)) });
+  }));
+  router.post('/logout', handle(async (req, res) => {
+    await removeSession(readToken(req));
+    res.clearCookie(cookieName, cookieOptions(req)).status(204).end();
+  }));
+  return router;
+}

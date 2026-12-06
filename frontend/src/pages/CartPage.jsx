@@ -57,7 +57,7 @@ export default function CartPage({ onDemoAction }) {
   function triggerVisualCartNotice(actionName) {
     onDemoAction?.(
       `${actionName} (solo visual)`,
-      'Esta vista del carrito muestra productos de ejemplo para validar el diseño. No procesa pedidos ni modifica MongoDB.'
+      'Esta vista del carrito muestra productos de ejemplo para validar el diseño. No procesa pedidos ni modifica Dolibarr.'
     );
   }
 
@@ -70,6 +70,7 @@ export default function CartPage({ onDemoAction }) {
           <span>Carrito de compra</span>
         </nav>
 
+        <p className="cart-visual-banner"><Info size={17}/><span>Carrito de demostración: estos artículos son de ejemplo. No se pueden realizar pedidos.</span></p>
         <div className="cart-layout">
           {/* Lista de productos de ejemplo */}
           <div className="cart-items-panel">
@@ -94,7 +95,7 @@ export default function CartPage({ onDemoAction }) {
                     </span>
                     <h3>{item.name}</h3>
                     <span className="cart-item-row__stock">
-                      En stock · Envío 24/48h incluido
+                      Artículo de ejemplo
                     </span>
                   </div>
 
@@ -150,8 +151,8 @@ export default function CartPage({ onDemoAction }) {
                 <span>-{formatPrice(totalDiscount)}</span>
               </div>
               <div className="summary-line">
-                <span>Envío estándar 24/48h</span>
-                <strong className="summary-free">Gratis</strong>
+                <span>Envío</span>
+                <strong className="summary-free">Sin configurar</strong>
               </div>
             </div>
 
@@ -183,7 +184,7 @@ export default function CartPage({ onDemoAction }) {
               className="btn btn-accent summary-checkout-btn"
               onClick={() => triggerVisualCartNotice('Tramitar pedido')}
             >
-              Tramitar pedido
+              Consultar pedido
             </button>
 
             <div className="summary-security-note">
