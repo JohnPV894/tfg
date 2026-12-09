@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { rateLimit } from 'express-rate-limit';
 import {
   AuthError,
+  actualizarCuenta,
   discardPasswordReset,
   getSessionUser,
   issuePasswordReset,
@@ -11,6 +12,23 @@ import {
   resetPassword,
 } from '../services/authService.js';
 import { passwordResetLink, sendPasswordReset, sendWelcome } from '../services/accountMailService.js';
+import { DolibarrError, getProduct, isProductId } from '../services/dolibarrService.js';
+import { getOwnReview, saveReview } from '../services/reviewService.js';
+import { eliminarDireccion, guardarDireccion, listarDirecciones } from '../services/direccionesService.js';
+import { confirmarPedido, listarPedidos, solicitarDevolucion } from '../services/pedidosService.js';
+
+async function profileUser(req) {
+  const user = await getSessionUser(readToken(req));
+  if (!user) throw new AuthError(401, 'Inicia sesión para acceder a tu perfil.');
+  return user;
+}
+
+async function reviewAuthor(req) {
+  if (!isProductId(req.params.id)) throw new AuthError(400, 'Producto inválido.');
+  const user = await getSessionUser(readToken(req));
+  if (!user) throw new AuthError(401, 'Inicia sesión para valorar el producto.');
+  return user;
+}
 
 async function emailPasswordReset(body) {
   const request = await issuePasswordReset(body);
@@ -42,7 +60,7 @@ function handle(handler) {
     try {
       await handler(req, res);
     } catch (error) {
-      if (error instanceof AuthError) {
+      if (error instanceof AuthError || error instanceof DolibarrError) {
         return res.status(error.status).json({ message: error.message });
       }
       return next(error);
@@ -95,6 +113,57 @@ export default function createAuthRoutes(allowedOrigins) {
   }));
   router.get('/me', handle(async (req, res) => {
     res.json({ user: await getSessionUser(readToken(req)) });
+  }));
+  router.get('/profile', handle(async (req, res) => {
+    const user = await profileUser(req);
+    const [envio, facturacion] = await Promise.all([
+      listarDirecciones(user.id, 'envio'), listarDirecciones(user.id, 'facturacion'),
+    ]);
+    res.json({ user, direcciones: { envio, facturacion } });
+  }));
+  router.post('/profile/account', limitAttempts, handle(async (req, res) => {
+    res.json({ user: await actualizarCuenta(await profileUser(req), req.body, readToken(req)) });
+  }));
+  for (const tipo of ['envio', 'facturacion']) {
+    const ruta = `/profile/direcciones/${tipo}`;
+    router.post([ruta, `${ruta}/:direccionId`], handle(async (req, res) => {
+      const { id } = await profileUser(req);
+      res.json({ direcciones: await guardarDireccion(id, tipo, req.body, req.params.direccionId) });
+    }));
+    router.post(`${ruta}/:direccionId/quitar`, handle(async (req, res) => {
+      const { id } = await profileUser(req);
+      res.json({ direcciones: await eliminarDireccion(id, tipo, req.params.direccionId) });
+    }));
+  }
+  router.get('/pedidos', handle(async (req, res) => {
+    const { id } = await profileUser(req);
+    res.json({ pedidos: await listarPedidos(id) });
+  }));
+  router.post('/pedidos', handle(async (req, res) => {
+    const { id } = await profileUser(req);
+    res.json({ pedido: await confirmarPedido(id, req.body) });
+  }));
+  router.post('/pedidos/:id/devolucion', handle(async (req, res) => {
+    const { id } = await profileUser(req);
+    res.json({ pedido: await solicitarDevolucion(id, req.params.id) });
+  }));
+  router.get('/reviews/:id', handle(async (req, res) => {
+    const user = await reviewAuthor(req);
+    res.json({ review: await getOwnReview(req.params.id, user.id) });
+  }));
+  router.post('/reviews/:id', handle(async (req, res) => {
+    const user = await reviewAuthor(req);
+    const { rating, title, comment = '' } = req.body ?? {};
+    if (title !== undefined && (typeof title !== 'string' || title.trim().length > 120)) {
+      throw new AuthError(400, 'El título de la reseña admite un máximo de 120 caracteres.');
+    }
+    if (!Number.isInteger(rating) || rating < 1 || rating > 5 ||
+        typeof comment !== 'string' || comment.trim().length > 1000) {
+      throw new AuthError(400, 'Selecciona de 1 a 5 estrellas y escribe como máximo 1000 caracteres.');
+    }
+    if (!await getProduct(req.params.id)) throw new AuthError(404, 'Producto no encontrado.');
+    await saveReview(req.params.id, user.id, rating, title?.trim() ?? null, comment.trim());
+    res.status(204).end();
   }));
   router.post('/logout', handle(async (req, res) => {
     await removeSession(readToken(req));

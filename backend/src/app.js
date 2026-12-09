@@ -29,6 +29,18 @@ app.use(express.json());
 app.use('/api/auth', createAuthRoutes(allowedOrigins));
 app.use('/api', productRoutes);
 
+app.get('/api/datos-legales', async (_req, res, next) => {
+  res.set('Cache-Control', 'no-store');
+  try {
+    const url = new URL('../custom/corebytegestion/datos_legales.php', process.env.DOLIBARR_API_URL);
+    const respuesta = await fetch(url, { signal: AbortSignal.timeout(5000) });
+    if (!respuesta.ok) throw new Error('Dolibarr no pudo entregar los datos legales.');
+    res.json(await respuesta.json());
+  } catch (error) {
+    next(error);
+  }
+});
+
 app.use('/api', (_req, res) => {
   res.status(404).json({
     error: 'Ruta no encontrada',

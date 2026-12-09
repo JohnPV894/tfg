@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ChevronRight, LayoutGrid, List } from 'lucide-react';
 import { fetchProducts } from '../services/productService';
-import { filterProducts, readFilters } from '../utils/catalog';
+import { categoryUrl, filterProducts, readFilters } from '../utils/catalog';
 import CatalogSidebar from '../components/products/CatalogSidebar';
 import ProductCard from '../components/products/ProductCard';
 import { EmptyDatabaseState, ErrorState, LoadingState } from '../components/common/StatusFeedback';
@@ -27,8 +27,24 @@ export default function CatalogPage({ onDemoAction }) {
     draft.brands.forEach(b=>next.append('brand',b)); draft.specs.forEach(s=>next.append('spec',s));
     if(draft.stock)next.set('stock','1'); setParams(next);
   }
+  const { category, subcategory, q } = filters;
+  const currentLevel = q ? 'Resultados de búsqueda' : subcategory || category || 'Catálogo';
+
   return <div className="catalog-page"><div className="container">
-    <nav className="breadcrumbs" aria-label="Ruta de navegación"><Link to="/">Inicio</Link><ChevronRight size={14}/><span>Catálogo</span></nav>
+    <nav className="breadcrumbs" aria-label="Ruta de navegación">
+      <Link to="/">Inicio</Link>
+      {(category || subcategory || q) && (
+        <><ChevronRight size={14} aria-hidden="true" /><Link to="/catalogo">Catálogo</Link></>
+      )}
+      {category && (subcategory || q) && (
+        <><ChevronRight size={14} aria-hidden="true" /><Link to={categoryUrl(category)}>{category}</Link></>
+      )}
+      {subcategory && q && (
+        <><ChevronRight size={14} aria-hidden="true" /><Link to={categoryUrl(category, subcategory)}>{subcategory}</Link></>
+      )}
+      <ChevronRight size={14} aria-hidden="true" />
+      <span aria-current="page">{currentLevel}</span>
+    </nav>
     <div className="catalog-heading"><div><h1>{filters.q ? `Resultados para “${filters.q}”` : filters.subcategory || filters.category || 'Catálogo'}</h1><p>Ordenadores, componentes y accesorios para tu equipo.</p></div>{!loading&&!error&&<span role="status" className="catalog-results">{visible.length} de {products.length} productos</span>}</div>
     <div className="catalog-layout">
       <details className="catalog-filters" open={filtersOpen} onToggle={e=>setFiltersOpen(e.currentTarget.open)}><summary>Filtrar productos</summary><CatalogSidebar key={query} products={products} filters={filters} onApply={apply} onReset={()=>setParams({})}/></details>

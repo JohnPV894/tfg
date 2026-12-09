@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Lock, Mail } from 'lucide-react';
 import { requestAuth } from '../services/authService';
+import PrivacyNotice from '../components/common/PrivacyNotice';
 
 export default function PasswordRecoveryForm({ token, onBack, onReset }) {
   const [submitting, setSubmitting] = useState(false);
@@ -65,9 +66,12 @@ export default function PasswordRecoveryForm({ token, onBack, onReset }) {
       )}
       {error && <p className="filter-error" role="alert">{error}</p>}
       {!sent && (
-        <button type="submit" className="btn btn-primary auth-submit-btn" disabled={submitting}>
-          {submitting ? 'Un momento…' : token ? 'Guardar contraseña' : 'Enviar enlace'}
-        </button>
+        <>
+          <PrivacyNotice>Usamos estos datos para gestionar la recuperación de tu cuenta.</PrivacyNotice>
+          <button type="submit" className="btn btn-primary auth-submit-btn" disabled={submitting}>
+            {submitting ? 'Un momento…' : token ? 'Guardar contraseña' : 'Enviar enlace'}
+          </button>
+        </>
       )}
       <div className="auth-options-row">
         <button type="button" className="auth-forgot-btn" onClick={onBack} disabled={submitting}>

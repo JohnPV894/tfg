@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { categoryUrl } from '../../utils/catalog';
+import { useSavedProducts } from '../../services/SavedProducts';
 import MegaMenu from './MegaMenu';
 import './Header.css';
 
@@ -26,6 +27,7 @@ const QUICK_CATEGORIES = [{ label: 'Todos los productos', to: '/catalogo' },
 ];
 
 export default function Header({ onDemoAction, user }) {
+  const { favorites, cartCount } = useSavedProducts();
   const [megaMenuOpen, setMegaMenuOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
@@ -110,22 +112,13 @@ export default function Header({ onDemoAction, user }) {
 
           {/* Acciones de usuario a la derecha */}
           <div className="header-actions">
-            <button
-              type="button"
-              className="header-action-item"
-              onClick={() =>
-                handleVisualAction(
-                  'Favoritos (visual)',
-                  'Lista visual de productos guardados. No realiza cambios en base de datos.'
-                )
-              }
-            >
+            <NavLink to="/favoritos" className="header-action-item" aria-label={`Favoritos: ${favorites.length} productos`}>
               <span className="header-action-item__icon">
                 <Heart size={20} />
-                
+                {favorites.length > 0 && <span className="action-badge action-badge--cyan" aria-hidden="true">{favorites.length}</span>}
               </span>
               <span className="header-action-item__label">Favoritos</span>
-            </button>
+            </NavLink>
 
             <button
               type="button"
@@ -143,17 +136,17 @@ export default function Header({ onDemoAction, user }) {
               <span className="header-action-item__label">Comparar</span>
             </button>
 
-            <NavLink to="/acceso" className="header-action-item">
+            <NavLink to={user ? '/perfil' : '/acceso'} className="header-action-item">
               <span className="header-action-item__icon">
                 <User size={20} />
               </span>
               <span className="header-action-item__label">{user ? 'Mi cuenta' : 'Acceder'}</span>
             </NavLink>
 
-            <NavLink to="/carrito" className="header-action-item header-action-item--cart">
+            <NavLink to="/carrito" className="header-action-item header-action-item--cart" aria-label={`Carrito: ${cartCount} unidades`}>
               <span className="header-action-item__icon">
                 <ShoppingCart size={20} />
-                
+                {cartCount > 0 && <span className="action-badge action-badge--amber" aria-hidden="true">{cartCount}</span>}
               </span>
               <span className="header-action-item__label">Carrito</span>
             </NavLink>

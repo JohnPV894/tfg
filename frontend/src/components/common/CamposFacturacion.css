@@ -1,0 +1,26 @@
+.facturacion-campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .9rem;
+  grid-column: 1 / -1;
+}
+.facturacion-campos label { display: grid; gap: .35rem; font-size: .9rem; font-weight: 600; }
+.facturacion-campos input:not([type="radio"]):not([type="checkbox"]) {
+  width: 100%;
+  padding: .6rem;
+  border: 1px solid #8794a2;
+  border-radius: var(--radius-sm);
+  font: inherit;
+}
+.facturacion-campo-ancho, .facturacion-tipos, .facturacion-opcion { grid-column: 1 / -1; }
+.facturacion-tipos { display: flex; flex-wrap: wrap; gap: .5rem 1rem; border: 0; padding: 0; margin: 0; }
+.facturacion-tipos legend { font-weight: 600; margin-bottom: .35rem; }
+.facturacion-campos .facturacion-tipos label, .facturacion-campos .facturacion-opcion {
+  display: flex;
+  gap: .45rem;
+  align-items: center;
+}
+.facturacion-campos input[type="radio"], .facturacion-campos input[type="checkbox"] { width: auto; }
+@media (max-width: 700px) {
+  .facturacion-campos { grid-template-columns: 1fr; }
+}

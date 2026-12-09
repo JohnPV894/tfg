@@ -1,0 +1,74 @@
+.compra-pasos {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0 0 1.25rem;
+  padding: .9rem .25rem;
+  list-style: none;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.compra-pasos li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: .45rem;
+  padding-inline: .2rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  font-size: .85rem;
+}
+
+.compra-pasos li + li::before {
+  position: absolute;
+  top: .875rem;
+  right: calc(50% + 1.05rem);
+  width: calc(100% - 2.1rem);
+  border-top: 2px solid var(--color-border);
+  content: '';
+}
+
+.compra-pasos li > span {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--color-border);
+  font-weight: 700;
+}
+
+.compra-pasos li[aria-current] { color: var(--color-navy); font-weight: 700; }
+.compra-pasos li[aria-current] > span { background: var(--color-navy); color: var(--color-white); }
+.compra-panel { min-width: 0; padding: clamp(1rem, 3vw, 1.5rem); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
+.compra-panel h1 { margin: 0 0 1rem; color: var(--color-navy); font-size: 1.4rem; }
+.compra-panel h1:focus-visible { outline-offset: 4px; }
+.compra-formulario, .compra-opciones, .compra-campos { display: grid; gap: .85rem; }
+.compra-formulario > p { margin: 0; }
+.compra-formulario > .btn { justify-self: start; }
+.compra-campos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.compra-campo { display: grid; gap: .35rem; font-weight: 600; }
+.compra-campo input, .compra-campo select { width: 100%; min-width: 0; padding: .65rem; border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); font: inherit; font-weight: 400; }
+.compra-opciones { min-width: 0; margin: 0; padding: 0; border: 0; }
+.compra-opciones legend { margin-bottom: .5rem; font-weight: 600; }
+.compra-opciones label { display: flex; align-items: flex-start; gap: .65rem; padding: .75rem; border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); cursor: pointer; }
+.compra-opciones label:has(input:checked) { border-color: var(--color-blue); background: var(--color-surface-alt); }
+.compra-opciones input { flex-shrink: 0; margin-top: .2rem; }
+.compra-opciones small { display: block; overflow-wrap: anywhere; color: var(--color-text-muted); }
+.compra-resumen { display: grid; gap: .35rem; margin: 0; overflow-wrap: anywhere; }
+.compra-resumen dt { font-weight: 700; }
+.compra-resumen dd { margin: 0 0 .45rem; }
+.compra-articulos { display: grid; gap: .6rem; padding: 0 0 .65rem; border-bottom: 1px solid var(--color-border); list-style: none; }
+.compra-articulos li { gap: .65rem; }
+.compra-articulos li > :last-child { flex-shrink: 0; }
+.compra-volver { margin-top: .85rem; }
+.compra-error { color: var(--color-danger); }
+
+@media (max-width: 560px) {
+  .compra-campos { grid-template-columns: minmax(0, 1fr); }
+  .compra-pasos li { font-size: .7rem; }
+}
+.compra-enlaces { display: flex; flex-wrap: wrap; gap: .75rem; }
+.compra-facturacion { display: grid; gap: .75rem; border: 0; padding: 0; margin: 0; min-width: 0; }
+.compra-facturacion legend { font-weight: 700; margin-bottom: .5rem; }
+.compra-facturacion p { margin: 0; }

@@ -1,6 +1,6 @@
 const apiBase = (import.meta.env.VITE_API_URL || '/api').replace(/\/+$/, '');
 
-export async function requestAuth(endpoint, body, signal) {
+export async function requestAuthJson(endpoint, body, signal) {
   const response = await fetch(apiBase + '/auth/' + endpoint, {
     credentials: 'include',
     signal,
@@ -15,7 +15,14 @@ export async function requestAuth(endpoint, body, signal) {
 
   const payload = await response.json().catch(() => null);
   if (!response.ok || !payload) {
-    throw new Error(payload?.message || 'No se pudo contactar con el servicio de acceso.');
+    const error = new Error(payload?.message || 'No se pudo contactar con el servicio de acceso.');
+    error.status = response.status;
+    throw error;
   }
-  return payload.user;
+  return payload;
+}
+
+export async function requestAuth(endpoint, body, signal) {
+  const payload = await requestAuthJson(endpoint, body, signal);
+  return payload?.user ?? null;
 }

@@ -1,0 +1,58 @@
+.direcciones-seccion { margin-top: 1.25rem; }
+.direcciones-seccion + .direcciones-seccion { border-top: 1px solid var(--color-border); padding-top: 1.25rem; }
+.direcciones-seccion h3 { margin: 0 0 .75rem; font-size: 1.1rem; }
+.direcciones-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: .75rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.direccion-agregar, .direccion-tarjeta { border-radius: var(--radius-sm); min-height: 10rem; }
+.direccion-agregar {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: .5rem;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  border: 1px dashed var(--color-border-strong);
+  color: var(--color-navy);
+  background: var(--color-surface-alt);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.direccion-agregar:hover { border-color: var(--color-blue); }
+.direccion-tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  min-width: 0;
+  padding: .85rem;
+  border: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+}
+.direccion-tarjeta address { display: grid; font-style: normal; }
+.direccion-tarjeta .direccion-etiqueta { margin: 0; color: var(--color-text-muted); font-size: .85rem; }
+.direccion-acciones { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: auto; }
+.direccion-dialogo {
+  max-width: min(36rem, calc(100% - 2rem));
+  width: 100%;
+  max-height: calc(100% - 2rem);
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: inherit;
+  background: var(--color-surface);
+  overflow: auto;
+}
+.direccion-dialogo::backdrop { background: rgb(16 26 44 / .56); }
+.direccion-dialogo header { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+.direccion-dialogo h3 { margin: 0; }
+.direccion-cerrar { padding: .4rem; }
+.direccion-formulario > p, .direccion-formulario > .direccion-predeterminada { grid-column: 1 / -1; margin: 0; }
+.direccion-formulario .direccion-predeterminada { display: flex; align-items: center; gap: .5rem; }
+.direccion-predeterminada input[type="checkbox"] { width: auto; }

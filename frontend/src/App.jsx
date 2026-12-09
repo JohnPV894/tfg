@@ -7,8 +7,12 @@ import HomePage from './pages/HomePage';
 import CatalogPage from './pages/CatalogPage';
 import ProductDetailPage from './pages/ProductDetailPage';
 import CartPage from './pages/CartPage';
+import FavoritesPage from './pages/FavoritesPage';
+import ProfilePage from './pages/ProfilePage';
 import AuthPage from './pages/AuthPage';
+import LegalPage, { legalTitles } from './pages/LegalPage';
 import { requestAuth } from './services/authService';
+import { SavedProductsProvider } from './services/SavedProducts';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -30,15 +34,20 @@ export default function App() {
     return () => controller.abort();
   }, []);
   const timer = useRef();
-  const handleAction = useCallback((title) => {
+  const showNotice = useCallback((title, message) => {
     clearTimeout(timer.current);
-    setNotice({ title: String(title).replace(/\s*\(.*\)/, '').replace(/visual/gi, '').trim(), message: 'Esta función todavía está en desarrollo. No se han guardado datos ni realizado ninguna compra.' });
+    setNotice({ title, message });
     timer.current = setTimeout(() => setNotice(null), 6500);
   }, []);
+  const handleAction = useCallback((title) => {
+    showNotice(String(title).replace(/\s*\(.*\)/, '').replace(/visual/gi, '').trim(),
+      'Esta función todavía está en desarrollo. No se han guardado datos ni realizado ninguna compra.');
+  }, [showNotice]);
   useEffect(() => () => clearTimeout(timer.current), []);
 
   return (
     <BrowserRouter>
+      <SavedProductsProvider onNotice={showNotice}>
       <ScrollToTop />
       <div className="app-shell">
         <Header onDemoAction={handleAction} user={user} />
@@ -52,16 +61,24 @@ export default function App() {
             />
             <Route
               path="/producto/:id"
-              element={<ProductDetailPage onDemoAction={handleAction} />}
+              element={<ProductDetailPage onDemoAction={handleAction} user={user} />}
             />
             <Route
               path="/carrito"
-              element={<CartPage onDemoAction={handleAction} />}
+              element={<CartPage key={user?.id} onDemoAction={handleAction} usuario={user} alVencerSesion={() => setUser(null)} />}
+            />
+            <Route path="/favoritos" element={<FavoritesPage onDemoAction={handleAction} />} />
+            <Route
+              path="/perfil/:section?"
+              element={<ProfilePage key={user?.id} user={user} onSessionChange={setUser} />}
             />
             <Route
               path="/acceso"
               element={<AuthPage user={user} onSessionChange={setUser} />}
             />
+            {Object.keys(legalTitles).map(page => (
+              <Route key={page} path={`/${page}`} element={<LegalPage page={page} />} />
+            ))}
             <Route path="*" element={<div className="container not-found"><h1>No encontramos esta página</h1><p>Puede que el enlace haya cambiado.</p><Link to="/catalogo" className="btn btn-primary">Volver al catálogo</Link></div>} />
           </Routes>
         </main>
@@ -69,6 +86,7 @@ export default function App() {
         <Footer onDemoAction={handleAction} />
         <DemoNoticeToast notice={notice} onClose={() => { clearTimeout(timer.current); setNotice(null); }} />
       </div>
+      </SavedProductsProvider>
     </BrowserRouter>
   );
 }

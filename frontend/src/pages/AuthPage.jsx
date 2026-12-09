@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import {
   ChevronRight,
   Lock,
@@ -10,12 +10,15 @@ import {
 } from 'lucide-react';
 import { requestAuth } from '../services/authService';
 import PasswordRecoveryForm from './PasswordRecoveryForm';
+import PrivacyNotice from '../components/common/PrivacyNotice';
 import './AuthPage.css';
 
 export default function AuthPage({ user, onSessionChange }) {
-  const { hash } = useLocation();
+  const { hash, state: estado } = useLocation();
+  const destino = estado?.volverAlCarrito ? '/carrito' : '/perfil';
   const navigate = useNavigate();
   const token = new URLSearchParams(hash.slice(1)).get('token');
+  const recovering = hash === '#recuperar';
   const [mode, setMode] = useState('login');
   const [notice, setNotice] = useState('');
 
@@ -27,8 +30,12 @@ export default function AuthPage({ user, onSessionChange }) {
   }
 
   function leaveRecovery() {
+    if (recovering && user) {
+      navigate(destino, { replace: true });
+      return;
+    }
     selectMode(token ? 'forgot' : 'login');
-    if (token) navigate('/acceso', { replace: true });
+    if (token || recovering) navigate('/acceso', { replace: true });
   }
   const [formError, setFormError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -60,6 +67,7 @@ export default function AuthPage({ user, onSessionChange }) {
       });
       form.reset();
       onSessionChange(account);
+      navigate(destino, { replace: true });
     } catch (error) {
       setFormError(error.message || 'No se pudo iniciar la sesión.');
     } finally {
@@ -67,27 +75,15 @@ export default function AuthPage({ user, onSessionChange }) {
     }
   }
 
-  async function handleLogout() {
-    setSubmitting(true);
-    setFormError('');
-    try {
-      await requestAuth('logout', {});
-      setMode('login');
-      onSessionChange(null);
-    } catch (error) {
-      setFormError(error.message || 'No se pudo cerrar la sesión.');
-    } finally {
-      setSubmitting(false);
-    }
-  }
+  if (user && !token && !recovering && mode !== 'forgot') return <Navigate to={destino} replace />;
 
   return (
     <div className="auth-page">
       <div className="container">
         <nav className="breadcrumbs" aria-label="Ruta de navegación">
           <Link to="/">Inicio</Link>
-          <ChevronRight size={14} />
-          <span>Acceso de clientes</span>
+          <ChevronRight size={14} aria-hidden="true" />
+          <span aria-current="page">Acceso de clientes</span>
         </nav>
 
         <div className="auth-shell">
@@ -111,17 +107,8 @@ export default function AuthPage({ user, onSessionChange }) {
           </aside>
 
           <div className="auth-form-card">
-            {token || mode === 'forgot' ? (
+            {token || recovering || mode === 'forgot' ? (
               <PasswordRecoveryForm key={token || 'forgot'} token={token} onBack={leaveRecovery} onReset={finishReset} />
-            ) : user ? (
-              <section className="auth-form" aria-label="Mi cuenta">
-                <h1>Hola, {user.name}</h1>
-                <p>{user.email}</p>
-                {formError && <p role="alert" className="filter-error">{formError}</p>}
-                <button type="button" className="btn btn-primary auth-submit-btn" onClick={handleLogout} disabled={submitting}>
-                  {submitting ? 'Cerrando sesión…' : 'Cerrar sesión'}
-                </button>
-              </section>
             ) : user === undefined ? (
               <p role="status">Comprobando sesión…</p>
             ) : (
@@ -190,7 +177,7 @@ export default function AuthPage({ user, onSessionChange }) {
                     {mode === 'login' && (
                     <label className="auth-check">
                       <input type="checkbox" name="remember" />
-                      <span>Recordar sesión en este equipo</span>
+                      <span>Recordar sesión en este equipo durante 30 días</span>
                     </label>
                     )}
                     {mode === 'login' && (
@@ -204,6 +191,9 @@ export default function AuthPage({ user, onSessionChange }) {
                     )}
                   </div>
 
+                  <PrivacyNotice>
+                    {mode === 'register' ? 'Usamos estos datos para crear tu cuenta y enviarte correos de servicio.' : 'Usamos tus datos para verificar el acceso y mantener tu sesión.'}
+                  </PrivacyNotice>
                   {notice && <p role="status">{notice}</p>}
                   {formError && <p role="alert" className="filter-error">{formError}</p>}
                   <button type="submit" className="btn btn-primary auth-submit-btn" disabled={submitting}>

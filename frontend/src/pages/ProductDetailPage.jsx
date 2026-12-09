@@ -14,7 +14,10 @@ import {
   Truck,
 } from 'lucide-react';
 import { fetchProductById } from '../services/productService';
+import { categoryUrl } from '../utils/catalog';
+import { availableUnits, useSavedProducts } from '../services/SavedProducts';
 import RatingStars from '../components/common/RatingStars';
+import ProductReviews from '../components/products/ProductReviews';
 import { ErrorState, LoadingState } from '../components/common/StatusFeedback';
 import {
   formatPrice,
@@ -23,13 +26,17 @@ import {
 } from '../utils/formatters';
 import './ProductDetailPage.css';
 
-export default function ProductDetailPage({ onDemoAction }) {
+export default function ProductDetailPage({ onDemoAction, user }) {
   const { id } = useParams();
+  const { favorites, cart, toggleFavorite, addToCart } = useSavedProducts();
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [activeTab, setActiveTab] = useState('specs');
-  const [visualQty, setVisualQty] = useState(1);
+  const [selectedQuantity, setSelectedQuantity] = useState(1);
+  const updateRating = useCallback((productId, { rating, reviewsCount }) => {
+    setProduct(current => current?.id === productId ? { ...current, rating, reviewsCount } : current);
+  }, []);
 
   const loadProduct = useCallback(async () => {
     setLoading(true);
@@ -46,7 +53,7 @@ export default function ProductDetailPage({ onDemoAction }) {
   }, [id]);
 
   useEffect(() => {
-    setVisualQty(1);
+    setSelectedQuantity(1);
     setActiveTab('specs');
     loadProduct();
   }, [loadProduct]);
@@ -83,18 +90,32 @@ export default function ProductDetailPage({ onDemoAction }) {
   const description = product.description.replace('Precio sin IVA y stock de ejemplo.', '').trim();
   const discount = getDiscountPercentage(product.price, product.oldPrice);
   const stockInfo = getStockBadgeInfo(product.stock);
+  const isFavorite = favorites.includes(product.id);
+  const stock = availableUnits(product);
+  const remaining = Math.max(0, stock - (cart[product.id] ?? 0));
+  const quantity = Math.min(selectedQuantity, remaining);
 
   return (
     <div className="detail-page">
       <div className="container">
         <nav className="breadcrumbs" aria-label="Ruta de navegación">
           <Link to="/">Inicio</Link>
-          <ChevronRight size={14} />
+          <ChevronRight size={14} aria-hidden="true" />
           <Link to="/catalogo">Catálogo</Link>
-          <ChevronRight size={14} />
-          <span>{product.category}</span>
-          <ChevronRight size={14} />
-          <span>{product.name}</span>
+          {product.category && (
+            <>
+              <ChevronRight size={14} aria-hidden="true" />
+              <Link to={categoryUrl(product.category)}>{product.category}</Link>
+            </>
+          )}
+          {product.subcategory && (
+            <>
+              <ChevronRight size={14} aria-hidden="true" />
+              <Link to={categoryUrl(product.category, product.subcategory)}>{product.subcategory}</Link>
+            </>
+          )}
+          <ChevronRight size={14} aria-hidden="true" />
+          <span aria-current="page">{product.name}</span>
         </nav>
 
         <div className="detail-main-card">
@@ -167,21 +188,21 @@ export default function ProductDetailPage({ onDemoAction }) {
               </div>
 
               <div className="detail-buy-box__actions">
-                <div className="qty-visual-control" aria-label="Cantidad visual">
+                <div className="qty-visual-control" role="group" aria-label="Cantidad">
                   <button
                     type="button"
-                    onClick={() => setVisualQty((q) => Math.max(1, q - 1))}
-                    disabled={visualQty <= 1}
-                    aria-label="Reducir cantidad visual"
+                    onClick={() => setSelectedQuantity(quantity - 1)}
+                    disabled={quantity <= 1}
+                    aria-label="Reducir cantidad"
                   >
                     <Minus size={15} />
                   </button>
-                  <span>{visualQty}</span>
+                  <span>{quantity}</span>
                   <button
                     type="button"
-                    onClick={() => setVisualQty((q) => Math.min(Math.max(1, product.stock), q + 1))}
-                    disabled={product.stock <= 0 || visualQty >= product.stock}
-                    aria-label="Aumentar cantidad visual"
+                    onClick={() => setSelectedQuantity(quantity + 1)}
+                    disabled={quantity >= remaining}
+                    aria-label="Aumentar cantidad"
                   >
                     <Plus size={15} />
                   </button>
@@ -190,16 +211,14 @@ export default function ProductDetailPage({ onDemoAction }) {
                 <button
                   type="button"
                   className="btn btn-primary detail-buy-btn"
-                  disabled={product.stock <= 0}
-                  onClick={() =>
-                    onDemoAction?.(
-                      'Añadir al carrito (visual)',
-                      `Botón visual para añadir ${visualQty} ud. de "${product.name}". No modifica base de datos ni carrito real.`
-                    )
-                  }
+                  disabled={!remaining}
+                  onClick={() => {
+                    addToCart(product, quantity);
+                    setSelectedQuantity(1);
+                  }}
                 >
                   <ShoppingCart size={18} />
-                  <span>Añadir al carrito</span>
+                  <span>{!stock ? 'Agotado' : !remaining ? 'Límite de stock en carrito' : 'Añadir al carrito'}</span>
                 </button>
 
                 <button
@@ -219,12 +238,12 @@ export default function ProductDetailPage({ onDemoAction }) {
               <div className="detail-secondary-actions">
                 <button
                   type="button"
-                  onClick={() =>
-                    onDemoAction?.('Favoritos (visual)', 'Acción puramente estética.')
-                  }
+                  aria-pressed={isFavorite}
+                  aria-label={`Favorito: ${product.name}`}
+                  onClick={() => toggleFavorite(product)}
                 >
-                  <Heart size={15} />
-                  <span>Guardar en favoritos</span>
+                  <Heart size={15} fill={isFavorite ? 'currentColor' : 'none'} />
+                  <span>{isFavorite ? 'Quitar de favoritos' : 'Guardar en favoritos'}</span>
                 </button>
                 <button
                   type="button"
@@ -313,6 +332,7 @@ export default function ProductDetailPage({ onDemoAction }) {
             )}
           </div>
         </div>
+        <ProductReviews key={product.id} id={product.id} user={user} onSummary={updateRating} />
       </div>
     </div>
   );

@@ -42,6 +42,12 @@ async function passwordHash(password) {
   return salt.toString('hex') + ':' + hash.toString('hex');
 }
 
+async function verificarContrasena(contrasena, hash) {
+  const [sal, hashGuardado] = hash?.split(':') ?? ['0'.repeat(32), '0'.repeat(128)];
+  const hashCalculado = await deriveKey(contrasena, Buffer.from(sal, 'hex'), 64, scryptOptions);
+  return timingSafeEqual(hashCalculado, Buffer.from(hashGuardado, 'hex'));
+}
+
 async function createSession(connection, user, remember, previousToken) {
   const token = randomBytes(32).toString('hex');
   const maxAge = (remember ? 30 * 24 : 12) * 60 * 60 * 1000;
@@ -99,33 +105,103 @@ export async function register(body, previousToken) {
 export async function login(body, previousToken) {
   const { email, password } = credentials(body);
   const [[account]] = await getPool().execute(
-    'SELECT id, name, email, password_hash FROM users WHERE email = ?',
+    'SELECT id, password_hash FROM users WHERE email = ? AND is_active = TRUE',
     [email]
   );
-  const [salt, storedHash] = account?.password_hash.split(':') ??
-    ['0'.repeat(32), '0'.repeat(128)];
-  const actualHash = await deriveKey(password, Buffer.from(salt, 'hex'), 64, scryptOptions);
-  if (!timingSafeEqual(actualHash, Buffer.from(storedHash, 'hex')) || !account) {
+  if (!await verificarContrasena(password, account?.password_hash) || !account) {
     throw new AuthError(401, 'El correo o la contraseña no son correctos.');
   }
-  const { id, name, email: accountEmail } = account;
+  const { id } = account;
   return withTransaction(async (connection) => {
-    const [[current]] = await connection.execute('SELECT password_hash FROM users WHERE id = ? FOR UPDATE', [id]);
-    if (current?.password_hash !== account.password_hash) {
+    const [[actual]] = await connection.execute(
+      'SELECT id, name, email, nick, CAST(fecha_nacimiento AS CHAR) AS fechaNacimiento, password_hash ' +
+      'FROM users WHERE id = ? AND is_active = TRUE FOR UPDATE', [id]
+    );
+    if (actual?.password_hash !== account.password_hash) {
       throw new AuthError(401, 'El correo o la contraseña no son correctos.');
     }
-    return createSession(connection, { id, name, email: accountEmail }, body.remember === true, previousToken);
+    const { password_hash, ...usuario } = actual;
+    return createSession(connection, usuario, body.remember === true, previousToken);
   });
 }
 
 export async function getSessionUser(token) {
   if (!tokenPattern.test(token)) return null;
   const [[user]] = await getPool().execute(
-    'SELECT u.id, u.name, u.email FROM sessions s JOIN users u ON u.id = s.user_id ' +
-    'WHERE s.token_hash = ? AND s.expires_at > UTC_TIMESTAMP()',
+    'SELECT u.id, u.name, u.email, u.nick, CAST(u.fecha_nacimiento AS CHAR) AS fechaNacimiento ' +
+    'FROM sessions s JOIN users u ON u.id = s.user_id ' +
+    'WHERE s.token_hash = ? AND s.expires_at > UTC_TIMESTAMP() AND u.is_active = TRUE',
     [tokenHash(token)]
   );
   return user ?? null;
+}
+
+function validarFechaNacimiento(fecha) {
+  if (fecha === '') return null;
+  if (typeof fecha === 'string' && /^[1-9]\d{3}-\d{2}-\d{2}$/.test(fecha)) {
+    const dia = new Date(fecha + 'T00:00:00Z');
+    if (!Number.isNaN(dia.getTime()) && dia.toISOString().slice(0, 10) === fecha && dia <= new Date()) {
+      return fecha;
+    }
+  }
+  throw new AuthError(400, 'Ingresa una fecha de nacimiento válida que no sea futura.');
+}
+
+export async function actualizarCuenta(usuario, datos, token) {
+  const nombre = typeof datos?.name === 'string' ? datos.name.trim() : '';
+  if ([...nombre].length < 2 || [...nombre].length > 120) {
+    throw new AuthError(400, 'Ingresa un nombre de entre 2 y 120 caracteres.');
+  }
+
+  const entradaNick = datos.nick ?? '';
+  if (typeof entradaNick !== 'string' || [...entradaNick.trim()].length > 40) {
+    throw new AuthError(400, 'El nick admite un máximo de 40 caracteres.');
+  }
+  const nickIngresado = entradaNick.trim() || null;
+  const fechaIngresada = validarFechaNacimiento(datos.fechaNacimiento ?? '');
+  const { contrasenaActual = '', contrasenaNueva = '', confirmarContrasena = '' } = datos;
+  const cambiarContrasena = [contrasenaActual, contrasenaNueva, confirmarContrasena].some(valor => valor !== '');
+  if (cambiarContrasena) {
+    if (typeof contrasenaActual !== 'string' || !validPassword(contrasenaActual)) {
+      throw new AuthError(400, 'Ingresa tu contraseña actual.');
+    }
+    if (typeof contrasenaNueva !== 'string' || !validPassword(contrasenaNueva)) {
+      throw new AuthError(400, 'Ingresa una contraseña nueva de entre 8 y 64 caracteres.');
+    }
+    if (contrasenaNueva !== confirmarContrasena) {
+      throw new AuthError(400, 'Las contraseñas nuevas no coinciden.');
+    }
+  }
+
+  return withTransaction(async conexion => {
+    const [[cuenta]] = await conexion.execute(
+      'SELECT email, nick, CAST(fecha_nacimiento AS CHAR) AS fechaNacimiento, password_hash ' +
+      'FROM users WHERE id = ? AND is_active = TRUE FOR UPDATE', [usuario.id]
+    );
+    const huellaSesion = tokenHash(token);
+    const [[sesion]] = await conexion.execute(
+      'SELECT user_id FROM sessions WHERE token_hash = ? AND user_id = ? AND expires_at > UTC_TIMESTAMP() FOR UPDATE',
+      [huellaSesion, usuario.id]
+    );
+    if (!cuenta || !sesion) throw new AuthError(401, 'Inicia sesión para acceder a tu perfil.');
+
+    const nick = datos.nick === undefined ? cuenta.nick : nickIngresado;
+    const fechaNacimiento = datos.fechaNacimiento === undefined ? cuenta.fechaNacimiento : fechaIngresada;
+    let hash = cuenta.password_hash;
+    if (cambiarContrasena) {
+      if (!await verificarContrasena(contrasenaActual, hash)) {
+        throw new AuthError(400, 'La contraseña actual no es correcta.');
+      }
+      hash = await passwordHash(contrasenaNueva);
+      await conexion.execute('DELETE FROM password_resets WHERE user_id = ?', [usuario.id]);
+      await conexion.execute('DELETE FROM sessions WHERE user_id = ? AND token_hash <> ?', [usuario.id, huellaSesion]);
+    }
+    await conexion.execute(
+      'UPDATE users SET name = ?, nick = ?, fecha_nacimiento = ?, password_hash = ? WHERE id = ?',
+      [nombre, nick, fechaNacimiento, hash, usuario.id]
+    );
+    return { id: usuario.id, name: nombre, email: cuenta.email, nick, fechaNacimiento };
+  });
 }
 
 export async function removeSession(token, connection) {
@@ -138,7 +214,7 @@ export async function issuePasswordReset(body) {
   if (!email) return null;
 
   return withTransaction(async (connection) => {
-    const [[user]] = await connection.execute('SELECT id FROM users WHERE email = ? FOR UPDATE', [email]);
+    const [[user]] = await connection.execute('SELECT id FROM users WHERE email = ? AND is_active = TRUE FOR UPDATE', [email]);
     if (!user) return null;
 
     const [[recent]] = await connection.execute(
@@ -179,7 +255,7 @@ export async function resetPassword(body) {
 
   const hash = await passwordHash(password);
   await withTransaction(async (connection) => {
-    const [[user]] = await connection.execute('SELECT id FROM users WHERE id = ? FOR UPDATE', [request.user_id]);
+    const [[user]] = await connection.execute('SELECT id FROM users WHERE id = ? AND is_active = TRUE FOR UPDATE', [request.user_id]);
     if (!user) throw invalidLink();
 
     const [consumed] = await connection.execute(

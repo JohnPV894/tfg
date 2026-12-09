@@ -20,7 +20,8 @@ export default function Footer({ onDemoAction }) {
             <ul>
               <li><Link to="/catalogo">Catálogo de productos</Link></li><li><Link to={categoryUrl("Componentes para PC")}>Componentes</Link></li><li><Link to={categoryUrl("Redes y Conectividad")}>Redes y conectividad</Link></li>
               <li><Link to="/carrito">Tu carrito</Link></li>
-              <li><Link to="/acceso">Mi cuenta</Link></li>
+              <li><Link to="/favoritos">Favoritos</Link></li>
+              <li><Link to="/perfil">Mi cuenta</Link></li>
             </ul>
           </div>
           <div className="footer-col">
@@ -28,6 +29,9 @@ export default function Footer({ onDemoAction }) {
             <ul>
               <li><button type="button" className="footer-btn-link" onClick={() => onDemoAction?.('Envíos y devoluciones', 'Esta sección todavía está en desarrollo.')}>Envíos y devoluciones</button></li>
               <li><button type="button" className="footer-btn-link" onClick={() => onDemoAction?.('Ayuda', 'La atención al cliente todavía no está disponible en esta demostración.')}>Ayuda y contacto</button></li>
+              <li><Link to="/aviso-legal">Aviso legal</Link></li>
+              <li><Link to="/politica-de-privacidad">Política de privacidad</Link></li>
+              <li><Link to="/politica-de-cookies">Política de cookies</Link></li>
             </ul>
           </div>
         </div>

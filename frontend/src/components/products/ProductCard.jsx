@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { GitCompareArrows, Heart, ShoppingCart } from 'lucide-react';
 import RatingStars from '../common/RatingStars';
+import { availableUnits, useSavedProducts } from '../../services/SavedProducts';
 import {
   formatPrice,
   getDiscountPercentage,
@@ -9,6 +10,10 @@ import {
 import './ProductCard.css';
 
 export default function ProductCard({ product, onDemoAction }) {
+  const { favorites, cart, toggleFavorite, addToCart } = useSavedProducts();
+  const isFavorite = favorites.includes(product.id);
+  const stock = availableUnits(product);
+  const atCartLimit = (cart[product.id] ?? 0) >= stock;
   const discount = getDiscountPercentage(product.price, product.oldPrice);
   const stockInfo = getStockBadgeInfo(product.stock);
   const savings =
@@ -33,15 +38,11 @@ export default function ProductCard({ product, onDemoAction }) {
           <button
             type="button"
             className="card-icon-btn"
-            aria-label="Añadir a favoritos (visual)"
-            onClick={() =>
-              onDemoAction?.(
-                'Favoritos (visual)',
-                `"${product.name}" marcado visualmente en esta vista.`
-              )
-            }
+            aria-label={`Favorito: ${product.name}`}
+            aria-pressed={isFavorite}
+            onClick={() => toggleFavorite(product)}
           >
-            <Heart size={15} />
+            <Heart size={15} fill={isFavorite ? 'currentColor' : 'none'} />
           </button>
           <button
             type="button"
@@ -102,7 +103,7 @@ export default function ProductCard({ product, onDemoAction }) {
         </div>
       </div>
 
-      {/* Pie con precios y CTA visual */}
+      {/* Pie con precios y acción de carrito */}
       <div className="product-card__footer">
         <div className="product-card__pricing">
           <div className="product-card__price-line">
@@ -125,15 +126,11 @@ export default function ProductCard({ product, onDemoAction }) {
         <button
           type="button"
           className="btn btn-primary product-card__cta"
-          onClick={() =>
-            onDemoAction?.(
-              'Añadir al carrito (visual)',
-              `Botón estético para "${product.name}". El carrito real no está implementado en esta demo.`
-            )
-          }
+          onClick={() => addToCart(product)}
+          disabled={atCartLimit}
         >
           <ShoppingCart size={16} />
-          <span>Añadir al carrito</span>
+          <span>{!stock ? 'Agotado' : atCartLimit ? 'Límite de stock en carrito' : 'Añadir al carrito'}</span>
         </button>
       </div>
     </article>

@@ -8,22 +8,17 @@ La web de CoreByte usa React y Vite. El backend usa Express y consulta el catál
 2. Ejecuta `npm ci` en `backend` y `frontend`. Si falta `frontend/.env`, cópialo desde `frontend/.env.example`.
 3. Ejecuta `npm run dev` en cada carpeta. Abre `http://localhost:5173`. La ruta `/api/health` verifica el acceso al catálogo de Dolibarr.
 
-### Dolibarr incluido en el repositorio
-
-Copia la carpeta `dolibar_corebyte` al directorio web de Laragon. Desde la URL local de Dolibarr, completa el instalador con una base MySQL propia, por ejemplo `corebyte_dolibar`. Activa la API REST y genera una clave para un usuario con permisos de lectura de productos. Configura esa clave y la URL de la API en `backend/.env`.
-
-El repositorio incluye el código y los scripts de esquema. El catálogo, los documentos y las credenciales de una instalación existente se gestionan por separado.
-
 ## Base de datos de CoreByte
 
-CoreByte dispone de su propia base `corebyte` en el mismo servidor MySQL que Dolibarr. Aquí se guardan las cuentas y las sesiones de la tienda.
+CoreByte y Dolibarr comparten la base MySQL `corebyte_dolibar`. Las tablas `users`, `sessions` y `password_resets` guardan los datos de acceso de la tienda y `corebyte_product_reviews` guarda las valoraciones.
 
-Para preparar la base en otro equipo, ejecuta lo siguiente desde una cuenta administradora de MySQL. Sustituye el valor de ejemplo por una contraseña propia y usa la misma en `backend/.env`.
+Para una instalación nueva, ejecuta los scripts `001-auth.sql`, `002-password-resets.sql`, `003-product-reviews.sql` y `004-product-review-titles.sql` en orden sobre `corebyte_dolibar` con una cuenta administradora. Después, crea el usuario de aplicación y concede los permisos siguientes. Usa la misma contraseña en `backend/.env` y configura `DB_NAME=corebyte_dolibar`.
 
 ```sql
-CREATE DATABASE corebyte CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 CREATE USER 'corebyte_app'@'127.0.0.1' IDENTIFIED BY 'TU_CONTRASENA';
-GRANT SELECT, INSERT, UPDATE, DELETE ON corebyte.* TO 'corebyte_app'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE, DELETE ON corebyte_dolibar.users TO 'corebyte_app'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE, DELETE ON corebyte_dolibar.sessions TO 'corebyte_app'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE, DELETE ON corebyte_dolibar.password_resets TO 'corebyte_app'@'127.0.0.1';
 ```
 
 En `DB_SERVER_PUBLIC_KEY_FILE`, indica la ruta al archivo `public_key.pem` de tu servidor MySQL. Usa el archivo del servidor local para que el cliente pueda autenticar la conexión sin solicitar la clave pública a través de la red.
@@ -32,12 +27,44 @@ Ejecuta `npm run db:check` desde `backend` para verificar la conexión. El códi
 
 ## Acceso de clientes
 
-Aplica `backend/sql/001-auth.sql` en la base `corebyte` con una cuenta administradora de MySQL. La migración crea las tablas `users` y `sessions`. Después puedes crear una cuenta desde `/acceso`.
+Las tablas de acceso se crean con `backend/sql/001-auth.sql`. Puedes crear una cuenta desde `/acceso`.
+
+Aplica `backend/sql/006-customer-account-status.sql` en `corebyte_dolibar` antes de activar la gestión de usuarios de la tienda. Las cuentas existentes se mantienen activas. Un administrador de Dolibarr puede gestionar su estado desde Gestión CoreByte. Suspender una cuenta invalida sus sesiones y enlaces de recuperación pendientes.
+
+Para habilitar el perfil, aplica `backend/sql/005-customer-shipping.sql`, `backend/sql/007-direcciones-y-pedidos.sql`, `backend/sql/008-datos-fiscales-de-facturacion.sql` y `backend/sql/009-varias-direcciones.sql` en orden en `corebyte_dolibar`. Cada cliente puede agregar, editar y quitar varias direcciones de envío y de facturación. Puede marcar una de cada tipo como predeterminada y elegir cualquier dirección guardada durante la compra. La migración conserva las direcciones existentes.
+
+```sql
+GRANT SELECT, INSERT, UPDATE, DELETE ON corebyte_dolibar.customer_shipping TO 'corebyte_app'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE, DELETE ON corebyte_dolibar.corebyte_direcciones_facturacion TO 'corebyte_app'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE ON corebyte_dolibar.corebyte_pedidos TO 'corebyte_app'@'127.0.0.1';
+```
+
+Aplica `backend/sql/010-datos-de-cuenta.sql` antes de iniciar la versión que incorpora el nick y la fecha de nacimiento. Ambos campos son opcionales. En `/perfil/mi-cuenta`, el cliente puede editar sus datos y cambiar su contraseña con la contraseña actual. El cambio conserva la sesión actual, cierra las demás e invalida los enlaces de recuperación pendientes.
+
+La confirmación de una compra simulada requiere iniciar sesión. El backend verifica los precios y las existencias en Dolibarr y guarda una copia de los productos, el total y las direcciones del pedido. En `/perfil/pedidos`, cada cliente puede ver sus pedidos y registrar una solicitud de devolución por pedido. Las solicitudes forman parte de la demostración.
 
 Express guarda las contraseñas con scrypt y los identificadores de sesión como hashes. Una sesión normal caduca a las 12 horas. La opción de recordar la sesión la conserva durante 30 días. Sirve la web y la API bajo el mismo sitio y usa HTTPS en producción.
 
-### Correos de cuenta
+## Valoraciones de productos
 
-Aplica `backend/sql/002-password-resets.sql` en la base `corebyte`. Configura SMTP y remitente en Dolibarr. El backend usa el transporte de Dolibarr a través de PHP CLI, sin guardar otra copia de las credenciales SMTP. Configura `DOLIBARR_ROOT` con la ruta local a `htdocs`, y `PHP_EXECUTABLE` si `php` no está en el PATH.
+El script `backend/sql/003-product-reviews.sql` usa el esquema `corebyte_dolibar`, el prefijo `llx_` para Dolibarr y la tabla `users` de la tienda. Si tu instalación usa otros nombres, ajusta las referencias del script y el nombre de la tabla en `backend/src/services/reviewService.js`.
+
+Concede al usuario de aplicación los permisos para leer y guardar reseñas.
+
+```sql
+GRANT SELECT, INSERT, UPDATE ON corebyte_dolibar.corebyte_product_reviews TO 'corebyte_app'@'127.0.0.1';
+```
+
+Cada cliente con sesión puede guardar y editar una valoración de 1 a 5 estrellas por producto y añadir un comentario opcional. Las valoraciones y los comentarios son públicos en la ficha. Las tarjetas del catálogo muestran la media y el número de valoraciones.
+
+## Correos de cuenta
+
+Configura SMTP y remitente en Dolibarr. El backend usa el transporte de Dolibarr a través de PHP CLI, sin guardar otra copia de las credenciales SMTP. Configura `DOLIBARR_ROOT` con la ruta local a `htdocs`, y `PHP_EXECUTABLE` si `php` no está en el PATH.
 
 Configura `COREBYTE_PUBLIC_URL` con la URL pública de la web. Usa HTTPS al desplegar y mantén el enlace con localhost para desarrollo local. El registro envía una bienvenida. La recuperación envía un enlace de un solo uso que caduca a los 30 minutos y cierra las sesiones anteriores al cambiar la contraseña.
+
+## Información legal
+
+Las páginas de aviso legal, privacidad y cookies describen la versión académica local. Antes de publicar, completa las variables públicas `VITE_LEGAL_*` en `frontend/.env` y confirma el titular, los destinatarios de datos, el correo de derechos, los plazos de conservación, los proveedores y las transferencias aplicables. Revisa las cookies y servicios externos del despliegue. Si añades almacenamiento no estrictamente necesario, configura el consentimiento antes de activarlo.
+
+Antes de habilitar compras reales, revisa las condiciones de contratación, información de precios y entrega, desistimiento, garantías, reclamaciones, accesibilidad y seguridad de los productos. Los textos de la versión académica no describen esos servicios.

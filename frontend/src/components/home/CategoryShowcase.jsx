@@ -8,7 +8,7 @@ const categories = [
   ['Ordenadores de sobremesa','pc-workstation.jpg','workstation'],
   ['Placas base','mobo-z790.jpg','placa base'],
   ['Memoria RAM','ram-ddr5.jpg','memoria RAM'],
-  ['SSD NVMe','category-ssd.jpg','SSD NVMe'],
+  ['SSD NVMe','category-ssd.png','SSD NVMe'],
   ['Monitores','monitor-27.jpg','monitor'],
 ];
 export default function CategoryShowcase() {

@@ -1,0 +1,84 @@
+.corebyte-workspace {
+	min-width: 0;
+}
+
+.corebyte-workspace-nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-bottom: 16px;
+	padding-bottom: 10px;
+	border-bottom: 1px solid var(--colortextbackline, #abb4bc);
+}
+
+.corebyte-workspace-nav a {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px;
+	border-radius: 6px;
+}
+
+.corebyte-workspace-nav [aria-current="page"],
+.corebyte-workspace-nav a:hover {
+	background: var(--colorbacklinepair, #edf2f7);
+	font-weight: 700;
+}
+
+.corebyte-workspace-main {
+	min-width: 0;
+}
+
+.corebyte-workspace-main h2 {
+	margin: 0 0 10px;
+}
+
+.corebyte-home-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+	gap: 12px;
+}
+
+.corebyte-home-card {
+	padding: 14px;
+	border: 1px solid var(--colortextbackline, #abb4bc);
+	border-radius: 6px;
+}
+
+.corebyte-home-card h3 {
+	margin: 0 0 8px;
+}
+
+.corebyte-home-card p {
+	margin: 0 0 12px;
+}
+
+.corebyte-home-card .corebyte-management-actions {
+	margin-bottom: 0;
+}
+
+.corebyte-management-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-bottom: 12px;
+}
+
+.corebyte-management-actions .button {
+	margin: 0;
+}
+
+.corebyte-management-actions [aria-current="page"] {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+#corebyte-workspace-frame {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	height: max(540px, 72vh);
+	border: 1px solid var(--colortextbackline, #abb4bc);
+	border-radius: 6px;
+}
+
