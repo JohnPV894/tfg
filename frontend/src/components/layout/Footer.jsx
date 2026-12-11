@@ -27,19 +27,25 @@ export default function Footer({ onDemoAction }) {
           <div className="footer-col">
             <h4>Información</h4>
             <ul>
-              <li><button type="button" className="footer-btn-link" onClick={() => onDemoAction?.('Envíos y devoluciones', 'Esta sección todavía está en desarrollo.')}>Envíos y devoluciones</button></li>
-              <li><button type="button" className="footer-btn-link" onClick={() => onDemoAction?.('Ayuda', 'La atención al cliente todavía no está disponible en esta demostración.')}>Ayuda y contacto</button></li>
+              <li><Link to="/ayuda">Ayuda y preguntas frecuentes</Link></li>
+              <li><Link to="/contacto">Contacto</Link></li>
+              <li><button type="button" className="footer-btn-link" onClick={() => onDemoAction?.('Envíos y devoluciones', 'La tienda es una demostración académica: no se realizan envíos ni devoluciones reales.')}>Envíos y devoluciones</button></li>
               <li><Link to="/aviso-legal">Aviso legal</Link></li>
               <li><Link to="/politica-de-privacidad">Política de privacidad</Link></li>
               <li><Link to="/politica-de-cookies">Política de cookies</Link></li>
             </ul>
+          </div>
+          <div className="footer-col footer-col--location">
+            <h4>CoreByte en Vigo</h4>
+            <p>Vigo, Pontevedra<br />Galicia · España</p>
+            <span className="footer-demo-pill">Proyecto académico · datos de ejemplo</span>
           </div>
         </div>
       </div>
       <div className="footer-bottom">
         <div className="container footer-bottom__inner">
           <span>© 2026 CoreByte</span>
-          <span>Proyecto académico · Tienda de demostración, sin venta real</span>
+          <span>Proyecto académico · catálogo y pedidos de demostración</span>
         </div>
       </div>
     </footer>

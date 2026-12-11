@@ -11,6 +11,8 @@ import FavoritesPage from './pages/FavoritesPage';
 import ProfilePage from './pages/ProfilePage';
 import AuthPage from './pages/AuthPage';
 import LegalPage, { legalTitles } from './pages/LegalPage';
+import HelpPage from './pages/HelpPage';
+import ContactPage from './pages/ContactPage';
 import { requestAuth } from './services/authService';
 import { SavedProductsProvider } from './services/SavedProducts';
 
@@ -68,6 +70,8 @@ export default function App() {
               element={<CartPage key={user?.id} onDemoAction={handleAction} usuario={user} alVencerSesion={() => setUser(null)} />}
             />
             <Route path="/favoritos" element={<FavoritesPage onDemoAction={handleAction} />} />
+            <Route path="/ayuda" element={<HelpPage />} />
+            <Route path="/contacto" element={<ContactPage />} />
             <Route path="/perfil/pedidos/:pedidoId" element={<ProfilePage key={user?.id} user={user} onSessionChange={setUser} />} />
             <Route
               path="/perfil/:section?"

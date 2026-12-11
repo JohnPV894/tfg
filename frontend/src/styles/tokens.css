@@ -1,25 +1,25 @@
 :root {
   /* Paleta principal del proyecto */
-  --color-navy: #00204a;
-  --color-navy-deep: #001736;
-  --color-blue: #005792;
-  --color-blue-hover: #004675;
-  --color-cyan: #00bbf0;
-  --color-amber: #fdb44b;
-  --color-amber-hover: #e8a038;
+  --color-navy: #101d35;
+  --color-navy-deep: #091326;
+  --color-blue: #145ee8;
+  --color-blue-hover: #0c4dc4;
+  --color-cyan: #68d9d2;
+  --color-amber: #ffc66d;
+  --color-amber-hover: #f3b550;
 
   /* Neutros básicos */
   --color-white: #ffffff;
-  --color-bg: #fafafa;
+  --color-bg: #f4f7fb;
   --color-surface: #ffffff;
-  --color-surface-alt: #f8f9fb;
-  --color-border: #d5dce4;
-  --color-border-strong: #b8c4d1;
+  --color-surface-alt: #f1f5fa;
+  --color-border: #dce4ee;
+  --color-border-strong: #bcc9d9;
 
   /* Texto */
-  --color-text: #1f2937;
-  --color-text-muted: #556274;
-  --color-text-light: #7c8798;
+  --color-text: #17243a;
+  --color-text-muted: #53627a;
+  --color-text-light: #75839a;
 
   /* Estados */
   --color-success: #166534;
@@ -28,7 +28,8 @@
   --color-danger-bg: #fee2e2;
 
   /* Radios y layout sencillos */
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --container-max: 1240px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --container-max: 1260px;
 }

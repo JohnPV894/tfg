@@ -1,0 +1,45 @@
+.help-page { padding-bottom: 32px; }
+.help-hero { position: relative; overflow: hidden; background: var(--color-navy); color: #fff; }
+.help-hero::before { content: ''; position: absolute; width: 580px; height: 580px; right: 2%; top: -60%; border-radius: 50%; background: radial-gradient(circle, rgba(20,94,232,.5), rgba(20,94,232,0) 69%); pointer-events: none; }
+.help-hero__inner { min-height: 405px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr); align-items: center; gap: clamp(24px, 7vw, 100px); padding-top: 40px; padding-bottom: 44px; position: relative; z-index: 1; }
+.help-hero__copy { max-width: 700px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--color-blue); font-size: .76rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+.help-hero .eyebrow { color: var(--color-cyan); }
+.help-hero h1 { margin: 18px 0 12px; max-width: 620px; font-size: clamp(2.5rem, 5.4vw, 4.7rem); line-height: 1.02; letter-spacing: -.055em; font-weight: 700; }
+.help-hero__copy > p:not(.help-hero__note) { max-width: 530px; margin: 0 0 24px; color: #c2cee0; font-size: 1.06rem; }
+.help-search { display: flex; align-items: center; gap: 12px; max-width: 590px; min-height: 58px; padding: 0 14px 0 18px; border: 1px solid rgba(255,255,255,.26); border-radius: 14px; background: #fff; color: var(--color-text-muted); box-shadow: 0 14px 36px rgba(0,0,0,.16); }
+.help-search input { width: 100%; min-width: 0; height: 54px; border: 0; outline: 0; color: var(--color-text); background: transparent; font: inherit; }
+.help-search kbd { display: grid; place-items: center; width: 30px; height: 30px; flex: 0 0 auto; border: 1px solid var(--color-border); border-radius: 8px; color: var(--color-text-light); font-size: 1.1rem; }
+.help-hero__note { margin: 15px 0 0; color: #a7b6cb; font-size: .78rem; }
+.help-hero__art { min-height: 280px; display: grid; place-items: center; position: relative; }
+.help-orbit { position: absolute; border: 1px solid rgba(104,217,210,.24); border-radius: 50%; transform: rotate(-24deg); }
+.help-orbit--one { width: 290px; height: 190px; }
+.help-orbit--two { width: 350px; height: 230px; transform: rotate(38deg); }
+.help-art-card { position: relative; width: min(100%, 300px); min-height: 240px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid rgba(255,255,255,.27); border-radius: 20px; background: linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.06)); box-shadow: 0 30px 60px rgba(2,8,23,.35); backdrop-filter: blur(12px); transform: rotate(3deg); }
+.help-art-card__label,.help-art-card__footer { color: #b6c7df; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; }
+.help-art-card__symbol { color: var(--color-cyan); }
+.help-art-card strong { font-size: 1.35rem; line-height: 1.2; letter-spacing: -.035em; }
+.help-art-card__footer { display: inline-flex; align-items: center; gap: 8px; letter-spacing: .03em; text-transform: none; }
+.help-art-card__footer i { width: 7px; height: 7px; background: var(--color-cyan); border-radius: 50%; }
+.help-content { padding-top: clamp(38px, 6vw, 72px); padding-bottom: 30px; }
+.help-section-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 24px; }
+.help-section-heading h2,.help-contact-cta h2 { margin: 7px 0 0; font-size: clamp(1.7rem, 3vw, 2.45rem); line-height: 1.1; letter-spacing: -.04em; color: var(--color-navy); }
+.help-result-count { color: var(--color-text-muted); font-size: .85rem; }
+.help-topic { display: grid; grid-template-columns: minmax(210px, .42fr) minmax(0, 1fr); gap: clamp(22px, 5vw, 72px); padding: 25px 0; border-top: 1px solid var(--color-border); }
+.help-topic__title { display: flex; align-items: flex-start; gap: 13px; }
+.help-topic__icon { display: grid; place-items: center; width: 42px; height: 42px; flex: 0 0 auto; border: 1px solid #c8d8f4; border-radius: 13px; color: var(--color-blue); background: #edf3ff; }
+.help-topic__index { color: var(--color-text-light); font: 650 .67rem/1.2 'Consolas', monospace; letter-spacing: .11em; }
+.help-topic h3 { margin: 5px 0 0; color: var(--color-navy); font-size: 1.15rem; }
+.help-faq-list { border-top: 1px solid var(--color-border); }
+.help-faq { border-bottom: 1px solid var(--color-border); }
+.help-faq summary { min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 14px 4px; color: var(--color-navy); font-weight: 650; cursor: pointer; list-style: none; }
+.help-faq summary::-webkit-details-marker { display: none; }
+.help-faq summary span { display: grid; place-items: center; width: 30px; height: 30px; flex: 0 0 auto; border-radius: 50%; background: #edf3ff; color: var(--color-blue); font-size: 1.2rem; transition: transform 150ms ease; }
+.help-faq[open] summary span { transform: rotate(45deg); }
+.help-faq p { max-width: 680px; margin: 0; padding: 0 36px 18px 4px; color: var(--color-text-muted); }
+.help-empty { padding: 28px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: #fff; color: var(--color-text-muted); }
+.help-empty a { color: var(--color-blue); text-decoration: underline; }
+.help-contact-cta { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: clamp(24px, 4vw, 42px); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: linear-gradient(105deg, #fff, #edf4ff); }
+.help-contact-cta p { max-width: 580px; margin: 10px 0 0; color: var(--color-text-muted); }
+@media (max-width: 760px) { .help-hero__inner { grid-template-columns: 1fr; min-height: 0; padding-top: 48px; } .help-hero__art { min-height: 250px; } .help-topic { grid-template-columns: 1fr; gap: 16px; } .help-contact-cta { align-items: flex-start; flex-direction: column; } }
+@media (max-width: 480px) { .help-hero h1 { font-size: 2.7rem; } .help-search { padding-left: 13px; } .help-search input { font-size: .88rem; } .help-art-card { width: 265px; min-height: 220px; } .help-orbit--two { width: 290px; } .help-section-heading { align-items: flex-start; flex-direction: column; gap: 8px; } }

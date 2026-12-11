@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Cpu, Flame, ShieldCheck, Sparkles, Wrench } from 'lucide-react';
+import { ArrowRight, Cpu, Flame, HelpCircle, Sparkles } from 'lucide-react';
 import { formatPrice, getDiscountPercentage } from '../../utils/formatters';
 import './HeroSection.css';
 
@@ -23,12 +23,12 @@ export default function HeroSection({ spotlightProduct, onDemoAction }) {
           <div className="hero-main-banner__content">
             <span className="hero-eyebrow">
               <Sparkles size={14} />
-              Campaña Hardware 2026
+              Componentes para cada idea
             </span>
-            <h1>Potencia profesional para Gaming, IA y Workstations</h1>
+            <h1>Arma tu próximo gran proyecto.</h1>
             <p>
-              Descubre portátiles de última generación, tarjetas gráficas RTX Serie 40,
-              procesadores Ryzen X3D y monitores Nano IPS con entrega rápida y garantía oficial.
+              Explora computadoras, componentes y periféricos en un catálogo conectado a Dolibarr.
+              Encuentra las piezas que encajan con lo que quieres crear.
             </p>
 
             <div className="hero-cta-group">
@@ -38,53 +38,44 @@ export default function HeroSection({ spotlightProduct, onDemoAction }) {
               </Link>
               <a href="#ofertas" className="btn hero-secondary-btn">
                 <Flame size={17} />
-                <span>Ver ofertas activas</span>
+                <span>Ver productos</span>
               </a>
             </div>
 
             <div className="hero-metrics">
               <div className="hero-metric">
                 <Cpu size={16} />
-                <span>Componentes verificados</span>
+                <span>Catálogo conectado</span>
               </div>
               <div className="hero-metric">
-                <ShieldCheck size={16} />
-                <span>3 años de garantía</span>
+                <HelpCircle size={16} />
+                <span>Ayuda para elegir</span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Columna lateral derecha inspirada en xcom-shop.ru */}
+        {/* Enlaces de ayuda y producto destacado */}
         <div className="hero-side-stack">
           <div className="hero-side-card hero-side-card--config">
             <div className="hero-side-card__top">
-              <span className="hero-side-pill">Herramienta visual</span>
-              <Wrench size={20} className="hero-side-card__icon" />
+              <span className="hero-side-pill">Estamos para ayudarte</span>
+              <HelpCircle size={20} className="hero-side-card__icon" />
             </div>
-            <h3>Configurador de PC a medida</h3>
+            <h3>¿No sabes por dónde empezar?</h3>
             <p>
-              Selecciona placa, procesador, gráfica y memoria con verificación visual de montaje.
+              Consulta respuestas sobre el catálogo, las cuentas y la compatibilidad de componentes.
             </p>
-            <button
-              type="button"
-              className="hero-side-link-btn"
-              onClick={() =>
-                onDemoAction?.(
-                  'Configurador PC (visual)',
-                  'Acceso estético al configurador. En esta fase no ejecuta lógica real ni modifica la base de datos.'
-                )
-              }
-            >
-              <span>Abrir configurador</span>
+            <Link to="/ayuda" className="hero-side-link-btn">
+              <span>Visitar centro de ayuda</span>
               <ArrowRight size={15} />
-            </button>
+            </Link>
           </div>
 
           <div className="hero-side-card hero-side-card--spotlight">
             <div className="hero-side-card__top">
               <span className="hero-side-pill hero-side-pill--amber">
-                Producto destacado BD
+              Selección del catálogo
               </span>
               {discount > 0 && (
                 <span className="hero-discount-chip">-{discount}%</span>
@@ -117,10 +108,10 @@ export default function HeroSection({ spotlightProduct, onDemoAction }) {
               </Link>
             ) : (
               <div className="spotlight-placeholder">
-                <h4>Oferta especial conectada a Dolibarr</h4>
+                <h4>Productos conectados a Dolibarr</h4>
                 <p>
-                  Cuando la colección de productos responde desde Dolibarr, aquí se muestra una
-                  oferta real destacada.
+                  Cuando la colección de productos responde desde Dolibarr, aquí se muestra
+                  un elemento destacado del catálogo.
                 </p>
               </div>
             )}

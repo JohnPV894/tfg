@@ -76,7 +76,7 @@ export default function Header({ onDemoAction, user }) {
                 <span className="brand-logo__name">
                   Core<span>Byte</span>
                 </span>
-                <span className="brand-logo__tagline">Informática y componentes</span>
+                <span className="brand-logo__tagline">Tecnología para avanzar</span>
               </span>
             </Link>
 
@@ -179,6 +179,8 @@ export default function Header({ onDemoAction, user }) {
                 {item.label}
               </Link>
             ))}
+            <Link to="/ayuda" className="category-nav-pill category-nav-pill--service">Ayuda</Link>
+            <Link to="/contacto" className="category-nav-pill category-nav-pill--service">Contacto</Link>
           </div>
 
         </div>

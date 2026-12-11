@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { fetchProducts } from '../services/productService';
+import HeroSection from '../components/home/HeroSection';
 import CategoryShowcase from '../components/home/CategoryShowcase';
 import BrandsStrip from '../components/home/BrandsStrip';
 import ProductCard from '../components/products/ProductCard';
@@ -52,7 +53,7 @@ export default function HomePage({ onDemoAction }) {
 
   return (
     <div className="home-page">
-      <div className="container home-intro"><h1>Ordenadores y componentes</h1><p>Encuentra tu próximo equipo o la pieza que necesitas cambiar.</p></div>
+      <HeroSection spotlightProduct={visibleOffers[0]} onDemoAction={onDemoAction} />
       <CategoryShowcase />
 
       {/* Sección Ofertas */}
