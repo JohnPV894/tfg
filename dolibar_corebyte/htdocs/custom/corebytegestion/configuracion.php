@@ -18,6 +18,14 @@ $campos = array(
 );
 $datos = (array) json_decode(getDolGlobalString('COREBYTEGESTION_DATOS_LEGALES'), true);
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && GETPOST('action', 'aZ09', 2) === 'borrar' && GETPOSTINT('confirmar', 2)) {
+	if (dolibarr_del_const($db, 'COREBYTEGESTION_DATOS_LEGALES', $conf->entity) > 0) {
+		header('Location: '.$url, true, 303);
+		exit;
+	}
+	setEventMessages($langs->trans('CorebyteLegalSaveError'), null, 'errors');
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && GETPOST('action', 'aZ09', 2) === 'guardar') {
 	$errores = array();
 	foreach ($campos as $clave => list($etiqueta, $tipo, $limite)) {
@@ -64,6 +72,14 @@ print load_fiche_titre($titulo, '', 'setup');
 		<button class="button button-save" type="submit"><?php print $langs->trans('Save'); ?></button>
 	</div>
 </form>
+<?php if ($datos) { ?>
+<form method="post" action="<?php print dol_escape_htmltag($url); ?>">
+	<input type="hidden" name="token" value="<?php print newToken(); ?>">
+	<input type="hidden" name="action" value="borrar">
+	<label><input name="confirmar" type="checkbox" value="1" required> <?php print $langs->trans('CorebyteClearLegal'); ?></label>
+	<button class="button" type="submit"><?php print $langs->trans('Delete'); ?></button>
+</form>
+<?php } ?>
 <?php
 llxFooter();
 $db->close();

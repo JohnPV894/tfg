@@ -9,6 +9,10 @@ if (empty($user->id) || empty($user->admin) || !empty($user->socid) || !isModEna
 
 $langs->load('corebytegestion@corebytegestion');
 $pageUrl = dol_buildpath('/corebytegestion/customers.php', 1);
+if (in_array(GETPOST('modo', 'aZ09'), array('crear', 'ver', 'editar', 'eliminar'), true)) {
+	require __DIR__.'/cuenta.php';
+	return;
+}
 $query = dol_substr(trim(GETPOST('q', 'alphanohtml')), 0, 120);
 $page = max(0, min(100000, GETPOSTINT('page')));
 $pageSize = 25;

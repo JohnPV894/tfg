@@ -13,6 +13,7 @@ const frontendIndexFile = path.join(frontendDistDir, 'index.html');
 const hasFrontendBuild = fs.existsSync(frontendIndexFile);
 
 const app = express();
+if (process.env.COREBYTE_TRUST_PROXY === 'loopback') app.set('trust proxy', 'loopback');
 
 const allowedOrigins = (process.env.CLIENT_ORIGIN || 'http://localhost:5173')
   .split(',')

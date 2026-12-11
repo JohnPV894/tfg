@@ -1,3 +1,5 @@
+import { execFile } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { getPool } from '../config/db.js';
 import { AuthError } from './authService.js';
 import { isProductId, listProducts } from './dolibarrService.js';
@@ -7,6 +9,22 @@ import { validarFacturacion } from './facturacionService.js';
 const costosEntrega = new Map([['estandar', 0], ['express', 599]]);
 const metodosPago = new Set(['visa', 'mastercard', 'transferencia']);
 const columnasHistorial = 'id, articulos, total_centavos, creado_en, devolucion_solicitada_en';
+const puentePedidos = fileURLToPath(new URL('../../scripts/registrar-pedido.php', import.meta.url));
+
+function registrarEnDolibarr(pedido) {
+  return new Promise((resolve, reject) => {
+    const proceso = execFile(process.env.PHP_EXECUTABLE || 'php', [puentePedidos], {
+      timeout: 20000,
+      windowsHide: true,
+    }, (error, _salida, diagnostico) => {
+      if (!error) return resolve();
+      console.error('CoreByte: error al registrar el pedido en Dolibarr.', diagnostico.trim() || error.code);
+      reject(new AuthError(503, 'No pudimos registrar el pedido en Dolibarr. Intenta de nuevo.'));
+    });
+    proceso.stdin.on('error', () => {});
+    proceso.stdin.end(JSON.stringify(pedido));
+  });
+}
 
 function presentarPedido(fila) {
   return {
@@ -33,6 +51,16 @@ export async function listarPedidos(usuarioId) {
     [usuarioId],
   );
   return filas.map(presentarPedido);
+}
+
+export async function consultarPedido(usuarioId, pedidoId) {
+  if (!/^[1-9]\d{0,9}$/.test(pedidoId)) throw new AuthError(404, 'Pedido no encontrado.');
+  const [[fila]] = await getPool().execute(
+    `SELECT ${columnasHistorial}, entrega, pago, direccion_envio FROM corebyte_pedidos WHERE usuario_id = ? AND id = ?`,
+    [usuarioId, pedidoId],
+  );
+  if (!fila) throw new AuthError(404, 'Pedido no encontrado.');
+  return { ...presentarPedido(fila), entrega: fila.entrega, pago: fila.pago, direccionEnvio: fila.direccion_envio };
 }
 
 export async function confirmarPedido(usuarioId, datos) {
@@ -69,19 +97,13 @@ export async function confirmarPedido(usuarioId, datos) {
     total + linea.cantidad * linea.precioCentavos, costosEntrega.get(entrega));
   if (!Number.isSafeInteger(totalCentavos)) throw new AuthError(400, 'El total del pedido supera el máximo permitido.');
 
-  try {
-    await getPool().execute(
-      `INSERT INTO corebyte_pedidos
-         (usuario_id, clave_confirmacion, correo, direccion_envio, direccion_facturacion, articulos,
-          entrega, pago, total_centavos, creado_en)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP())`,
-      [usuarioId, clave, correo, JSON.stringify(direccionEnvio), JSON.stringify(direccionFacturacion),
-        JSON.stringify(lineas), entrega, pago, totalCentavos],
-    );
-  } catch (error) {
-    if (error.code !== 'ER_DUP_ENTRY') throw error;
-  }
-  return buscarConfirmacion(usuarioId, clave);
+  await registrarEnDolibarr({
+    usuarioId, clave, correo, direccionEnvio, direccionFacturacion, lineas,
+    entrega, pago, totalCentavos, envioCentavos: costosEntrega.get(entrega),
+  });
+  const confirmado = await buscarConfirmacion(usuarioId, clave);
+  if (!confirmado) throw new AuthError(503, 'No pudimos registrar el pedido en Dolibarr. Intenta de nuevo.');
+  return confirmado;
 }
 
 export async function solicitarDevolucion(usuarioId, pedidoId) {

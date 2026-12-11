@@ -68,6 +68,7 @@ export default function App() {
               element={<CartPage key={user?.id} onDemoAction={handleAction} usuario={user} alVencerSesion={() => setUser(null)} />}
             />
             <Route path="/favoritos" element={<FavoritesPage onDemoAction={handleAction} />} />
+            <Route path="/perfil/pedidos/:pedidoId" element={<ProfilePage key={user?.id} user={user} onSessionChange={setUser} />} />
             <Route
               path="/perfil/:section?"
               element={<ProfilePage key={user?.id} user={user} onSessionChange={setUser} />}

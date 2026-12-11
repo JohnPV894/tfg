@@ -1,2 +1,16 @@
-/* Only loaded by the workspace in its same-origin frame. */
+/* This stylesheet is injected only into the embedded workspace. */
 #id-top { display: none; }
+body {
+	--colortextbackline: #d3ded7;
+	--colorbacklinepair: #f2f6f0;
+	--colorbacklineimpair: #fffefa;
+	background: #fffefa;
+}
+
+.titre { color: #1b302c; }
+.liste_titre { background: #e0efe7; color: #1b302c; }
+.button, .butAction { border-radius: 8px; }
+:where(a, button, input, select, textarea):focus-visible {
+	outline: 2px solid #1e6955;
+	outline-offset: 2px;
+}

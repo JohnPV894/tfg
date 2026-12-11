@@ -15,7 +15,7 @@ import { passwordResetLink, sendPasswordReset, sendWelcome } from '../services/a
 import { DolibarrError, getProduct, isProductId } from '../services/dolibarrService.js';
 import { getOwnReview, saveReview } from '../services/reviewService.js';
 import { eliminarDireccion, guardarDireccion, listarDirecciones } from '../services/direccionesService.js';
-import { confirmarPedido, listarPedidos, solicitarDevolucion } from '../services/pedidosService.js';
+import { confirmarPedido, consultarPedido, listarPedidos, solicitarDevolucion } from '../services/pedidosService.js';
 
 async function profileUser(req) {
   const user = await getSessionUser(readToken(req));
@@ -138,6 +138,10 @@ export default function createAuthRoutes(allowedOrigins) {
   router.get('/pedidos', handle(async (req, res) => {
     const { id } = await profileUser(req);
     res.json({ pedidos: await listarPedidos(id) });
+  }));
+  router.get('/pedidos/:id', handle(async (req, res) => {
+    const { id } = await profileUser(req);
+    res.json({ pedido: await consultarPedido(id, req.params.id) });
   }));
   router.post('/pedidos', handle(async (req, res) => {
     const { id } = await profileUser(req);

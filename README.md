@@ -43,6 +43,10 @@ Aplica `backend/sql/010-datos-de-cuenta.sql` antes de iniciar la versión que in
 
 La confirmación de una compra simulada requiere iniciar sesión. El backend verifica los precios y las existencias en Dolibarr y guarda una copia de los productos, el total y las direcciones del pedido. En `/perfil/pedidos`, cada cliente puede ver sus pedidos y registrar una solicitud de devolución por pedido. Las solicitudes forman parte de la demostración.
 
+Cada compra nueva también crea un pedido en borrador en Dolibarr. En Gestión CoreByte, abre **Pedidos → Pedidos de la tienda** y busca la referencia de cliente `DEMO-…`. La tienda confirma el pedido cuando ambos registros se guardan en la base compartida.
+
+Para habilitar la integración, activa los módulos Pedidos y Terceros en Dolibarr. Crea un usuario interno activo con permiso para crear pedidos y terceros, y asigna su nombre de usuario a `DOLIBARR_ORDER_USER`. Configura `DOLIBARR_ROOT` y, si hace falta, `PHP_EXECUTABLE`. El proceso PHP usa la conexión de Dolibarr con acceso de escritura a `corebyte_pedidos` y lectura a `users` en la base compartida.
+
 Express guarda las contraseñas con scrypt y los identificadores de sesión como hashes. Una sesión normal caduca a las 12 horas. La opción de recordar la sesión la conserva durante 30 días. Sirve la web y la API bajo el mismo sitio y usa HTTPS en producción.
 
 ## Valoraciones de productos
