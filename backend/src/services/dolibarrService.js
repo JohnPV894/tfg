@@ -1,5 +1,6 @@
 import http from 'node:http';
 import https from 'node:https';
+import { fotoLocalProducto } from './fotosCatalogo.js';
 
 const pageSize = 100;
 const shopFilter = '(t.tosell:=:1) and (t.fk_product_type:=:0)';
@@ -109,6 +110,7 @@ function mapProduct(raw) {
   const referencia = ofertaWeb ? precioBase : precioAnterior;
   const oldPrice = Number.isFinite(referencia) && referencia > precioActual ? referencia / 100 : null;
   const isFeatured = isEnabled(options.options_featured);
+  const foto = fotoLocalProducto(raw.ref, raw.label);
   return {
     _id: id,
     id,
@@ -121,7 +123,8 @@ function mapProduct(raw) {
     brand: options.options_brand || brand || '',
     category: options.options_category || category || '',
     subcategory: options.options_subcategory || subcategory || '',
-    image: '/api/products/' + id + '/image',
+    image: foto?.ruta ?? '/api/products/' + id + '/image',
+    ...(foto?.orientativa && { imagenOrientativa: true }),
     stock: Math.max(0, stock),
     featured: isFeatured,
     isFeatured,
@@ -184,6 +187,8 @@ export async function getProduct(id) {
 export async function getProductImage(id) {
   const product = await readShopProduct(id, false);
   if (!product) return null;
+  const foto = fotoLocalProducto(product.ref, product.label);
+  if (foto) return { rutaLocal: foto.ruta };
 
   const documents = await request('documents', {
     modulepart: 'product', id, sortfield: 'name', sortorder: 'asc', limit: 100,

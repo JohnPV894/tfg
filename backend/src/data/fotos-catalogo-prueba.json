@@ -1,0 +1,437 @@
+{
+    "DEMO-01-001": {
+        "modelo": "ASUS TUF Gaming A15",
+        "archivo": "97b64b515974e8761766.webp",
+        "orientativa": false
+    },
+    "DEMO-01-002": {
+        "modelo": "ASUS TUF Gaming F15",
+        "archivo": "57df3b31864615bdd155.webp",
+        "orientativa": false
+    },
+    "DEMO-01-003": {
+        "modelo": "ASUS TUF Gaming A17",
+        "archivo": "97b64b515974e8761766.webp",
+        "orientativa": false
+    },
+    "DEMO-02-001": {
+        "modelo": "ASUS Zenbook 14 OLED UX3402",
+        "archivo": "ec28369ae444a47d1a06.webp",
+        "orientativa": false
+    },
+    "DEMO-02-002": {
+        "modelo": "ASUS Vivobook 15 X1504",
+        "archivo": "7df64db02fd40ae5e581.webp",
+        "orientativa": false
+    },
+    "DEMO-02-003": {
+        "modelo": "ASUS ExpertBook B1 B1402",
+        "archivo": "67551f19938bfc899004.webp",
+        "orientativa": false
+    },
+    "DEMO-03-001": {
+        "modelo": "Dell Precision 3660 Tower",
+        "archivo": "c3baed2d19c1b04cbccd.webp",
+        "orientativa": false
+    },
+    "DEMO-03-002": {
+        "modelo": "Dell Precision 3680 Tower",
+        "archivo": "6c160df0fb210eb0738c.webp",
+        "orientativa": false
+    },
+    "DEMO-03-003": {
+        "modelo": "Dell Precision 7960 Tower",
+        "archivo": "3ed86555be9060c636a5.webp",
+        "orientativa": false
+    },
+    "DEMO-04-001": {
+        "modelo": "ASUS ExpertCenter PN42",
+        "archivo": "069fcc3ce42407dc1722.webp",
+        "orientativa": false
+    },
+    "DEMO-04-002": {
+        "modelo": "ASUS ExpertCenter PN64",
+        "archivo": "4f7ac177722722bb7005.webp",
+        "orientativa": false
+    },
+    "DEMO-04-003": {
+        "modelo": "ASUS ExpertCenter PN65",
+        "archivo": "e135d7ee6e6b00722e47.webp",
+        "orientativa": false
+    },
+    "DEMO-05-001": {
+        "modelo": "ASUS M3402WFA",
+        "archivo": "8cc7094bc0bc49ffe229.webp",
+        "orientativa": false
+    },
+    "DEMO-05-002": {
+        "modelo": "ASUS M3702WFA",
+        "archivo": "edec2889249862602dfc.webp",
+        "orientativa": false
+    },
+    "DEMO-05-003": {
+        "modelo": "ASUS ExpertCenter E5 AiO 24 E5402",
+        "archivo": "50e626497cc2b57ee025.webp",
+        "orientativa": false
+    },
+    "DEMO-06-001": {
+        "modelo": "Dell PowerEdge T150",
+        "archivo": "65cdc65bdf1bfc34dd91.webp",
+        "orientativa": false
+    },
+    "DEMO-06-002": {
+        "modelo": "Dell PowerEdge T350",
+        "archivo": "0ed0d2e6d15f08fcc9f3.webp",
+        "orientativa": false
+    },
+    "DEMO-06-003": {
+        "modelo": "Dell PowerEdge T550",
+        "archivo": "6245e836066f485aaa7e.webp",
+        "orientativa": false
+    },
+    "DEMO-07-001": {
+        "modelo": "NVIDIA GeForce RTX 4060 8 GB",
+        "archivo": "4f3fc25cf485a1e15dbf.webp",
+        "orientativa": true
+    },
+    "DEMO-07-002": {
+        "modelo": "NVIDIA GeForce RTX 4070 SUPER 12 GB",
+        "archivo": "f3acf208d3bc2a935abb.webp",
+        "orientativa": false
+    },
+    "DEMO-07-003": {
+        "modelo": "NVIDIA GeForce RTX 4080 SUPER 16 GB",
+        "archivo": "36eb940a79bd8329982a.webp",
+        "orientativa": false
+    },
+    "DEMO-08-001": {
+        "modelo": "AMD Ryzen 5 5600",
+        "archivo": "aa66560763b20feaa305.webp",
+        "orientativa": false
+    },
+    "DEMO-08-002": {
+        "modelo": "AMD Ryzen 7 5700X",
+        "archivo": "0fdc6a86a9a9b4472b4d.webp",
+        "orientativa": false
+    },
+    "DEMO-08-003": {
+        "modelo": "AMD Ryzen 9 5900X",
+        "archivo": "323f42abfe49ad2d7cf5.webp",
+        "orientativa": false
+    },
+    "DEMO-09-001": {
+        "modelo": "MSI PRO B650-P WIFI",
+        "archivo": "aa1ed1f7108b226b9fb1.webp",
+        "orientativa": false
+    },
+    "DEMO-09-002": {
+        "modelo": "MSI MAG B650M MORTAR WIFI",
+        "archivo": "02f9119eb8370f5fee4e.webp",
+        "orientativa": false
+    },
+    "DEMO-09-003": {
+        "modelo": "MSI MAG B650 TOMAHAWK WIFI",
+        "archivo": "269c96b6d07650c7c576.webp",
+        "orientativa": false
+    },
+    "DEMO-10-001": {
+        "modelo": "Corsair VENGEANCE LPX 16 GB DDR4",
+        "archivo": "bf2c63b22c0cf48f9741.webp",
+        "orientativa": false
+    },
+    "DEMO-10-002": {
+        "modelo": "Corsair VENGEANCE LPX 32 GB DDR4",
+        "archivo": "51b67dd655fff92eab86.webp",
+        "orientativa": false
+    },
+    "DEMO-10-003": {
+        "modelo": "Corsair VENGEANCE LPX 64 GB DDR4",
+        "archivo": "b0aab168c305054b8fe8.webp",
+        "orientativa": false
+    },
+    "DEMO-11-001": {
+        "modelo": "Corsair RM650e",
+        "archivo": "0cf5d13d7dd48f71fe1c.webp",
+        "orientativa": false
+    },
+    "DEMO-11-002": {
+        "modelo": "Corsair RM750e",
+        "archivo": "c1e25f24073703e4c789.webp",
+        "orientativa": false
+    },
+    "DEMO-11-003": {
+        "modelo": "Corsair RM850e",
+        "archivo": "2d17bc7bbada650a058d.webp",
+        "orientativa": false
+    },
+    "DEMO-12-001": {
+        "modelo": "Corsair 4000D AIRFLOW",
+        "archivo": "c0750f9cc863618847b9.webp",
+        "orientativa": false
+    },
+    "DEMO-12-002": {
+        "modelo": "Corsair 5000D AIRFLOW",
+        "archivo": "cc01f56f1a2ad7e22bf3.webp",
+        "orientativa": false
+    },
+    "DEMO-12-003": {
+        "modelo": "Corsair 7000D AIRFLOW",
+        "archivo": "66bd2a73310a1c9e1281.webp",
+        "orientativa": false
+    },
+    "DEMO-13-001": {
+        "modelo": "Samsung 980 PRO 500 GB",
+        "archivo": "d0a88291796a7f7f5795.webp",
+        "orientativa": false
+    },
+    "DEMO-13-002": {
+        "modelo": "Samsung 990 PRO 1 TB",
+        "archivo": "82248502edf77eed112e.webp",
+        "orientativa": false
+    },
+    "DEMO-13-003": {
+        "modelo": "Samsung 990 PRO 2 TB",
+        "archivo": "d1e53af42bac98b6df42.webp",
+        "orientativa": false
+    },
+    "DEMO-14-001": {
+        "modelo": "Samsung 870 EVO 500 GB",
+        "archivo": "7b26352af4e51d213fac.webp",
+        "orientativa": false
+    },
+    "DEMO-14-002": {
+        "modelo": "Samsung 870 EVO 1 TB",
+        "archivo": "bc3be76e98ad26dc246d.webp",
+        "orientativa": false
+    },
+    "DEMO-14-003": {
+        "modelo": "Samsung 870 EVO 2 TB",
+        "archivo": "bc3be76e98ad26dc246d.webp",
+        "orientativa": false
+    },
+    "DEMO-15-001": {
+        "modelo": "WD Red Plus 4 TB",
+        "archivo": "2af5e16dfd0b38a20399.webp",
+        "orientativa": true
+    },
+    "DEMO-15-002": {
+        "modelo": "WD Red Plus 8 TB",
+        "archivo": "2af5e16dfd0b38a20399.webp",
+        "orientativa": true
+    },
+    "DEMO-15-003": {
+        "modelo": "WD Red Plus 12 TB",
+        "archivo": "2af5e16dfd0b38a20399.webp",
+        "orientativa": true
+    },
+    "DEMO-16-001": {
+        "modelo": "Samsung Portable SSD T7 1 TB",
+        "archivo": "f52bad604d8ecd8d2a9f.webp",
+        "orientativa": false
+    },
+    "DEMO-16-002": {
+        "modelo": "Samsung Portable SSD T7 Shield 1 TB",
+        "archivo": "aae06517a9f56211a034.webp",
+        "orientativa": false
+    },
+    "DEMO-16-003": {
+        "modelo": "Samsung Portable SSD T9 2 TB",
+        "archivo": "73ff350a5c70dadcd02e.webp",
+        "orientativa": false
+    },
+    "DEMO-17-001": {
+        "modelo": "ASUS TUF Gaming VG249Q1A",
+        "archivo": "c0f4782aed4401954bbf.webp",
+        "orientativa": false
+    },
+    "DEMO-17-002": {
+        "modelo": "ASUS TUF Gaming VG27AQ1A",
+        "archivo": "9cda2c6fa03a4f7290e7.webp",
+        "orientativa": false
+    },
+    "DEMO-17-003": {
+        "modelo": "ASUS TUF Gaming VG259QM",
+        "archivo": "88bc309955f0b35ea88d.webp",
+        "orientativa": false
+    },
+    "DEMO-18-001": {
+        "modelo": "LG 27UL500-W",
+        "archivo": "919cac69b98da0c3e551.webp",
+        "orientativa": false
+    },
+    "DEMO-18-002": {
+        "modelo": "LG 27UP850-W",
+        "archivo": "c04e13c7475069dbc4e5.webp",
+        "orientativa": false
+    },
+    "DEMO-18-003": {
+        "modelo": "LG 32UN650-W",
+        "archivo": "358ee1e6cec6cca02862.webp",
+        "orientativa": false
+    },
+    "DEMO-19-001": {
+        "modelo": "LG UltraWide 34WP65C-B",
+        "archivo": "596b99b1774d117ddb65.webp",
+        "orientativa": false
+    },
+    "DEMO-19-002": {
+        "modelo": "LG UltraGear 34GN850-B",
+        "archivo": "247aa5106818fc60f885.webp",
+        "orientativa": false
+    },
+    "DEMO-19-003": {
+        "modelo": "LG UltraGear 34GP63A-B",
+        "archivo": "e62317f82ac46ec5708b.webp",
+        "orientativa": false
+    },
+    "DEMO-20-001": {
+        "modelo": "Ergotron LX Desk Monitor Arm",
+        "archivo": "719b5bc7ccf111aeb15d.webp",
+        "orientativa": false
+    },
+    "DEMO-20-002": {
+        "modelo": "Ergotron LX Dual Side-by-Side Arm",
+        "archivo": "e87d84a12b1f522fcc23.webp",
+        "orientativa": false
+    },
+    "DEMO-20-003": {
+        "modelo": "Ergotron HX Desk Monitor Arm",
+        "archivo": "403b28468839a742378f.webp",
+        "orientativa": false
+    },
+    "DEMO-21-001": {
+        "modelo": "Logitech G413 TKL SE",
+        "archivo": "49e4f6c0006260b84f45.webp",
+        "orientativa": false
+    },
+    "DEMO-21-002": {
+        "modelo": "Logitech G515 LIGHTSPEED TKL",
+        "archivo": "4feeaac419a410786e38.webp",
+        "orientativa": false
+    },
+    "DEMO-21-003": {
+        "modelo": "Logitech G915 TKL",
+        "archivo": "84b3cefe5637d007e171.webp",
+        "orientativa": false
+    },
+    "DEMO-22-001": {
+        "modelo": "Logitech G PRO Wireless",
+        "archivo": "5e144fcaaadd51ba80ed.webp",
+        "orientativa": false
+    },
+    "DEMO-22-002": {
+        "modelo": "Logitech G PRO X SUPERLIGHT",
+        "archivo": "45e0d674dd9a2bc54361.webp",
+        "orientativa": false
+    },
+    "DEMO-22-003": {
+        "modelo": "Logitech G PRO X SUPERLIGHT 2",
+        "archivo": "18e9dc159da460943d33.webp",
+        "orientativa": false
+    },
+    "DEMO-23-001": {
+        "modelo": "Logitech G PRO X",
+        "archivo": "274c834d834861884252.webp",
+        "orientativa": false
+    },
+    "DEMO-23-002": {
+        "modelo": "Logitech G733 LIGHTSPEED",
+        "archivo": "c058e067719629f4a16b.webp",
+        "orientativa": false
+    },
+    "DEMO-23-003": {
+        "modelo": "Logitech G435 LIGHTSPEED",
+        "archivo": "45d14d39f801a704d05f.webp",
+        "orientativa": false
+    },
+    "DEMO-24-001": {
+        "modelo": "Logitech BRIO 4K",
+        "archivo": "740b4183d5f8f76c3507.webp",
+        "orientativa": false
+    },
+    "DEMO-24-002": {
+        "modelo": "Logitech StreamCam",
+        "archivo": "30c157a945b0d0c06d1f.webp",
+        "orientativa": false
+    },
+    "DEMO-24-003": {
+        "modelo": "Logitech C922 Pro Stream",
+        "archivo": "3d871aa8e812260d0157.webp",
+        "orientativa": false
+    },
+    "DEMO-25-001": {
+        "modelo": "Brother DCP-L2530DW",
+        "archivo": "0f6e5f0ab9b4f35296c8.webp",
+        "orientativa": false
+    },
+    "DEMO-25-002": {
+        "modelo": "Brother DCP-L2550DN",
+        "archivo": "104e33178f24cecf8331.webp",
+        "orientativa": false
+    },
+    "DEMO-25-003": {
+        "modelo": "Brother MFC-L2710DW",
+        "archivo": "9d5b8a987aa281369458.webp",
+        "orientativa": false
+    },
+    "DEMO-26-001": {
+        "modelo": "TP-Link Archer AXE75",
+        "archivo": "e5744516b5a50fa580df.webp",
+        "orientativa": false
+    },
+    "DEMO-26-002": {
+        "modelo": "TP-Link Archer BE550",
+        "archivo": "86c0595b1421087f3dd6.webp",
+        "orientativa": false
+    },
+    "DEMO-26-003": {
+        "modelo": "TP-Link Archer BE800",
+        "archivo": "ad5255ee7af6166c4dce.webp",
+        "orientativa": false
+    },
+    "DEMO-27-001": {
+        "modelo": "TP-Link TL-SG108E",
+        "archivo": "75da13260981f5bbdf96.webp",
+        "orientativa": false
+    },
+    "DEMO-27-002": {
+        "modelo": "TP-Link TL-SG108PE",
+        "archivo": "bd7c73908d5f96a36fa3.webp",
+        "orientativa": false
+    },
+    "DEMO-27-003": {
+        "modelo": "TP-Link TL-SG2008P",
+        "archivo": "d08b830be1ba360d541e.webp",
+        "orientativa": false
+    },
+    "DEMO-28-001": {
+        "modelo": "TP-Link Deco X20",
+        "archivo": "69237afd74ce6970b4a3.webp",
+        "orientativa": false
+    },
+    "DEMO-28-002": {
+        "modelo": "TP-Link Deco X50",
+        "archivo": "5c4b68dffb468e47809a.webp",
+        "orientativa": false
+    },
+    "DEMO-28-003": {
+        "modelo": "TP-Link Deco XE75",
+        "archivo": "c1e71f5fd4363e11ce84.webp",
+        "orientativa": false
+    },
+    "DEMO-29-001": {
+        "modelo": "Synology DiskStation DS223j",
+        "archivo": "dba75a63efe813b0c249.webp",
+        "orientativa": false
+    },
+    "DEMO-29-002": {
+        "modelo": "Synology DiskStation DS224+",
+        "archivo": "a6b5c9b62a879acc1119.webp",
+        "orientativa": false
+    },
+    "DEMO-29-003": {
+        "modelo": "Synology DiskStation DS423+",
+        "archivo": "25831b57aa9ac7fa67ce.webp",
+        "orientativa": false
+    }
+}

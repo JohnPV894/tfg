@@ -27,7 +27,7 @@ export default function ProductCard({ product, onDemoAction }) {
         <Link to={`/producto/${product._id}`} className="product-card__image-box">
           <img
             src={product.image}
-            alt={product.name}
+            alt={product.imagenOrientativa ? `Imagen orientativa de ${product.name}` : product.name}
             loading="lazy"
             onError={(event) => {
               const imagen = event.currentTarget;

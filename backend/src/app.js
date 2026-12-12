@@ -49,6 +49,12 @@ app.use('/api', (_req, res) => {
   });
 });
 
+if (process.env.COREBYTE_FOTOS_LOCALES === '1') {
+  const carpetaFotos = path.resolve(__dirname, '../../frontend/public/images/fotos-catalogo-prueba');
+  app.use('/images/fotos-catalogo-prueba', express.static(carpetaFotos));
+  app.use('/images/fotos-catalogo-prueba', (_req, res) => res.status(404).end());
+}
+
 if (hasFrontendBuild) {
   app.use(express.static(frontendDistDir));
 

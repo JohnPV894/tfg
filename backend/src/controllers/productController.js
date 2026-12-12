@@ -95,5 +95,6 @@ export async function getProductReviews(req, res) {
 export const getImage = withProductId(async (id, res) => {
   const image = await getProductImage(id);
   if (!image) return res.status(404).end();
+  if (image.rutaLocal) return res.set('Cache-Control', 'no-store').redirect(image.rutaLocal);
   return res.set('X-Content-Type-Options', 'nosniff').type(image.type).send(image.bytes);
 });

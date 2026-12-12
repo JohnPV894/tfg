@@ -159,6 +159,7 @@ export default function ProductDetailPage({ onDemoAction, user }) {
             </div>
 
             <div className="detail-gallery__meta-strip">
+              {product.imagenOrientativa && <span>Imagen orientativa</span>}
               <span>Marca: <strong>{product.brand}</strong></span>
               {product.sku && <span>Ref.: <code>{product.sku}</code></span>}
             </div>
