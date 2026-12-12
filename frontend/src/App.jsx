@@ -7,6 +7,7 @@ import HomePage from './pages/HomePage';
 import CatalogPage from './pages/CatalogPage';
 import ProductDetailPage from './pages/ProductDetailPage';
 import CartPage from './pages/CartPage';
+import ConfiguradorPage from './pages/ConfiguradorPage';
 import FavoritesPage from './pages/FavoritesPage';
 import ProfilePage from './pages/ProfilePage';
 import AuthPage from './pages/AuthPage';
@@ -56,14 +57,14 @@ export default function App() {
       <SavedProductsProvider onNotice={showNotice}>
       <ScrollToTop />
       <div className="app-shell">
-        <Header onDemoAction={handleAction} user={user} />
+        <Header user={user} />
 
         <main className="app-main">
           <Routes>
-            <Route path="/" element={<HomePage onDemoAction={handleAction} />} />
+            <Route path="/" element={<HomePage />} />
             <Route
               path="/catalogo"
-              element={<CatalogPage onDemoAction={handleAction} />}
+              element={<CatalogPage />}
             />
             <Route
               path="/producto/:id"
@@ -73,7 +74,8 @@ export default function App() {
               path="/carrito"
               element={<CartPage key={user?.id} onDemoAction={handleAction} usuario={user} alVencerSesion={() => setUser(null)} />}
             />
-            <Route path="/favoritos" element={<FavoritesPage onDemoAction={handleAction} />} />
+            <Route path="/favoritos" element={<FavoritesPage />} />
+            <Route path="/configurador" element={<ConfiguradorPage />} />
             <Route path="/ayuda" element={<AyudaPage />} />
             <Route path="/contacto" element={<ContactPage />} />
             <Route path="/perfil/pedidos/:pedidoId" element={<ProfilePage key={user?.id} user={user} onSessionChange={setUser} />} />

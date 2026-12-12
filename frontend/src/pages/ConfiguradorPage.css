@@ -1,0 +1,304 @@
+.config-pc { padding-block: 1.5rem clamp(2.5rem, 6vw, 4.5rem); }
+
+.config-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  margin: 1.3rem 0 1.65rem;
+}
+
+.config-intro h1 {
+  margin: 0;
+  color: var(--color-tinta);
+  font-size: clamp(2rem, 4vw, 3.15rem);
+  line-height: 1.1;
+  letter-spacing: -.045em;
+}
+
+.config-intro p {
+  margin: .55rem 0 0;
+  color: var(--color-text-muted);
+  max-width: 62ch;
+}
+
+.config-ver-resumen {
+  display: none;
+  align-items: center;
+  gap: .45rem;
+  color: var(--color-acento-hover);
+  font-weight: 650;
+}
+
+.config-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 27%);
+  align-items: start;
+  gap: clamp(1rem, 2.4vw, 2rem);
+}
+
+.config-editor {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: var(--color-surface);
+}
+
+.config-pasos {
+  padding: .8rem;
+  background: var(--color-surface-alt);
+  border-radius: 1rem 0 0 1rem;
+}
+
+.config-pasos ol, .config-opciones, .config-seleccion {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.config-pasos button {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  padding: .45rem .65rem;
+  align-items: center;
+  gap: .55rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  text-align: left;
+  cursor: pointer;
+}
+
+.config-pasos button svg, .config-compatibilidad svg { flex: none; }
+
+.config-pasos button:hover { color: var(--color-acento-hover); }
+
+.config-pasos button[aria-current="step"] {
+  border-color: var(--color-borde-acento);
+  background: var(--color-surface);
+  color: var(--color-acento-hover);
+  font-weight: 700;
+}
+
+.config-panel { min-width: 0; padding: clamp(1rem, 2.25vw, 1.7rem); }
+
+.config-panel__titulo { display: flex; align-items: center; gap: .7rem; margin-bottom: 1rem; }
+
+.config-panel__icono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: .65rem;
+  background: var(--color-surface-alt);
+  color: var(--color-acento-hover);
+}
+
+.config-panel h2, .config-resumen h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+
+.config-panel__titulo p, .config-resumen__encabezado p {
+  margin: .25rem 0 0;
+  font-size: .82rem;
+  color: var(--color-text-muted);
+}
+
+.config-opciones { display: grid; gap: .45rem; }
+
+.config-opcion {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: .65rem;
+  width: 100%;
+  min-height: 4.4rem;
+  padding: .55rem .65rem;
+  border: 1px solid var(--color-border);
+  border-radius: .65rem;
+  background: var(--color-surface);
+  color: var(--color-tinta);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.config-opcion:not(:disabled):hover, .config-opcion[aria-pressed="true"] {
+  border-color: var(--color-borde-acento);
+  background: var(--color-surface-alt);
+}
+
+.config-opcion:disabled { color: var(--color-text-muted); cursor: not-allowed; }
+
+.config-opcion__nombre { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.config-opcion__nombre strong { font-size: .93rem; line-height: 1.35; }
+.config-opcion small { color: var(--color-text-muted); line-height: 1.4; }
+.config-opcion__accion { display: grid; place-items: center; color: var(--color-acento-hover); }
+.config-opcion:disabled .config-opcion__accion { visibility: hidden; }
+.config-precio--oferta { color: var(--color-danger); }
+
+.config-miniatura {
+  width: 3rem;
+  height: 3rem;
+  object-fit: contain;
+  border-radius: .37rem;
+  background: var(--color-surface);
+}
+
+.config-aviso {
+  margin: 0 0 .85rem;
+  padding: .7rem .8rem;
+  border-left: 3px solid var(--color-acento);
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+  font-size: .88rem;
+}
+
+.config-propia {
+  display: grid;
+  gap: .3rem;
+  margin-top: 1rem;
+  font-size: .88rem;
+}
+
+.config-propia label { font-weight: 650; }
+
+.config-propia select {
+  max-width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  padding: .3rem .6rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.config-panel__pie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  margin-top: 1rem;
+  color: var(--color-text-muted);
+  font-size: .83rem;
+}
+
+.config-panel__pie .btn, .config-carrito { min-height: 44px; }
+
+.config-resumen {
+  position: sticky;
+  top: 1rem;
+  scroll-margin-top: 1rem;
+  padding: clamp(1rem, 1.8vw, 1.35rem);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: var(--color-surface);
+}
+
+.config-resumen progress {
+  display: block;
+  width: 100%;
+  height: .45rem;
+  margin-block: .75rem .45rem;
+  accent-color: var(--color-acento);
+}
+
+.config-seleccion li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.config-seleccion button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.config-seleccion__editar {
+  flex: 1;
+  display: grid;
+  gap: .1rem;
+  min-height: 44px;
+  padding: .45rem 0;
+  text-align: left;
+  color: var(--color-tinta);
+  font-weight: 650;
+  font-size: .83rem;
+  line-height: 1.3;
+}
+
+.config-seleccion__editar:hover { color: var(--color-acento); }
+.config-seleccion__editar small { color: var(--color-text-muted); font-weight: 400; }
+
+.config-seleccion__quitar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  min-height: 44px;
+  color: var(--color-text-muted);
+}
+
+.config-seleccion__quitar:hover { color: var(--color-danger); }
+
+.config-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .5rem;
+  margin-block: .9rem .65rem;
+  font-size: .86rem;
+}
+
+.config-total strong { color: var(--color-tinta); font-size: 1.27rem; white-space: nowrap; }
+.config-carrito { width: 100%; }
+.config-carrito:disabled { opacity: .62; cursor: not-allowed; }
+
+.config-compatibilidad, .config-confirmacion, .config-error {
+  display: flex;
+  gap: .45rem;
+  margin: .8rem 0 0;
+  color: var(--color-text-muted);
+  font-size: .8rem;
+  line-height: 1.45;
+}
+
+.config-confirmacion, .config-error { margin: 0 0 .6rem; }
+.config-confirmacion { color: var(--color-success); }
+.config-error { color: var(--color-danger); }
+
+@media (max-width: 1080px) {
+  .config-editor { grid-template-columns: minmax(0, 1fr); }
+  .config-pasos { border-radius: 1rem 1rem 0 0; }
+  .config-pasos ol { display: flex; flex-wrap: wrap; gap: .25rem .4rem; }
+}
+
+@media (max-width: 760px) {
+  .config-intro { display: block; margin-bottom: 1rem; }
+  .config-ver-resumen { display: inline-flex; min-height: 44px; }
+  .config-layout { grid-template-columns: minmax(0, 1fr); }
+  .config-resumen { position: static; }
+  .config-pasos { padding: .5rem; }
+  .config-pasos button { font-size: .82rem; gap: .37rem; padding-inline: .5rem; }
+}
+
+@media (max-width: 390px) {
+  .config-opcion { grid-template-columns: auto minmax(0, 1fr) auto; gap: .5rem; }
+  .config-opcion__accion { display: none; }
+  .config-miniatura { width: 2.25rem; height: 2.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .config-opcion { transition: none; }
+}

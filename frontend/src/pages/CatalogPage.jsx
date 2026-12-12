@@ -8,7 +8,7 @@ import ProductCard from '../components/products/ProductCard';
 import { EmptyDatabaseState, ErrorState, LoadingState } from '../components/common/StatusFeedback';
 import './CatalogPage.css';
 
-export default function CatalogPage({ onDemoAction }) {
+export default function CatalogPage() {
   const [products,setProducts]=useState([]);
   const [loading,setLoading]=useState(true);
   const [error,setError]=useState('');
@@ -54,7 +54,7 @@ export default function CatalogPage({ onDemoAction }) {
         <div className="catalog-toolbar"><div className="catalog-toolbar__sort"><label htmlFor="catalog-sort">Ordenar por:</label><select id="catalog-sort" value={filters.sort} onChange={e=>{const next=new URLSearchParams(params);next.set('sort',e.target.value);setParams(next);}}><option value="relevancia">Relevancia</option><option value="precio-asc">Precio: menor a mayor</option><option value="precio-desc">Precio: mayor a menor</option><option value="nombre">Nombre</option></select></div>
           <div className="catalog-toolbar__views" role="group" aria-label="Modo de vista">{[['grid','Vista en cuadrícula',LayoutGrid],['compact','Vista compacta',List]].map(([key,label,Icon])=><button key={key} type="button" className={`view-toggle-btn ${view===key?'is-active':''}`} aria-label={label} aria-pressed={view===key} onClick={()=>setView(key)}><Icon size={17}/></button>)}</div>
         </div>
-        {loading?<LoadingState/>:error?<ErrorState message={error} onRetry={load}/>:products.length===0?<EmptyDatabaseState onRetry={load}/>:visible.length===0?<div className="status-card"><div><h2>No encontramos productos</h2><p>Prueba con otra búsqueda o elimina alguno de los filtros.</p><button type="button" className="btn btn-outline" onClick={()=>setParams({})}>Ver todo el catálogo</button></div></div>:<div className={`catalog-products-grid ${view==='compact'?'catalog-products-grid--two':''}`}>{visible.map(p=><ProductCard key={p._id} product={p} onDemoAction={onDemoAction}/>)}</div>}
+        {loading?<LoadingState/>:error?<ErrorState message={error} onRetry={load}/>:products.length===0?<EmptyDatabaseState onRetry={load}/>:visible.length===0?<div className="status-card"><div><h2>No encontramos productos</h2><p>Prueba con otra búsqueda o elimina alguno de los filtros.</p><button type="button" className="btn btn-outline" onClick={()=>setParams({})}>Ver todo el catálogo</button></div></div>:<div className={`catalog-products-grid ${view==='compact'?'catalog-products-grid--two':''}`}>{visible.map(p=><ProductCard key={p._id} product={p}/>)}</div>}
       </div>
     </div>
   </div></div>;

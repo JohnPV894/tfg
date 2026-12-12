@@ -176,6 +176,12 @@
   background: transparent;
 }
 .ofertas-lista .product-card__image-box img { mix-blend-mode: multiply; }
+.ofertas-lista .product-card__pricing {
+  display: grid;
+  grid-template-rows: auto minmax(1.15rem, auto);
+  justify-content: start;
+  row-gap: .125rem;
+}
 .ofertas-vacias { margin: 0; color: var(--color-text-muted); }
 
 @media (max-width: 1050px) {

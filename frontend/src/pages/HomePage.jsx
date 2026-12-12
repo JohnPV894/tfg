@@ -14,7 +14,7 @@ import {
 } from '../components/common/StatusFeedback';
 import './HomePage.css';
 
-export default function HomePage({ onDemoAction }) {
+export default function HomePage() {
   const location = useLocation();
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -89,7 +89,7 @@ export default function HomePage({ onDemoAction }) {
           ) : offerProducts.length === 0 ? (
             <p className="ofertas-vacias">No hay ofertas disponibles en este momento.</p>
           ) : (
-            <CarruselOfertas productos={offerProducts} onDemoAction={onDemoAction} />
+            <CarruselOfertas productos={offerProducts} />
           )}
         </div>
       </section>
@@ -138,7 +138,6 @@ export default function HomePage({ onDemoAction }) {
                 <ProductCard
                   key={product._id}
                   product={product}
-                  onDemoAction={onDemoAction}
                 />
               ))}
             </div>

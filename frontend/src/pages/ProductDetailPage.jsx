@@ -4,7 +4,6 @@ import {
   ArrowLeft,
   Check,
   ChevronRight,
-  GitCompareArrows,
   Heart,
   Minus,
   Plus,
@@ -253,15 +252,6 @@ export default function ProductDetailPage({ onDemoAction, user }) {
                 >
                   <Heart size={15} fill={isFavorite ? 'currentColor' : 'none'} />
                   <span>{isFavorite ? 'Quitar de favoritos' : 'Guardar en favoritos'}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    onDemoAction?.('Comparar (visual)', 'Acción puramente estética.')
-                  }
-                >
-                  <GitCompareArrows size={15} />
-                  <span>Añadir a comparar</span>
                 </button>
               </div>
             </div>

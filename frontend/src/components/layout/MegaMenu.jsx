@@ -93,7 +93,7 @@ const MEGA_CATEGORIES = [
   },
 ];
 
-export default function MegaMenu({ onClose, onDemoAction }) {
+export default function MegaMenu({ onClose }) {
   const [activeId, setActiveId] = useState(MEGA_CATEGORIES[0].id);
   const current =
     MEGA_CATEGORIES.find((cat) => cat.id === activeId) || MEGA_CATEGORIES[0];
@@ -127,20 +127,10 @@ export default function MegaMenu({ onClose, onDemoAction }) {
             );
           })}
 
-          <button
-            type="button"
-            className="mega-menu-configurator-btn"
-            onClick={() => {
-              onClose();
-              onDemoAction?.(
-                'Configurador PC (visual)',
-                'Acceso estético al asistente de montaje inspirado en xcom-shop.ru.'
-              );
-            }}
-          >
-            <Wrench size={17} />
+          <Link to="/configurador" className="mega-menu-configurator-btn" onClick={onClose}>
+            <Wrench size={17} aria-hidden="true" />
             <span>Configurador de PC a medida</span>
-          </button>
+          </Link>
         </div>
 
         <div className="mega-menu-content">

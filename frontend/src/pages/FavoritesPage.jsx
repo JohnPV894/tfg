@@ -5,7 +5,7 @@ import { ErrorState, LoadingState } from '../components/common/StatusFeedback';
 import { useSavedCatalog, useSavedProducts } from '../services/SavedProducts';
 import './CatalogPage.css';
 
-export default function FavoritesPage({ onDemoAction }) {
+export default function FavoritesPage() {
   const { favorites, toggleFavorite } = useSavedProducts();
   const { products, error, retry } = useSavedCatalog(favorites.length > 0);
 
@@ -33,7 +33,7 @@ export default function FavoritesPage({ onDemoAction }) {
           <div className="catalog-products-grid">
             {favorites.map(id => {
               const product = products.get(id);
-              if (product) return <ProductCard key={id} product={product} onDemoAction={onDemoAction} />;
+              if (product) return <ProductCard key={id} product={product} />;
               return (
                 <article key={id} className="status-card">
                   <div>

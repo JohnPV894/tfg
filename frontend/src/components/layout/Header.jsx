@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   ChevronDown,
-  GitCompareArrows,
   Heart,
   LayoutGrid,
   Menu,
@@ -18,6 +17,7 @@ import MarcaBitUno from './MarcaBitUno';
 import './Header.css';
 
 const QUICK_CATEGORIES = [{ label: 'Todos los productos', to: '/catalogo' },
+  { label: 'Configurador de PC', to: '/configurador' },
   { label: 'Ordenadores', to: categoryUrl('Ordenadores y Portátiles') },
   { label: 'Componentes', to: categoryUrl('Componentes para PC') },
   { label: 'Almacenamiento', to: categoryUrl('Almacenamiento SSD y HDD') },
@@ -26,7 +26,7 @@ const QUICK_CATEGORIES = [{ label: 'Todos los productos', to: '/catalogo' },
   { label: 'Redes', to: categoryUrl('Redes y Conectividad') },
 ];
 
-export default function Header({ onDemoAction, user }) {
+export default function Header({ user }) {
   const { favorites, cartCount } = useSavedProducts();
   const [megaMenuOpen, setMegaMenuOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -46,10 +46,6 @@ export default function Header({ onDemoAction, user }) {
   function handleVisualSearch(event) {
     event.preventDefault();
     navigate(searchTerm.trim() ? '/catalogo?' + new URLSearchParams({q:searchTerm.trim()}) : '/catalogo');
-  }
-
-  function handleVisualAction(title, message) {
-    onDemoAction?.(title, message);
   }
 
   return (
@@ -112,22 +108,6 @@ export default function Header({ onDemoAction, user }) {
               <span className="header-action-item__label">Favoritos</span>
             </NavLink>
 
-            <button
-              type="button"
-              className="header-action-item header-action-item--hide-sm"
-              onClick={() =>
-                handleVisualAction(
-                  'Comparador (visual)',
-                  'Herramienta visual de comparación de especificaciones técnicas.'
-                )
-              }
-            >
-              <span className="header-action-item__icon">
-                <GitCompareArrows size={20} />
-              </span>
-              <span className="header-action-item__label">Comparar</span>
-            </button>
-
             <NavLink to={user ? '/perfil' : '/acceso'} className="header-action-item">
               <span className="header-action-item__icon">
                 <User size={20} />
@@ -147,10 +127,7 @@ export default function Header({ onDemoAction, user }) {
 
         {/* Mega-menú desplegable */}
         {megaMenuOpen && (
-          <MegaMenu
-            onClose={() => setMegaMenuOpen(false)}
-            onDemoAction={onDemoAction}
-          />
+          <MegaMenu onClose={() => setMegaMenuOpen(false)} />
         )}
       </div>
 

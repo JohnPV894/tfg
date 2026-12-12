@@ -83,6 +83,17 @@ export function SavedProductsProvider({ children, onNotice }) {
     }
   }
 
+  function agregarConfiguracion(productos) {
+    const cart = { ...latest.current.cart };
+    for (const producto of productos) {
+      const cantidad = (cart[producto.id] ?? 0) + 1;
+      if (cantidad > availableUnits(producto)) return producto.name;
+      cart[producto.id] = cantidad;
+    }
+    commit({ ...latest.current, cart });
+    return '';
+  }
+
   function finalizarCarrito(carritoRevisado) {
     const carritoActual = latest.current.cart;
     const productosRevisados = Object.entries(carritoRevisado);
@@ -94,7 +105,7 @@ export function SavedProductsProvider({ children, onNotice }) {
 
   return (
     <SavedProductsContext.Provider value={{
-      ...saved, toggleFavorite, addToCart, setCartQuantity, finalizarCarrito,
+      ...saved, toggleFavorite, addToCart, setCartQuantity, finalizarCarrito, agregarConfiguracion,
       cartCount: Object.values(saved.cart).reduce((total, quantity) => total + quantity, 0),
     }}>
       {children}

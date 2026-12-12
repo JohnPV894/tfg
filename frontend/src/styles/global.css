@@ -1,5 +1,12 @@
 @import './tokens.css';
 
+.product-card__price:has(+ .product-card__old-price),
+.detail-price:has(+ .detail-old-price),
+.spotlight-product-box__prices strong:has(+ span),
+.cart-item-row__price strong:has(+ span) {
+  color: var(--color-danger);
+}
+
 *,
 *::before,
 *::after {

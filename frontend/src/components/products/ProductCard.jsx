@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { GitCompareArrows, Heart, ShoppingCart } from 'lucide-react';
+import { Heart, ShoppingCart } from 'lucide-react';
 import RatingStars from '../common/RatingStars';
 import { availableUnits, useSavedProducts } from '../../services/SavedProducts';
 import {
@@ -9,7 +9,7 @@ import {
 } from '../../utils/formatters';
 import './ProductCard.css';
 
-export default function ProductCard({ product, onDemoAction }) {
+export default function ProductCard({ product }) {
   const { favorites, cart, toggleFavorite, addToCart } = useSavedProducts();
   const isFavorite = favorites.includes(product.id);
   const stock = availableUnits(product);
@@ -56,19 +56,6 @@ export default function ProductCard({ product, onDemoAction }) {
               onClick={() => toggleFavorite(product)}
             >
               <Heart size={15} fill={isFavorite ? 'currentColor' : 'none'} />
-            </button>
-            <button
-              type="button"
-              className="card-icon-btn"
-              aria-label="Comparar producto (visual)"
-              onClick={() =>
-                onDemoAction?.(
-                  'Comparador (visual)',
-                  `"${product.name}" añadido visualmente al comparador.`
-                )
-              }
-            >
-              <GitCompareArrows size={15} />
             </button>
           </div>
         </div>

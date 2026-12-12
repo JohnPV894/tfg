@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import ProductCard from '../products/ProductCard';
 
-export default function CarruselOfertas({ productos, onDemoAction }) {
+export default function CarruselOfertas({ productos }) {
   const lista = useRef(null);
   const [{ anterior, siguiente }, actualizarBotones] = useState({ anterior: false, siguiente: false });
 
@@ -42,7 +42,7 @@ export default function CarruselOfertas({ productos, onDemoAction }) {
     </div>
     <ul className="ofertas-lista" id="lista-ofertas" ref={lista} onScroll={revisarPosicion} aria-label="Productos en oferta">
       {productos.map(producto => <li key={producto.id}>
-        <ProductCard product={producto} onDemoAction={onDemoAction} />
+        <ProductCard product={producto} />
       </li>)}
     </ul>
   </div>;
