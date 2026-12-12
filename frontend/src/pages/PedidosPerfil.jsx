@@ -8,7 +8,7 @@ import './PedidosPerfil.css';
 
 const historial = '/perfil/pedidos';
 const fecha = new Intl.DateTimeFormat('es', { dateStyle: 'long' });
-const pagos = { visa: 'Visa de prueba', mastercard: 'Mastercard de prueba', transferencia: 'Transferencia de prueba' };
+const pagos = { visa: 'Tarjeta Visa', mastercard: 'Tarjeta Mastercard', transferencia: 'Transferencia bancaria' };
 const entregas = { estandar: 'Entrega estándar', express: 'Entrega exprés' };
 const imagenNoDisponible = '/images/products/unavailable.svg';
 
@@ -23,7 +23,7 @@ function EstadoPedido({ pedido }) {
   const devuelto = Boolean(pedido.devolucionSolicitadaEn);
   const Icono = devuelto ? RotateCcw : Package;
   return <span className={`pedido-estado${devuelto ? ' pedido-estado-devolucion' : ''}`}>
-    <Icono size={15} aria-hidden="true" />{devuelto ? 'Devolución solicitada' : 'Compra simulada'}
+    <Icono size={15} aria-hidden="true" />{devuelto ? 'Devolución solicitada' : 'Pedido registrado'}
   </span>;
 }
 
@@ -52,10 +52,10 @@ function HistorialPedidos({ pedidos, parametros, cambiarParametros, sufijo }) {
   return <div className="pedidos-historial">
     <form className="pedidos-filtros" onSubmit={aplicar} key={sufijo}>
       <label>Producto o referencia<input type="search" name="buscarPedido" defaultValue={consulta} placeholder="Ej. DEMO-1" /></label>
-      <label>Periodo<select name="periodo" defaultValue={periodo}>
+      <label><span id="pedidos-periodo">Periodo</span><select name="periodo" aria-labelledby="pedidos-periodo" defaultValue={periodo}>
         <option value="">Todo el historial</option><option value="30">Últimos 30 días</option><option value="90">Últimos 90 días</option>
       </select></label>
-      <label>Estado<select name="estado" defaultValue={filtro}>
+      <label><span id="pedidos-estado">Estado</span><select name="estado" aria-labelledby="pedidos-estado" defaultValue={filtro}>
         <option value="">Todos</option><option value="devoluciones">Devoluciones solicitadas</option>
       </select></label>
       <button className="btn btn-primary" type="submit"><Search size={17} aria-hidden="true" /> Buscar</button>
@@ -88,11 +88,13 @@ function HistorialPedidos({ pedidos, parametros, cambiarParametros, sufijo }) {
 function DetallePedido({ pedido, sufijo, solicitar, ocupado, error }) {
   const direccion = pedido.direccionEnvio;
   const subtotal = pedido.articulos.reduce((total, articulo) => total + articulo.precioCentavos * articulo.cantidad, 0);
+  const ahorro = pedido.articulos.reduce((total, articulo) => total +
+    Math.max(0, (articulo.precioAnteriorCentavos ?? articulo.precioCentavos) - articulo.precioCentavos) * articulo.cantidad, 0);
   const envio = Math.round(pedido.total * 100) - subtotal;
   return <div className="pedido-detalle">
     <Link className="pedido-volver section-link" to={historial + sufijo}><ArrowLeft size={17} aria-hidden="true" /> Volver al historial</Link>
     <header className="pedido-detalle-cabecera">
-      <div><EstadoPedido pedido={pedido} /><h3>Pedido {pedido.referencia}</h3>
+      <div><EstadoPedido pedido={pedido} /><h2>Pedido {pedido.referencia}</h2>
         <time dateTime={pedido.creadoEn}>{fecha.format(new Date(pedido.creadoEn))}</time></div>
       {pedido.devolucionSolicitadaEn ? (
         <p role="status">Solicitud registrada el {fecha.format(new Date(pedido.devolucionSolicitadaEn))}.</p>
@@ -103,7 +105,7 @@ function DetallePedido({ pedido, sufijo, solicitar, ocupado, error }) {
     </header>
     <div className="pedido-detalle-columnas">
       <section className="pedido-bloque pedido-bloque-articulos">
-        <h4>Artículos del pedido</h4>
+        <h3>Artículos del pedido</h3>
         <ul className="pedido-lineas">{pedido.articulos.map(articulo => <li key={articulo.id}>
           <FotoArticulo articulo={articulo} />
           <div><Link className="section-link" to={`/producto/${articulo.id}`}>{articulo.nombre}</Link>
@@ -112,21 +114,22 @@ function DetallePedido({ pedido, sufijo, solicitar, ocupado, error }) {
         </li>)}</ul>
       </section>
       <section className="pedido-bloque pedido-resumen">
-        <h4>Resumen del pedido</h4>
-        <dl><div><dt>Subtotal</dt><dd>{formatPrice(subtotal / 100)}</dd></div>
+        <h3>Resumen del pedido</h3>
+        <dl><div><dt>Subtotal productos</dt><dd>{formatPrice((subtotal + ahorro) / 100)}</dd></div>
+          {ahorro > 0 && <div><dt>Descuentos aplicados</dt><dd>−{formatPrice(ahorro / 100)}</dd></div>}
           <div><dt>Envío</dt><dd>{formatPrice(envio / 100)}</dd></div>
           <div className="pedido-resumen-total"><dt>Total con impuestos</dt><dd>{formatPrice(pedido.total)}</dd></div></dl>
       </section>
-      <section className="pedido-bloque">
-        <h4><Truck size={19} aria-hidden="true" /> Envío</h4>
+      <section className="pedido-bloque pedido-datos">
+        <h3><Truck size={19} aria-hidden="true" /> Envío</h3>
         <p>{entregas[pedido.entrega] ?? 'Modalidad no disponible'}</p>
         {direccion && <address><strong>{direccion.recipient}</strong><br />{direccion.addressLine1}
           {direccion.addressLine2 && <><br />{direccion.addressLine2}</>}<br />
           {[direccion.postalCode, direccion.city, direccion.region, direccion.country].filter(Boolean).join(' · ')}</address>}
       </section>
-      <section className="pedido-bloque">
-        <h4><CreditCard size={19} aria-hidden="true" /> Pago</h4>
-        <p>{pagos[pedido.pago] ?? 'Método no disponible'}</p><p>Operación de demostración sin cargo.</p>
+      <section className="pedido-bloque pedido-datos">
+        <h3><CreditCard size={19} aria-hidden="true" /> Pago</h3>
+        <p>{pagos[pedido.pago] ?? 'Método no disponible'}</p><p>Este pedido no generó ningún cargo.</p>
       </section>
     </div>
   </div>;

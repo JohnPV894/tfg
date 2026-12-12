@@ -96,6 +96,7 @@ $areaUrl = static function ($key, $action = 'list') use ($homeUrl) {
 	return dol_escape_htmltag($homeUrl.'&area='.$key.'&view='.$action);
 };
 $frameStyleUrl = dol_buildpath('/corebytegestion/css/frame.css', 1);
+$logoUrl = dol_buildpath('/corebytegestion/img/bituno-logo.png', 1);
 require __DIR__.'/tablas.php';
 $tabla = $area && $user->admin ? ($tablas[$areaKey] ?? null) : null;
 $vistaTabla = $tabla && in_array($view, array('list', 'quick'), true);
@@ -119,7 +120,6 @@ $trazos = array(
 	'order' => 'M3 4h2l2.5 11h11l2-7H6m3 12h.01m9 0h.01M8 20a1 1 0 1 0 2 0 1 1 0 0 0-2 0Zm9 0a1 1 0 1 0 2 0 1 1 0 0 0-2 0Z',
 	'ticket' => 'M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zM14 6v2m0 3v2m0 3v2',
 	'setup' => 'M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-6 2v4',
-	'brand' => 'M8 3h8v4h5v10h-5v4H8v-4H3V7h5zM9 12h6m-3-3v6',
 	'ver' => 'M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
 	'editar' => 'm14 5 5 5M4 20l5-1 11-11a2 2 0 0 0-5-5L4 14z',
 	'eliminar' => 'M3 6h18M9 6V3h6v3m4 0-1 15H6L5 6m5 4v7m4-7v7',
@@ -134,7 +134,7 @@ llxHeader('', $title, '', '', 0, 0, array('/corebytegestion/js/workspace.js'), a
 	<div class="corebyte-workspace">
 		<aside class="corebyte-sidebar">
 			<a class="corebyte-brand" href="<?php print dol_escape_htmltag($homeUrl); ?>">
-				<span class="corebyte-brand-mark"><?php print $icono('brand'); ?></span><span><?php print $title; ?></span>
+				<img src="<?php print dol_escape_htmltag($logoUrl); ?>" alt="Bituno" width="2172" height="724">
 			</a>
 			<nav class="corebyte-workspace-nav" aria-label="<?php print $langs->trans('CorebyteAreas'); ?>">
 			<a href="<?php print dol_escape_htmltag($homeUrl); ?>" <?php if (!$area) { ?>aria-current="page"<?php } ?>>

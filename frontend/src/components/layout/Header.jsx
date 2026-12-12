@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   ChevronDown,
-  Cpu,
   GitCompareArrows,
   Heart,
   LayoutGrid,
@@ -15,6 +14,7 @@ import {
 import { categoryUrl } from '../../utils/catalog';
 import { useSavedProducts } from '../../services/SavedProducts';
 import MegaMenu from './MegaMenu';
+import MarcaBitUno from './MarcaBitUno';
 import './Header.css';
 
 const QUICK_CATEGORIES = [{ label: 'Todos los productos', to: '/catalogo' },
@@ -69,15 +69,7 @@ export default function Header({ onDemoAction, user }) {
             </button>
 
             <Link to="/" className="brand-logo" onClick={() => setMegaMenuOpen(false)}>
-              <span className="brand-logo__mark">
-                <Cpu size={24} />
-              </span>
-              <span className="brand-logo__text">
-                <span className="brand-logo__name">
-                  Core<span>Byte</span>
-                </span>
-                <span className="brand-logo__tagline">Informática y componentes</span>
-              </span>
+              <MarcaBitUno className="brand-logo__image" />
             </Link>
 
             <div className="catalog-trigger-wrap">
@@ -104,7 +96,7 @@ export default function Header({ onDemoAction, user }) {
               onChange={(e) => setSearchTerm(e.target.value)}
               aria-label="Buscar productos"
             />
-            <button type="submit" className="header-search__btn">
+            <button type="submit" className="header-search__btn" aria-label="Buscar">
               <Search size={18} />
               <span>Buscar</span>
             </button>

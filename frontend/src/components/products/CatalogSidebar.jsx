@@ -27,6 +27,7 @@ export default function CatalogSidebar({ products, filters, onApply, onReset }) 
       </div></div>
       <div className="sidebar-group"><h3>Marca</h3><div className="sidebar-checks">{brands.map(b=><label key={b} className="sidebar-check-item"><input type="checkbox" checked={draft.brands.includes(b)} onChange={()=>toggle('brands',b)}/><span>{b}</span></label>)}</div></div>
       <div className="sidebar-group"><label className="sidebar-check-item"><input type="checkbox" checked={draft.stock} onChange={e=>change('stock',e.target.checked)}/><span>Solo productos en stock</span></label></div>
+      <div className="sidebar-group"><label className="sidebar-check-item"><input type="checkbox" checked={draft.oferta} onChange={e=>change('oferta',e.target.checked)}/><span>Solo productos en oferta</span></label></div>
       {specs.length>0 && <div className="sidebar-group"><h3>Características</h3><div className="sidebar-checks">{specs.map(s=><label key={s} className="sidebar-check-item"><input type="checkbox" checked={draft.specs.includes(s)} onChange={()=>toggle('specs',s)}/><span>{s}</span></label>)}</div></div>}
       {error && <p role="alert" className="filter-error">{error}</p>}
       <div className="sidebar-actions"><button className="btn btn-primary" type="submit">Aplicar filtros</button><button type="button" className="btn btn-outline" onClick={onReset}>Restablecer</button></div>

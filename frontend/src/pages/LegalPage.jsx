@@ -19,7 +19,7 @@ function ContactEmail({ correo: email }) {
 function LegalNotice({ datos: { titular, domicilio, nif, correo } }) {
   return (
     <>
-      <p>CoreByte es un proyecto académico que muestra un catálogo de informática conectado a Dolibarr. El carrito permite guardar productos y el perfil incluye un simulador de pago. La web no tramita compras, pagos ni envíos reales.</p>
+      <p>BitUno es un proyecto académico que muestra un catálogo de informática conectado a Dolibarr. El carrito permite guardar productos y el perfil permite elegir una preferencia de pago. La web no tramita compras, pagos ni envíos reales.</p>
       <h2>Titular y contacto</h2>
       <dl>
         <dt>Titular</dt><dd>{titular || 'Pendiente de configurar'}</dd>
@@ -31,7 +31,7 @@ function LegalNotice({ datos: { titular, domicilio, nif, correo } }) {
       <h2>Uso del sitio</h2>
       <p>Usa la web de forma lícita y respeta los derechos de otras personas al publicar comentarios. Las marcas conservan la titularidad que les corresponda. Dolibarr se distribuye bajo su propia licencia.</p>
       <h2>Reseñas y valoraciones</h2>
-      <p>Cada cuenta puede guardar una puntuación de una a cinco estrellas por producto y añadir un comentario. La media incluye las puntuaciones con y sin comentario. El inicio de sesión identifica la cuenta que publica, pero CoreByte no comprueba si esa persona compró o utilizó el producto.</p>
+      <p>Cada cuenta puede guardar una puntuación de una a cinco estrellas por producto y añadir un comentario. La media incluye las puntuaciones con y sin comentario. El inicio de sesión identifica la cuenta que publica, pero BitUno no comprueba si esa persona compró o utilizó el producto.</p>
     </>
   );
 }
@@ -48,12 +48,12 @@ function PrivacyPolicy({ datos: { titular, domicilio, correo } }) {
         <li><strong>Pedidos y devoluciones simulados.</strong> Si confirmas un pedido, guardamos el correo de contacto, los datos de envío y facturación utilizados, los productos, el total y las opciones de entrega y pago de prueba. También registramos la fecha si solicitas una devolución simulada. La base prevista es la prestación de estas funciones a petición del usuario (artículo 6.1.b).</li>
         <li><strong>Reseñas.</strong> Cuando publicas, la puntuación y el comentario son visibles en el catálogo junto con la fecha. La ficha muestra el nick que elijas o, si lo dejas en blanco, tu nombre de pila. Tratamos esos datos para prestar la función de reseñas que solicitas (artículo 6.1.b). Evita incluir datos personales en el comentario.</li>
       </ul>
-      <p>Para abrir una cuenta se necesitan nombre, correo y contraseña. La dirección y las reseñas son opcionales. En el simulador de pago se elige un método ficticio. No se piden datos bancarios.</p>
+      <p>Para abrir una cuenta se necesitan nombre, correo y contraseña. La dirección y las reseñas son opcionales. Al elegir un método de pago no se piden datos bancarios.</p>
       <h2>Destinatarios y servicios externos</h2>
       <p>Los comentarios publicados son accesibles desde las fichas. El envío de correos de cuenta usa el proveedor SMTP configurado en Dolibarr. El navegador solicita la fuente Inter a Google Fonts, lo que comunica a Google datos técnicos de la conexión, como la dirección IP.</p>
       <p>La identificación de los proveedores definitivos, sus ubicaciones y, en su caso, las garantías aplicables a transferencias internacionales deben confirmarse para el despliegue público.</p>
       <h2>Conservación</h2>
-      <p>Las sesiones caducan a las 12 horas o a los 30 días si eliges recordarlas. Los enlaces de recuperación caducan a los 30 minutos. Puedes quitar las direcciones guardadas desde el perfil. La cuenta, sus reseñas y el historial de pedidos y devoluciones permanecen en la base mientras se conserve la cuenta. Los plazos de supresión y copias de seguridad quedan pendientes de definir para el despliegue público.</p>
+      <p>Las sesiones caducan a las 12 horas o a los 30 días si eliges recordarlas. Los enlaces de recuperación caducan a los 30 minutos. Puedes quitar las direcciones guardadas desde el perfil. Al eliminar la cuenta se borran sus datos de acceso, sesiones, direcciones guardadas y reseñas. Los datos de los pedidos ya registrados se conservan en el historial de gestión, desvinculados de la cuenta. Los plazos de supresión y copias de seguridad quedan pendientes de definir para el despliegue público.</p>
       <h2>Tus derechos</h2>
       <p>Puedes solicitar acceso, rectificación, supresión, limitación, oposición y portabilidad cuando procedan. Para ejercerlos, utiliza el correo del responsable cuando esté habilitado: <ContactEmail correo={correo} />. También puedes presentar una reclamación ante la <a href="https://www.aepd.es/">Agencia Española de Protección de Datos</a>.</p>
       <p>Consulta la <Link to="/politica-de-cookies">política de cookies</Link> para saber qué se guarda en tu navegador.</p>
@@ -64,7 +64,7 @@ function PrivacyPolicy({ datos: { titular, domicilio, correo } }) {
 function CookiePolicy() {
   return (
     <>
-      <p>CoreByte utiliza una cookie propia para mantener el acceso y almacenamiento local para recuperar los productos que guardas. La aplicación no incorpora cookies de publicidad ni de analítica.</p>
+      <p>BitUno utiliza una cookie propia para mantener el acceso y almacenamiento local para recuperar los productos que guardas. La aplicación no incorpora cookies de publicidad ni de analítica.</p>
       <h2>Qué se guarda en tu navegador</h2>
       <dl>
         <dt>Sesión · <code>corebyte_session</code></dt>
@@ -110,7 +110,7 @@ export default function LegalPage({ page }) {
             <span aria-current="page">{title}</span>
           </nav>
           <h1>{title}</h1>
-          <p>Información de la versión académica de CoreByte.</p>
+          <p>Información de la versión académica de BitUno.</p>
         </div>
       </header>
       <div className="container legal-page__layout">

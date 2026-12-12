@@ -8,9 +8,10 @@ import {
   Minus,
   Plus,
   ShieldCheck,
+  ShoppingBag,
   Trash2,
 } from 'lucide-react';
-import { formatPrice } from '../utils/formatters';
+import { formatPrice, resumirPrecios } from '../utils/formatters';
 import { ErrorState, LoadingState } from '../components/common/StatusFeedback';
 import { availableUnits, useSavedCatalog, useSavedProducts } from '../services/SavedProducts';
 import CompraSimulada, { PasosCompra } from './CompraSimulada';
@@ -26,11 +27,7 @@ export default function CartPage({ onDemoAction, usuario, alVencerSesion }) {
     const stock = availableUnits(product);
     return { id, quantity, product, stock, availableQuantity: Math.min(quantity, stock) };
   });
-  const subtotal = items.reduce((total, { product, availableQuantity }) =>
-    total + Math.round((product?.price ?? 0) * 100) * availableQuantity, 0) / 100;
-  const originalSubtotal = items.reduce((total, { product, availableQuantity }) =>
-    total + Math.round((product?.oldPrice ?? product?.price ?? 0) * 100) * availableQuantity, 0) / 100;
-  const totalDiscount = originalSubtotal - subtotal;
+  const { base, subtotal, ahorro } = resumirPrecios(items);
   const hasStockChange = items.some(item => item.quantity > item.stock);
 
   return (
@@ -49,7 +46,8 @@ export default function CartPage({ onDemoAction, usuario, alVencerSesion }) {
               retry();
             }} />
         ) : !items.length ? (
-          <div className="status-card">
+          <div className="status-card cart-empty">
+            <ShoppingBag size={32} aria-hidden="true" />
             <div>
               <h1>Tu carrito está vacío</h1>
               <Link to="/catalogo" className="btn btn-primary">Explorar catálogo</Link>
@@ -77,13 +75,13 @@ export default function CartPage({ onDemoAction, usuario, alVencerSesion }) {
               {items.map(({ id, product, quantity, stock, availableQuantity }) => (
                 <article key={id} className="cart-item-row">
                   <div className="cart-item-row__img">
-                    <img src={product?.image ?? '/images/products/unavailable.svg'} alt="" />
+                    <img src={product?.image ?? '/images/products/unavailable.svg'} alt="" loading="lazy" />
                   </div>
 
                   <div className="cart-item-row__info">
                     {product && <span className="cart-item-row__brand">{product.brand} · {product.sku}</span>}
                     <h3>{product ? <Link to={`/producto/${id}`}>{product.name}</Link> : 'Producto retirado del catálogo'}</h3>
-                    <span className="cart-item-row__stock">
+                    <span className={`cart-item-row__stock${quantity > stock ? ' cart-item-row__stock--aviso' : ''}`}>
                       {!stock ? 'No disponible' : quantity > stock ? `Solo quedan ${stock} ud.` : 'En stock'}
                     </span>
                   </div>
@@ -129,54 +127,57 @@ export default function CartPage({ onDemoAction, usuario, alVencerSesion }) {
           </div>
 
           <aside className="cart-summary-card">
-            <h2>Resumen de compra</h2>
+            <h2>Resumen del carrito</h2>
 
             <div className="summary-lines">
               <div className="summary-line">
                 <span>Subtotal productos</span>
-                <span>{formatPrice(originalSubtotal)}</span>
+                <span>{formatPrice(base / 100)}</span>
               </div>
-              <div className="summary-line summary-line--discount">
+              {ahorro > 0 && <div className="summary-line summary-line--discount">
                 <span>Descuentos aplicados</span>
-                <span>-{formatPrice(totalDiscount)}</span>
-              </div>
+                <span>-{formatPrice(ahorro / 100)}</span>
+              </div>}
               <div className="summary-line">
                 <span>Envío</span>
-                <strong className="summary-free">Sin configurar</strong>
+                <span>Por elegir</span>
               </div>
             </div>
 
-            <div className="summary-promo-box">
-              <input
-                type="text"
-                placeholder="Código promocional"
-                aria-label="Código promocional"
-              />
-              <button
-                type="button"
-                className="btn btn-outline"
-                onClick={() => onDemoAction?.('Cupón promocional')}
-              >
-                Aplicar
-              </button>
-            </div>
+            <details className="summary-promo">
+              <summary>Código promocional</summary>
+              <div className="summary-promo-box">
+                <input
+                  type="text"
+                  placeholder="Código promocional"
+                  aria-label="Código promocional"
+                />
+                <button
+                  type="button"
+                  className="btn btn-outline"
+                  onClick={() => onDemoAction?.('Cupón promocional')}
+                >
+                  Aplicar
+                </button>
+              </div>
+            </details>
             {hasStockChange && <p className="cart-visual-banner"><Info size={17} />Ajusta o quita los productos sin existencias suficientes para continuar.</p>}
 
             <div className="summary-total-row">
               <div>
-                <strong>Total</strong>
+                <strong>Total de productos</strong>
                 <span>IVA incluido</span>
               </div>
-              <strong className="summary-total-amount">{formatPrice(subtotal)}</strong>
+              <strong className="summary-total-amount">{formatPrice(subtotal / 100)}</strong>
             </div>
 
             {usuario === null && !hasStockChange ? (
-              <Link className="btn btn-accent summary-checkout-btn" to="/acceso" state={{ volverAlCarrito: true }}>
+              <Link className="btn btn-primary summary-checkout-btn" to="/acceso" state={{ volverAlCarrito: true }}>
                 Iniciar sesión para continuar
               </Link>
             ) : <button
               type="button"
-              className="btn btn-accent summary-checkout-btn"
+              className="btn btn-primary summary-checkout-btn"
               disabled={hasStockChange || usuario === undefined}
               onClick={() => { mostrarAvisoCompra(''); iniciarCompra(true); }}
             >
@@ -185,14 +186,14 @@ export default function CartPage({ onDemoAction, usuario, alVencerSesion }) {
 
             <div className="summary-security-note">
               <ShieldCheck size={16} />
-              <span>Entorno de demostración · Sin pasarela de pago real</span>
+              <span>Los pedidos no generan cargos ni envíos.</span>
             </div>
 
             <div className="summary-payment-pills">
               <span>
-                <CreditCard size={14} /> Tarjeta de prueba
+                <CreditCard size={14} /> Tarjeta
               </span>
-              <span>Transferencia de prueba</span>
+              <span>Transferencia bancaria</span>
             </div>
           </aside>
         </div>

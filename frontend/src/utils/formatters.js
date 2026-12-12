@@ -26,6 +26,19 @@ export function getDiscountPercentage(price, oldPrice) {
   return Math.round(((previous - current) / previous) * 100);
 }
 
+export function resumirPrecios(articulos) {
+  let base = 0;
+  let subtotal = 0;
+  for (const { product, availableQuantity } of articulos) {
+    if (!product || !availableQuantity) continue;
+    const precio = Math.round(product.price * 100);
+    const anterior = Math.round((product.oldPrice ?? product.price) * 100);
+    base += Math.max(anterior, precio) * availableQuantity;
+    subtotal += precio * availableQuantity;
+  }
+  return { base, subtotal, ahorro: base - subtotal };
+}
+
 /**
  * Devuelve la etiqueta visual de disponibilidad según el campo stock almacenado en Dolibarr.
  */

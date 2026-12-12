@@ -138,7 +138,7 @@ export default function ProductReviews({ id, user, onSummary }) {
           </form>
         ) : user === null && <p><Link to="/acceso">Inicia sesión</Link> para valorar este producto.</p>}
         <h3>Comentarios</h3>
-        <p>Las reseñas proceden de cuentas registradas. CoreByte no verifica que hayan comprado el producto.</p>
+        <p>Las reseñas proceden de cuentas registradas. BitUno no verifica que hayan comprado el producto.</p>
         {page && !page.reviews.length && <p>Todavía no hay comentarios.</p>}
         {page?.reviews.map((review, index) => (
           <article className="product-reviews__comment" key={index}>

@@ -25,7 +25,7 @@
 }
 
 .status-spinner {
-  color: var(--color-blue);
+  color: var(--color-acento);
   animation: spin 1s linear infinite;
   flex-shrink: 0;
 }
@@ -46,14 +46,14 @@
 }
 
 .status-card--empty .status-card__icon-wrap {
-  background: #e6f4fa;
-  color: var(--color-blue);
+  background: var(--color-surface-alt);
+  color: var(--color-acento);
 }
 
 .status-card__title {
   margin: 0 0 4px;
   font-size: 1rem;
-  color: var(--color-navy);
+  color: var(--color-tinta);
 }
 
 .status-card--error .status-card__title {

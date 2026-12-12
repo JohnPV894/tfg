@@ -19,6 +19,7 @@ class modCorebytegestion extends DolibarrModules
 		$this->phpmin = array(7, 4);
 		$this->need_dolibarr_version = array(22, 0);
 		$this->langfiles = array('corebytegestion@corebytegestion');
+		$this->module_parts = array('css' => array('/corebytegestion/css/administracion.css'));
 		$this->depends = array('modProduct', 'modSociete', 'modFacture', 'modCommande', 'modTicket');
 		$this->menu = array(
 			array(
@@ -37,5 +38,27 @@ class modCorebytegestion extends DolibarrModules
 				'user' => 0,
 			),
 		);
+	}
+
+	public function instalarCampoOferta()
+	{
+		require_once DOL_DOCUMENT_ROOT.'/core/class/extrafields.class.php';
+
+		$campos = new ExtraFields($this->db);
+		$campos->fetch_name_optionals_label('product');
+		if (!empty($campos->attributes['product']['label']['precio_oferta'])) {
+			return 1;
+		}
+		$resultado = $campos->addExtraField(
+			'precio_oferta', 'CorebyteOfferPrice', 'price', 120, '', 'product',
+			0, 0, '', '', 1, '', '1', 'CorebyteOfferPriceHelp', '', '', 'corebytegestion@corebytegestion'
+		);
+		$this->error = $campos->error;
+		return $resultado;
+	}
+
+	public function init($options = '')
+	{
+		return $this->instalarCampoOferta() > 0 ? parent::init($options) : -1;
 	}
 }

@@ -19,13 +19,13 @@
   height: 100%;
   padding: 1rem;
   border: 1px dashed var(--color-border-strong);
-  color: var(--color-navy);
+  color: var(--color-tinta);
   background: var(--color-surface-alt);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 }
-.direccion-agregar:hover { border-color: var(--color-blue); }
+.direccion-agregar:hover { border-color: var(--color-acento); }
 .direccion-tarjeta {
   display: flex;
   flex-direction: column;

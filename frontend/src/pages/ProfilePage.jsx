@@ -1,19 +1,21 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, NavLink, useParams } from 'react-router-dom';
 import { ChevronRight, CircleHelp, CreditCard, Eye, EyeOff, LogOut, Package, Truck, User } from 'lucide-react';
 import { requestAuthJson } from '../services/authService';
-import PaymentSimulation from './PaymentSimulation';
+import PreferenciaPago from './PreferenciaPago';
 import PrivacyNotice from '../components/common/PrivacyNotice';
+import PreguntasFrecuentes from '../components/common/PreguntasFrecuentes';
+import { guardarTarjetaDePrueba } from '../utils/tarjetasDePrueba';
 import DireccionesPerfil from './DireccionesPerfil';
 import PedidosPerfil from './PedidosPerfil';
 import './ProfilePage.css';
 
 const sections = [
-  ['pedidos', 'Pedidos y devoluciones', Package],
+  ['pedidos', 'Pedidos', Package, 'Pedidos y devoluciones'],
   ['mi-cuenta', 'Mi cuenta', User, 'Datos de mi cuenta'],
-  ['pago', 'Pago', CreditCard],
+  ['pago', 'Pago', CreditCard, 'Métodos de pago'],
   ['envio', 'Envío', Truck],
-  ['ayuda', '¿Necesitas ayuda?', CircleHelp],
+  ['ayuda', 'Ayuda', CircleHelp, 'Preguntas frecuentes'],
 ];
 
 
@@ -40,8 +42,9 @@ function CampoContrasena({ nombre, etiqueta, actual = false }) {
   );
 }
 
-export default function ProfilePage({ user, onSessionChange }) {
+export default function ProfilePage({ user, onSessionChange, alEliminarCuenta }) {
   const { section: segmento, pedidoId } = useParams();
+  const dialogoEliminar = useRef(null);
   const section = pedidoId ? 'pedidos' : segmento;
   const activeSection = sections.find(([id]) => id === section);
   const [direcciones, actualizarDirecciones] = useState();
@@ -117,7 +120,11 @@ export default function ProfilePage({ user, onSessionChange }) {
         <ChevronRight size={14} aria-hidden="true" />
         <Link to="/perfil">Mi perfil</Link>
         <ChevronRight size={14} aria-hidden="true" />
-        <span aria-current="page">{titulo}</span>
+        {pedidoId ? <>
+          <Link to="/perfil/pedidos">{titulo}</Link>
+          <ChevronRight size={14} aria-hidden="true" />
+          <span aria-current="page">Detalle del pedido</span>
+        </> : <span aria-current="page">{titulo}</span>}
       </nav>
       <header className="profile-header">
         <div className="profile-identity">
@@ -140,11 +147,12 @@ export default function ProfilePage({ user, onSessionChange }) {
             </NavLink>
           ))}
         </nav>
-        <section className="profile-card" aria-labelledby="perfil-seccion-titulo">
-          <header className="profile-card-header">
+        <section className="profile-card" aria-label={pedidoId ? 'Detalle del pedido' : undefined}
+          aria-labelledby={pedidoId ? undefined : 'perfil-seccion-titulo'}>
+          {!pedidoId && <header className="profile-card-header">
             <span className="profile-section-icon"><IconoSeccion size={23} aria-hidden="true" /></span>
             <h2 id="perfil-seccion-titulo">{encabezado}</h2>
-          </header>
+          </header>}
           {section === 'pedidos' && <PedidosPerfil key={pedidoId ?? 'historial'} pedidoId={pedidoId} onSessionChange={onSessionChange} />}
           {section === 'mi-cuenta' && <div id="mi-cuenta">
             <form key={versionCuenta} onSubmit={submit('account', 'profile/account', 'Cambios guardados.', resultado => {
@@ -178,9 +186,42 @@ export default function ProfilePage({ user, onSessionChange }) {
               </button>
             </form>
             {messageFor('account')}
+            <section className="cuenta-eliminar" aria-labelledby="cuenta-eliminar-titulo">
+              <h3 id="cuenta-eliminar-titulo">Eliminar cuenta</h3>
+              <p>Perderás el acceso y se eliminarán tus datos de cuenta, las direcciones guardadas y las reseñas.</p>
+              <button type="button" className="btn btn-outline cuenta-eliminar-accion" disabled={Boolean(busy)}
+                onClick={() => dialogoEliminar.current.showModal()}>Eliminar mi cuenta</button>
+              <dialog ref={dialogoEliminar} className="cuenta-dialogo" aria-labelledby="cuenta-confirmar-titulo"
+                aria-describedby="cuenta-confirmar-aviso"
+                onCancel={evento => { if (busy === 'eliminar') evento.preventDefault(); }}
+                onClose={evento => {
+                  evento.currentTarget.querySelector('form').reset();
+                  setFeedback(previous => ({ ...previous, eliminar: null }));
+                }}>
+                <h3 id="cuenta-confirmar-titulo">¿Quieres eliminar tu cuenta?</h3>
+                <p id="cuenta-confirmar-aviso">Esta acción es definitiva. Los datos de los pedidos ya registrados se conservan en el historial de gestión.</p>
+                <form onSubmit={submit('eliminar', 'profile/account/eliminar', '', () => {
+                  guardarTarjetaDePrueba(user, '');
+                  alEliminarCuenta();
+                })}>
+                  <label className="cuenta-campo">Contraseña actual
+                    <input type="password" name="contrasenaActual" autoComplete="current-password"
+                      required minLength={8} maxLength={64} disabled={busy === 'eliminar'} />
+                  </label>
+                  {messageFor('eliminar')}
+                  <div className="cuenta-dialogo-acciones">
+                    <button type="button" className="btn btn-outline" disabled={busy === 'eliminar'}
+                      onClick={() => dialogoEliminar.current.close()}>Cancelar</button>
+                    <button type="submit" className="btn cuenta-eliminar-confirmar" disabled={busy === 'eliminar'}>
+                      {busy === 'eliminar' ? 'Eliminando…' : 'Confirmar eliminación'}
+                    </button>
+                  </div>
+                </form>
+              </dialog>
+            </section>
           </div>}
           {section === 'pago' && <div id="pago">
-            <PaymentSimulation usuario={user} />
+            <PreferenciaPago usuario={user} />
           </div>}
           {section === 'envio' && <div id="envio">
             {loadError ? errorDeCarga() : direcciones === undefined ? (
@@ -188,19 +229,7 @@ export default function ProfilePage({ user, onSessionChange }) {
             ) : <DireccionesPerfil direcciones={direcciones} alActualizar={cambiarDireccion}
               alVencerSesion={() => onSessionChange(null)} />}
           </div>}
-          {section === 'ayuda' && <div id="ayuda">
-            <details>
-              <summary>¿Cómo cambio mi contraseña?</summary>
-              <p>Puedes cambiarla desde <Link to="/perfil/mi-cuenta" className="section-link">Mi cuenta</Link>.
-                Si la olvidaste, solicita un enlace de recuperación.</p>
-              <Link to="/acceso#recuperar" className="section-link">Recuperar contraseña</Link>
-            </details>
-            <details>
-              <summary>¿Dónde están mis favoritos y mi carrito?</summary>
-              <p>Se guardan en el navegador en el que los añadiste.</p>
-              <div className="profile-actions"><Link to="/favoritos" className="section-link">Ver favoritos</Link><Link to="/carrito" className="section-link">Ver carrito</Link></div>
-            </details>
-          </div>}
+          {section === 'ayuda' && <PreguntasFrecuentes subsecciones />}
         </section>
       </div>
     </div>

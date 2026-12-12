@@ -23,55 +23,56 @@ export default function ProductCard({ product, onDemoAction }) {
 
   return (
     <article className="product-card">
-      {/* Cabecera de badges y acciones rápidas */}
-      <div className="product-card__top-bar">
-        <div className="product-card__badges">
-          {discount > 0 && (
-            <span className="badge badge--discount">-{discount}%</span>
-          )}
-          {product.badge && (
-            <span className="badge badge--tag">{product.badge}</span>
-          )}
-        </div>
+      <div className="product-card__media">
+        <Link to={`/producto/${product._id}`} className="product-card__image-box">
+          <img
+            src={product.image}
+            alt={product.name}
+            loading="lazy"
+            onError={(event) => {
+              const imagen = event.currentTarget;
+              if (!imagen.src.endsWith('/images/products/unavailable.svg')) {
+                imagen.src = '/images/products/unavailable.svg';
+              }
+            }}
+          />
+        </Link>
+        <div className="product-card__top-bar">
+          <div className="product-card__badges">
+            {discount > 0 && (
+              <span className="badge badge--discount">-{discount}%</span>
+            )}
+            {product.badge && (
+              <span className="badge badge--tag">{product.badge}</span>
+            )}
+          </div>
 
-        <div className="product-card__quick-icons">
-          <button
-            type="button"
-            className="card-icon-btn"
-            aria-label={`Favorito: ${product.name}`}
-            aria-pressed={isFavorite}
-            onClick={() => toggleFavorite(product)}
-          >
-            <Heart size={15} fill={isFavorite ? 'currentColor' : 'none'} />
-          </button>
-          <button
-            type="button"
-            className="card-icon-btn"
-            aria-label="Comparar producto (visual)"
-            onClick={() =>
-              onDemoAction?.(
-                'Comparador (visual)',
-                `"${product.name}" añadido visualmente al comparador.`
-              )
-            }
-          >
-            <GitCompareArrows size={15} />
-          </button>
+          <div className="product-card__quick-icons">
+            <button
+              type="button"
+              className="card-icon-btn"
+              aria-label={`Favorito: ${product.name}`}
+              aria-pressed={isFavorite}
+              onClick={() => toggleFavorite(product)}
+            >
+              <Heart size={15} fill={isFavorite ? 'currentColor' : 'none'} />
+            </button>
+            <button
+              type="button"
+              className="card-icon-btn"
+              aria-label="Comparar producto (visual)"
+              onClick={() =>
+                onDemoAction?.(
+                  'Comparador (visual)',
+                  `"${product.name}" añadido visualmente al comparador.`
+                )
+              }
+            >
+              <GitCompareArrows size={15} />
+            </button>
+          </div>
         </div>
       </div>
-
-      {/* Imagen del producto */}
-      <Link to={`/producto/${product._id}`} className="product-card__image-box">
-        <img
-          src={product.image}
-          alt={product.name}
-          loading="lazy"
-          onError={(e) => {
-            e.currentTarget.onerror = null;
-            e.currentTarget.src = '/images/products/unavailable.svg';
-          }}
-        />
-      </Link>
 
       {/* Metadatos y título */}
       <div className="product-card__body">

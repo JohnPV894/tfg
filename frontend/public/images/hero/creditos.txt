@@ -1,0 +1,10 @@
+Portada de BitUno
+Fotografía: FOX (2018), Pexels. Archivo: escritorio-fox.jpg.
+Fuente: https://www.pexels.com/photo/low-light-photography-of-computer-gaming-rig-set-1038916/
+Licencia: https://www.pexels.com/license/
+
+Fotografía anterior de la portada
+Fotografía: Jaime Marrero (2023), Unsplash.
+Fuente: https://unsplash.com/photos/a-desk-with-a-computer-monitor-keyboard-and-mouse-cIc77ToUA6Y
+Licencia: https://unsplash.com/license
+Se sirve una versión redimensionada y se ajusta el encuadre mediante CSS.

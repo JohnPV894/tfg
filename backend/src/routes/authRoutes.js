@@ -3,6 +3,7 @@ import { rateLimit } from 'express-rate-limit';
 import {
   AuthError,
   actualizarCuenta,
+  eliminarCuenta,
   discardPasswordReset,
   getSessionUser,
   issuePasswordReset,
@@ -123,6 +124,11 @@ export default function createAuthRoutes(allowedOrigins) {
   }));
   router.post('/profile/account', limitAttempts, handle(async (req, res) => {
     res.json({ user: await actualizarCuenta(await profileUser(req), req.body, readToken(req)) });
+  }));
+  router.post('/profile/account/eliminar', limitAttempts, handle(async (req, res) => {
+    const { id } = await profileUser(req);
+    await eliminarCuenta(id, req.body, readToken(req));
+    res.clearCookie(cookieName, cookieOptions(req)).status(204).end();
   }));
   for (const tipo of ['envio', 'facturacion']) {
     const ruta = `/profile/direcciones/${tipo}`;

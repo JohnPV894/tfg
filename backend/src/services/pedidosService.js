@@ -91,7 +91,11 @@ export async function confirmarPedido(usuarioId, datos) {
     if (!producto || producto.stock < cantidad || Math.round(producto.price * 100) !== precioCentavos) {
       throw new AuthError(409, 'Cambiaron los precios o las existencias. Revisa el carrito antes de continuar.');
     }
-    return { id, nombre: producto.name, cantidad, precioCentavos };
+    const precioAnteriorCentavos = Math.round(producto.oldPrice * 100);
+    return {
+      id, nombre: producto.name, cantidad, precioCentavos,
+      ...(precioAnteriorCentavos > precioCentavos && { precioAnteriorCentavos }),
+    };
   });
   const totalCentavos = lineas.reduce((total, linea) =>
     total + linea.cantidad * linea.precioCentavos, costosEntrega.get(entrega));

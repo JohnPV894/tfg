@@ -4,7 +4,9 @@
   margin: 0 0 1.25rem;
   padding: .9rem .25rem;
   list-style: none;
-  border-bottom: 1px solid var(--color-border);
+  border: 1px solid var(--color-border);
+  border-radius: .8rem;
+  background: var(--color-surface-alt);
 }
 
 .compra-pasos li {
@@ -28,20 +30,20 @@
   content: '';
 }
 
-.compra-pasos li > span {
+.compra-pasos__numero {
   display: grid;
   place-items: center;
   width: 1.75rem;
   height: 1.75rem;
   border-radius: 50%;
-  background: var(--color-border);
+  background: var(--color-surface);
   font-weight: 700;
 }
 
-.compra-pasos li[aria-current] { color: var(--color-navy); font-weight: 700; }
-.compra-pasos li[aria-current] > span { background: var(--color-navy); color: var(--color-white); }
-.compra-panel { min-width: 0; padding: clamp(1rem, 3vw, 1.5rem); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
-.compra-panel h1 { margin: 0 0 1rem; color: var(--color-navy); font-size: 1.4rem; }
+.compra-pasos li[aria-current] { color: var(--color-tinta); font-weight: 700; }
+.compra-pasos li[aria-current] .compra-pasos__numero { background: var(--color-acento-hover); color: var(--color-white); }
+.compra-panel { min-width: 0; padding: clamp(1rem, 3vw, 1.5rem); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: .9rem; }
+.compra-panel h1 { margin: 0 0 1rem; color: var(--color-tinta); font-size: clamp(1.35rem, 3vw, 1.9rem); line-height: 1.2; scroll-margin-top: 1rem; }
 .compra-panel h1:focus-visible { outline-offset: 4px; }
 .compra-formulario, .compra-opciones, .compra-campos { display: grid; gap: .85rem; }
 .compra-formulario > p { margin: 0; }
@@ -52,7 +54,7 @@
 .compra-opciones { min-width: 0; margin: 0; padding: 0; border: 0; }
 .compra-opciones legend { margin-bottom: .5rem; font-weight: 600; }
 .compra-opciones label { display: flex; align-items: flex-start; gap: .65rem; padding: .75rem; border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); cursor: pointer; }
-.compra-opciones label:has(input:checked) { border-color: var(--color-blue); background: var(--color-surface-alt); }
+.compra-opciones label:has(input:checked) { border-color: var(--color-acento); background: var(--color-surface-alt); }
 .compra-opciones input { flex-shrink: 0; margin-top: .2rem; }
 .compra-opciones small { display: block; overflow-wrap: anywhere; color: var(--color-text-muted); }
 .compra-resumen { display: grid; gap: .35rem; margin: 0; overflow-wrap: anywhere; }
@@ -66,9 +68,27 @@
 
 @media (max-width: 560px) {
   .compra-campos { grid-template-columns: minmax(0, 1fr); }
-  .compra-pasos li { font-size: .7rem; }
+  .compra-pasos li { font-size: .73rem; }
 }
 .compra-enlaces { display: flex; flex-wrap: wrap; gap: .75rem; }
 .compra-facturacion { display: grid; gap: .75rem; border: 0; padding: 0; margin: 0; min-width: 0; }
 .compra-facturacion legend { font-weight: 700; margin-bottom: .5rem; }
 .compra-facturacion p { margin: 0; }
+
+.compra-pasos__corto { display: none; }
+.compra-panel .btn, .compra-campo input, .compra-campo select { min-height: 44px; }
+.compra-campo input:focus-visible, .compra-campo select:focus-visible { outline-offset: 2px; }
+.compra-opciones label:focus-within { outline: 2px solid var(--color-acento-hover); outline-offset: 2px; }
+.compra-opciones input, .compra-facturacion input[type="radio"] { accent-color: var(--color-acento-hover); }
+.compra-resumen { padding: .85rem; border: 1px solid var(--color-border); border-radius: .7rem; background: var(--color-surface-alt); }
+.compra-resumen dd { color: var(--color-text-muted); }
+.compra-articulos li > :first-child { min-width: 0; overflow-wrap: anywhere; }
+.compra-error { padding: .65rem .8rem; border-radius: .55rem; background: var(--color-danger-bg); }
+.compra-confirmacion { max-width: 42rem; margin-inline: auto; border-top: .25rem solid var(--color-acento); }
+.compra-confirmacion > svg { margin-bottom: .65rem; color: var(--color-success); }
+
+@media (max-width: 560px) {
+  .compra-pasos__corto { display: inline; }
+  .compra-pasos__nombre { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .compra-formulario > .btn, .compra-volver { width: 100%; }
+}

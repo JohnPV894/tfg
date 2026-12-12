@@ -15,7 +15,7 @@ export default function HeroSection({ spotlightProduct, onDemoAction }) {
         <div className="hero-main-banner">
           <img
             src="/images/hero/hero-banner.jpg"
-            alt="Estación PC Gaming y Workstation CoreByte"
+            alt="Estación PC Gaming y Workstation BitUno"
             className="hero-main-banner__bg"
           />
           <div className="hero-main-banner__overlay" />

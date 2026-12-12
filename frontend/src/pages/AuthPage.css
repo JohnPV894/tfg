@@ -7,7 +7,7 @@
   grid-template-columns: 1fr 1fr;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   overflow: hidden;
 }
 
@@ -33,12 +33,12 @@
 }
 
 .auth-benefits svg {
-  color: var(--color-navy);
+  color: var(--color-acento);
 }
 
 .auth-benefits h2 {
   margin: 0 0 8px;
-  color: var(--color-navy);
+  color: var(--color-tinta);
   font-size: 1.05rem;
 }
 
@@ -64,6 +64,7 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
+  min-height: 44px;
   border: 1px solid var(--color-border);
   background: var(--color-surface-alt);
   padding: 8px 10px;
@@ -75,8 +76,8 @@
 }
 
 .auth-tab.is-active {
-  background: var(--color-blue);
-  border-color: var(--color-blue);
+  background: var(--color-acento);
+  border-color: var(--color-acento);
   color: var(--color-white);
 }
 
@@ -95,7 +96,7 @@
 .auth-field span {
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--color-navy);
+  color: var(--color-tinta);
 }
 
 .auth-input-wrap {
@@ -109,7 +110,7 @@
 }
 
 .auth-input-wrap:focus-within {
-  border-color: var(--color-blue);
+  border-color: var(--color-acento);
 }
 
 .auth-input-wrap svg {
@@ -118,6 +119,7 @@
 
 .auth-input-wrap input {
   width: 100%;
+  min-height: 44px;
   border: none;
   outline: none;
   padding: 8px 0;
@@ -142,7 +144,7 @@
 }
 
 .auth-check input {
-  accent-color: var(--color-blue);
+  accent-color: var(--color-acento);
 }
 
 .auth-forgot-btn {
@@ -150,7 +152,7 @@
   background: transparent;
   padding: 0;
   font-size: 0.8rem;
-  color: var(--color-blue);
+  color: var(--color-acento);
   cursor: pointer;
 }
 
@@ -160,6 +162,7 @@
 
 .auth-submit-btn {
   margin-top: 4px;
+  min-height: 44px;
   padding: 10px 14px;
 }
 
@@ -170,7 +173,7 @@
 
   .auth-info-panel {
     border-right: 0;
-    border-bottom: 1px solid var(--color-border);
+    border-top: 1px solid var(--color-border);
   }
 
   .auth-benefits {
@@ -182,4 +185,17 @@
   .auth-info-panel {
     padding: 20px;
   }
+
+  .auth-form-card {
+    grid-row: 1;
+  }
 }
+
+.auth-logo {
+  display: block;
+  width: clamp(9rem, 24vw, 16rem);
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto clamp(1rem, 2.5vw, 1.65rem);
+}
+.auth-info-panel { background: var(--color-surface-alt); }

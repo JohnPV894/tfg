@@ -1,29 +1,31 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Check, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, ShieldCheck } from 'lucide-react';
 import CamposFacturacion from '../components/common/CamposFacturacion';
 import PrivacyNotice from '../components/common/PrivacyNotice';
 import { requestAuthJson } from '../services/authService';
 import { useSavedProducts } from '../services/SavedProducts';
 import { camposEnvio } from '../utils/camposEnvio';
 import { etiquetaDireccion, resumirEnvio, resumirFacturacion } from '../utils/direcciones';
-import { formatPrice } from '../utils/formatters';
+import { formatPrice, resumirPrecios } from '../utils/formatters';
 import { leerTarjetaDePrueba, tarjetasDePrueba } from '../utils/tarjetasDePrueba';
 import './CompraSimulada.css';
 
 const pasos = ['Carrito', 'Dirección de envío', 'Opciones de entrega', 'Método de pago', 'Resumen'];
+const pasosCortos = ['Carrito', 'Envío', 'Entrega', 'Pago', 'Resumen'];
 const entregas = {
   estandar: { nombre: 'Entrega estándar', plazo: '3 a 5 días hábiles', costo: 0 },
   express: { nombre: 'Entrega exprés', plazo: '1 a 2 días hábiles', costo: 5.99 },
 };
-const pagos = { ...tarjetasDePrueba, transferencia: 'Transferencia de prueba' };
+const pagos = { ...tarjetasDePrueba, transferencia: 'Transferencia bancaria' };
 
 export function PasosCompra({ paso }) {
   return <ol className="compra-pasos" aria-label="Pasos de compra">
     {pasos.map((nombre, indice) => (
       <li key={nombre} aria-current={indice === paso ? 'step' : undefined}>
-        <span aria-hidden="true">{indice < paso ? <Check size={15} /> : indice + 1}</span>
-        {nombre}
+        <span className="compra-pasos__numero" aria-hidden="true">{indice < paso ? <Check size={15} /> : indice + 1}</span>
+        <span className="compra-pasos__nombre">{nombre}</span>
+        <span className="compra-pasos__corto" aria-hidden="true">{pasosCortos[indice]}</span>
       </li>
     ))}
   </ol>;
@@ -69,9 +71,9 @@ export default function CompraSimulada({ usuario, articulos, volver, actualizarC
   const lineas = disponible ? articulos.map(({ id, quantity, product }) => ({
     id, cantidad: quantity, nombre: product.name, precioCentavos: Math.round(product.price * 100),
   })) : [];
-  const subtotal = lineas.reduce((suma, linea) => suma + linea.cantidad * linea.precioCentavos, 0) / 100;
+  const { base, subtotal, ahorro } = resumirPrecios(articulos);
   const costo = entregas[entrega]?.costo ?? 0;
-  const total = subtotal + costo;
+  const total = (subtotal + Math.round(costo * 100)) / 100;
   const facturacionElegida = facturacionesGuardadas.find(direccion => String(direccion.id) === origenFacturacion);
 
   useEffect(() => {
@@ -98,7 +100,7 @@ export default function CompraSimulada({ usuario, articulos, volver, actualizarC
   useEffect(() => () => verificacion.current?.abort(), []);
 
   useEffect(() => {
-    titulo.current?.scrollIntoView({ block: 'center' });
+    titulo.current?.scrollIntoView({ block: 'start' });
     titulo.current?.focus({ preventScroll: true });
   }, [paso, confirmacion, disponible]);
 
@@ -165,12 +167,12 @@ export default function CompraSimulada({ usuario, articulos, volver, actualizarC
     }
   }
 
-  if (confirmacion) return <section className="compra-panel" aria-labelledby="compra-titulo">
+  if (confirmacion) return <section className="compra-panel compra-confirmacion" aria-labelledby="compra-titulo">
     <ShieldCheck size={32} aria-hidden="true" />
-    <h1 id="compra-titulo" ref={titulo} tabIndex={-1}>Pedido simulado confirmado</h1>
+    <h1 id="compra-titulo" ref={titulo} tabIndex={-1}>Pedido registrado</h1>
     <p>Referencia <strong>{confirmacion.referencia}</strong></p>
-    <p>Total simulado <strong>{formatPrice(confirmacion.total)}</strong></p>
-    <p>Guardamos el pedido en tu perfil. La compra es de demostración.</p>
+    <p>Total del pedido <strong>{formatPrice(confirmacion.total)}</strong></p>
+    <p>Ya puedes consultar el pedido en tu perfil. No se realizará ningún cargo ni envío.</p>
     {confirmacion.carritoCambio && <p>Tu carrito cambió durante la confirmación y conserva sus productos actuales.</p>}
     <div className="compra-enlaces">
       <Link className="btn btn-primary" to="/perfil/pedidos">Ver mis pedidos</Link>
@@ -203,28 +205,28 @@ export default function CompraSimulada({ usuario, articulos, volver, actualizarC
                 <input name={name} defaultValue={borrador[name] ?? (name === 'recipient' ? usuario?.name : '') ?? ''} {...atributos} />
               </label>)}
             </div>}
-            <button type="submit" className="btn btn-primary">Continuar a entrega</button>
+            <button type="submit" className="btn btn-primary">Continuar a entrega <ArrowRight size={17} aria-hidden="true" /></button>
           </form>)}
         {paso === 2 && <form className="compra-formulario" onSubmit={evento => { evento.preventDefault(); irAlPaso(3); }}>
           <fieldset className="compra-opciones">
-            <legend>Elige una opción de entrega simulada</legend>
+            <legend>Elige una opción de entrega</legend>
             {Object.entries(entregas).map(([id, opcion]) => <label key={id}>
               <input type="radio" name="entrega" required checked={entrega === id} onChange={() => elegirEntrega(id)} />
               <span><strong>{opcion.nombre}</strong><small>{opcion.plazo} · {opcion.costo ? formatPrice(opcion.costo) : 'Gratis'}</small></span>
             </label>)}
           </fieldset>
-          <button type="submit" className="btn btn-primary">Continuar al pago</button>
+          <button type="submit" className="btn btn-primary">Continuar al pago <ArrowRight size={17} aria-hidden="true" /></button>
         </form>}
         {paso === 3 && <form className="compra-formulario" onSubmit={evento => { evento.preventDefault(); irAlPaso(4); }}>
-          <p>Elige un método ficticio. No ingreses datos bancarios reales.</p>
+          <p>No se solicitarán datos bancarios ni se realizará ningún cargo.</p>
           <fieldset className="compra-opciones">
-            <legend>Métodos de pago de prueba</legend>
+            <legend>Métodos de pago</legend>
             {Object.entries(pagos).map(([id, nombre]) => <label key={id}>
               <input type="radio" name="pago" required checked={pago === id} onChange={() => elegirPago(id)} />
               <span>{nombre}{id === tarjeta && <small>Guardada en este navegador</small>}</span>
             </label>)}
           </fieldset>
-          <button type="submit" className="btn btn-primary">Revisar pedido</button>
+          <button type="submit" className="btn btn-primary">Revisar pedido <ArrowRight size={17} aria-hidden="true" /></button>
         </form>}
         {paso === 4 && <form className="compra-formulario" onSubmit={finalizar}>
           <dl className="compra-resumen">
@@ -243,14 +245,14 @@ export default function CompraSimulada({ usuario, articulos, volver, actualizarC
               provincia: direccion.region, pais: direccion.country,
             }} alCambiar={guardarBorradorFacturacion} />}
           </fieldset>
-          <PrivacyNotice>Guardamos el correo, las direcciones y los datos de facturación como parte del pedido simulado.</PrivacyNotice>
+          <PrivacyNotice>Guardamos el correo, las direcciones y los datos de facturación como parte del pedido.</PrivacyNotice>
           <button type="submit" className="btn btn-primary" disabled={verificando}>
-            {verificando ? 'Verificando pedido…' : 'Confirmar pedido simulado'}
+            {verificando ? 'Verificando pedido…' : 'Confirmar pedido'}
           </button>
         </form>}
         {error && <p className="compra-error" role="alert">{error}</p>}
         <button type="button" className="btn btn-outline compra-volver" disabled={verificando}
-          onClick={paso === 1 ? volver : () => irAlPaso(paso - 1)}>{paso === 1 ? 'Volver al carrito' : 'Volver al paso anterior'}</button>
+          onClick={paso === 1 ? volver : () => irAlPaso(paso - 1)}><ArrowLeft size={17} aria-hidden="true" />{paso === 1 ? 'Volver al carrito' : 'Volver al paso anterior'}</button>
       </section>
       <aside className="cart-summary-card">
         <h2>Resumen de compra</h2>
@@ -260,11 +262,14 @@ export default function CompraSimulada({ usuario, articulos, volver, actualizarC
           </li>)}
         </ul>
         <div className="summary-lines">
-          <div className="summary-line"><span>Subtotal</span><span>{formatPrice(subtotal)}</span></div>
+          <div className="summary-line"><span>Subtotal productos</span><span>{formatPrice(base / 100)}</span></div>
+          {ahorro > 0 && <div className="summary-line summary-line--discount">
+            <span>Descuentos aplicados</span><span>-{formatPrice(ahorro / 100)}</span>
+          </div>}
           <div className="summary-line"><span>Envío</span><span>{entrega ? formatPrice(costo) : 'Por elegir'}</span></div>
         </div>
-        <div className="summary-total-row"><strong>Total con IVA</strong><strong>{formatPrice(total)}</strong></div>
-        <p className="summary-security-note"><ShieldCheck size={18} aria-hidden="true" />Compra de demostración. Sin cobros ni envíos reales.</p>
+        <div className="summary-total-row"><strong>Total con IVA</strong><strong className="summary-total-amount">{formatPrice(total)}</strong></div>
+        <p className="summary-security-note"><ShieldCheck size={18} aria-hidden="true" />Este pedido no genera cargos ni envíos.</p>
       </aside>
     </div>
   </>;

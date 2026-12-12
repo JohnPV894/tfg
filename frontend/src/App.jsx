@@ -10,6 +10,7 @@ import CartPage from './pages/CartPage';
 import FavoritesPage from './pages/FavoritesPage';
 import ProfilePage from './pages/ProfilePage';
 import AuthPage from './pages/AuthPage';
+import AyudaPage from './pages/AyudaPage';
 import LegalPage, { legalTitles } from './pages/LegalPage';
 import { requestAuth } from './services/authService';
 import { SavedProductsProvider } from './services/SavedProducts';
@@ -43,6 +44,10 @@ export default function App() {
     showNotice(String(title).replace(/\s*\(.*\)/, '').replace(/visual/gi, '').trim(),
       'Esta función todavía está en desarrollo. No se han guardado datos ni realizado ninguna compra.');
   }, [showNotice]);
+  function confirmarCuentaEliminada() {
+    setUser(null);
+    showNotice('Cuenta eliminada', 'Tu cuenta se eliminó.');
+  }
   useEffect(() => () => clearTimeout(timer.current), []);
 
   return (
@@ -68,10 +73,11 @@ export default function App() {
               element={<CartPage key={user?.id} onDemoAction={handleAction} usuario={user} alVencerSesion={() => setUser(null)} />}
             />
             <Route path="/favoritos" element={<FavoritesPage onDemoAction={handleAction} />} />
+            <Route path="/ayuda" element={<AyudaPage />} />
             <Route path="/perfil/pedidos/:pedidoId" element={<ProfilePage key={user?.id} user={user} onSessionChange={setUser} />} />
             <Route
               path="/perfil/:section?"
-              element={<ProfilePage key={user?.id} user={user} onSessionChange={setUser} />}
+              element={<ProfilePage key={user?.id} user={user} onSessionChange={setUser} alEliminarCuenta={confirmarCuentaEliminada} />}
             />
             <Route
               path="/acceso"
@@ -84,7 +90,7 @@ export default function App() {
           </Routes>
         </main>
 
-        <Footer onDemoAction={handleAction} />
+        <Footer />
         <DemoNoticeToast notice={notice} onClose={() => { clearTimeout(timer.current); setNotice(null); }} />
       </div>
       </SavedProductsProvider>

@@ -1,25 +1,26 @@
 :root {
-  /* Paleta principal del proyecto */
-  --color-navy: #00204a;
-  --color-navy-deep: #001736;
-  --color-blue: #005792;
-  --color-blue-hover: #004675;
-  --color-cyan: #00bbf0;
+  /* Identidad del logotipo Bituno */
+  --color-tinta: #08151e;
+  --color-tinta-profunda: #06121a;
+  --color-acento: #006f63;
+  --color-acento-hover: #00564d;
+  --color-acento-claro: #a9e3d7;
+  --color-borde-acento: #91c3b9;
   --color-amber: #fdb44b;
   --color-amber-hover: #e8a038;
 
   /* Neutros básicos */
   --color-white: #ffffff;
-  --color-bg: #fafafa;
+  --color-bg: #f4f7f6;
   --color-surface: #ffffff;
-  --color-surface-alt: #f8f9fb;
-  --color-border: #d5dce4;
-  --color-border-strong: #b8c4d1;
+  --color-surface-alt: #e8f4f0;
+  --color-border: #d7e2df;
+  --color-border-strong: #aebfba;
 
   /* Texto */
-  --color-text: #1f2937;
-  --color-text-muted: #556274;
-  --color-text-light: #7c8798;
+  --color-text: var(--color-tinta);
+  --color-text-muted: #4b5c5b;
+  --color-text-light: #566666;
 
   /* Estados */
   --color-success: #166534;
@@ -28,7 +29,7 @@
   --color-danger-bg: #fee2e2;
 
   /* Radios y layout sencillos */
-  --radius-sm: 4px;
-  --radius-md: 6px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
   --container-max: 1240px;
 }

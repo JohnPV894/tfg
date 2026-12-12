@@ -118,6 +118,14 @@ export default function ProductDetailPage({ onDemoAction, user }) {
           <span aria-current="page">{product.name}</span>
         </nav>
 
+        <header className="detail-heading">
+          <div className="detail-info__top">
+            {product.category && <Link to={categoryUrl(product.category)} className="detail-category-chip">{product.category}</Link>}
+            <RatingStars rating={product.rating} reviewsCount={product.reviewsCount} />
+          </div>
+          <h1>{product.name}</h1>
+        </header>
+
         <div className="detail-main-card">
           {/* Galería / imagen principal */}
           <div className="detail-gallery">
@@ -130,13 +138,22 @@ export default function ProductDetailPage({ onDemoAction, user }) {
               )}
             </div>
 
-            <div className="detail-gallery__stage">
+            <div className="detail-gallery__stage" key={product.id}>
               <img
+                className="detail-gallery__fondo"
+                src={product.image}
+                alt=""
+                onError={(event) => { event.currentTarget.hidden = true; }}
+              />
+              <img
+                className="detail-gallery__foto"
                 src={product.image}
                 alt={product.name}
-                onError={(e) => {
-                  e.currentTarget.onerror = null;
-                  e.currentTarget.src = '/images/products/unavailable.svg';
+                onError={(event) => {
+                  const imagen = event.currentTarget;
+                  if (!imagen.src.endsWith('/images/products/unavailable.svg')) {
+                    imagen.src = '/images/products/unavailable.svg';
+                  }
                 }}
               />
             </div>
@@ -149,15 +166,6 @@ export default function ProductDetailPage({ onDemoAction, user }) {
 
           {/* Información de compra y especificaciones clave */}
           <div className="detail-info">
-            <div className="detail-info__top">
-              <span className="detail-category-chip">{product.category}</span>
-              <RatingStars
-                rating={product.rating}
-                reviewsCount={product.reviewsCount}
-              />
-            </div>
-
-            <h1>{product.name}</h1>
             <p className="detail-short-desc">{description}</p>
 
             {Array.isArray(product.highlights) && product.highlights.length > 0 && (
@@ -223,7 +231,7 @@ export default function ProductDetailPage({ onDemoAction, user }) {
 
                 <button
                   type="button"
-                  className="btn btn-accent"
+                  className="btn btn-outline"
                   onClick={() =>
                     onDemoAction?.(
                       'Compra rápida (visual)',
@@ -239,7 +247,7 @@ export default function ProductDetailPage({ onDemoAction, user }) {
                 <button
                   type="button"
                   aria-pressed={isFavorite}
-                  aria-label={`Favorito: ${product.name}`}
+                  aria-label={`${isFavorite ? 'Quitar de favoritos' : 'Guardar en favoritos'}: ${product.name}`}
                   onClick={() => toggleFavorite(product)}
                 >
                   <Heart size={15} fill={isFavorite ? 'currentColor' : 'none'} />

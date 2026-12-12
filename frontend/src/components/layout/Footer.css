@@ -4,9 +4,9 @@
 }
 
 .footer-trust-bar {
-  background: var(--color-blue);
+  background: var(--color-acento);
   padding: 14px 0;
-  border-top: 1px solid var(--color-cyan);
+  border-top: 1px solid var(--color-acento-claro);
 }
 
 .footer-trust-bar__grid {
@@ -35,11 +35,12 @@
 .trust-item span {
   display: block;
   font-size: 0.76rem;
-  color: #dbeafe;
+  color: var(--color-acento-claro);
 }
 
 .footer-main {
-  background: var(--color-navy);
+  background: var(--color-surface-alt);
+  border-top: 1px solid var(--color-border);
   padding: 28px 0 24px;
 }
 
@@ -56,31 +57,16 @@
   margin-bottom: 10px;
 }
 
-.footer-logo__mark {
-  width: 30px;
-  height: 30px;
-  border-radius: var(--radius-sm);
-  background: var(--color-blue);
-  color: var(--color-white);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.footer-logo__name {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--color-white);
-}
-
-.footer-logo__name span {
-  color: var(--color-cyan);
+.footer-logo__image {
+  width: clamp(10rem, 18vw, 14rem);
+  max-width: 100%;
+  height: auto;
 }
 
 .footer-brand-desc {
   margin: 0 0 12px;
   font-size: 0.84rem;
-  color: #b7c6d8;
+  color: var(--color-text-muted);
 }
 
 .footer-demo-pill {
@@ -89,14 +75,14 @@
   font-weight: 600;
   padding: 4px 8px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--color-cyan);
-  color: var(--color-cyan);
+  border: 1px solid var(--color-borde-acento);
+  color: var(--color-acento-hover);
 }
 
 .footer-col h4 {
   margin: 0 0 10px;
   font-size: 0.92rem;
-  color: var(--color-white);
+  color: var(--color-tinta);
 }
 
 .footer-col ul {
@@ -113,7 +99,7 @@
   background: transparent;
   border: none;
   padding: 0;
-  color: #b7c6d8;
+  color: var(--color-text-muted);
   font-size: 0.84rem;
   text-align: left;
   cursor: pointer;
@@ -121,7 +107,7 @@
 
 .footer-col a:hover,
 .footer-btn-link:hover {
-  color: var(--color-cyan);
+  color: var(--color-acento-hover);
   text-decoration: underline;
 }
 
@@ -148,8 +134,8 @@
   flex: 1;
   min-width: 0;
   border-radius: var(--radius-sm);
-  border: 1px solid #355887;
-  background: #0a2d5c;
+  border: 1px solid #466365;
+  background: #153436;
   color: var(--color-white);
   padding: 7px 10px;
   font-size: 0.82rem;
@@ -161,8 +147,8 @@
 }
 
 .footer-bottom {
-  background: var(--color-navy-deep);
-  border-top: 1px solid #16325c;
+  background: var(--color-tinta-profunda);
+  border-top: 1px solid #263b3d;
   padding: 12px 0;
   font-size: 0.78rem;
   color: #94a3b8;

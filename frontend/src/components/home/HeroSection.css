@@ -16,8 +16,8 @@
   overflow: hidden;
   display: flex;
   align-items: center;
-  background: var(--color-navy);
-  border: 1px solid var(--color-blue);
+  background: var(--color-tinta);
+  border: 1px solid var(--color-acento);
 }
 
 .hero-main-banner__bg {
@@ -48,7 +48,7 @@
   align-items: center;
   gap: 5px;
   background: var(--color-amber);
-  color: var(--color-navy);
+  color: var(--color-tinta);
   font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -78,13 +78,13 @@
 }
 
 .hero-secondary-btn {
-  background: var(--color-blue);
+  background: var(--color-acento);
   color: var(--color-white);
-  border: 1px solid var(--color-cyan);
+  border: 1px solid var(--color-acento-claro);
 }
 
 .hero-secondary-btn:hover {
-  background: var(--color-blue-hover);
+  background: var(--color-acento-hover);
 }
 
 .hero-metrics {
@@ -102,7 +102,7 @@
 }
 
 .hero-metric svg {
-  color: var(--color-cyan);
+  color: var(--color-acento-claro);
 }
 
 /* Cajas laterales simples */
@@ -121,9 +121,9 @@
 }
 
 .hero-side-card--config {
-  background: var(--color-blue);
+  background: var(--color-acento);
   color: var(--color-white);
-  border: 1px solid var(--color-navy);
+  border: 1px solid var(--color-tinta);
 }
 
 .hero-side-card--config h3 {
@@ -150,13 +150,13 @@
   text-transform: uppercase;
   padding: 2px 7px;
   border-radius: var(--radius-sm);
-  background: var(--color-navy);
-  color: var(--color-cyan);
+  background: var(--color-tinta);
+  color: var(--color-acento-claro);
 }
 
 .hero-side-pill--amber {
   background: var(--color-amber);
-  color: var(--color-navy);
+  color: var(--color-tinta);
 }
 
 .hero-side-card__icon {
@@ -189,7 +189,7 @@
 
 .hero-discount-chip {
   background: var(--color-amber);
-  color: var(--color-navy);
+  color: var(--color-tinta);
   font-size: 0.72rem;
   font-weight: 700;
   padding: 2px 6px;
@@ -226,14 +226,14 @@
   font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
-  color: var(--color-blue);
+  color: var(--color-acento);
 }
 
 .spotlight-product-box__info h4 {
   margin: 2px 0 4px;
   font-size: 0.88rem;
   line-height: 1.25;
-  color: var(--color-navy);
+  color: var(--color-tinta);
 }
 
 .spotlight-product-box__prices {
@@ -244,7 +244,7 @@
 
 .spotlight-product-box__prices strong {
   font-size: 1.05rem;
-  color: var(--color-navy);
+  color: var(--color-tinta);
 }
 
 .spotlight-product-box__prices span {
@@ -256,7 +256,7 @@
 .spotlight-placeholder h4 {
   margin: 10px 0 4px;
   font-size: 0.9rem;
-  color: var(--color-navy);
+  color: var(--color-tinta);
 }
 
 .spotlight-placeholder p {

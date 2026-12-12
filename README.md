@@ -41,6 +41,8 @@ GRANT SELECT, INSERT, UPDATE ON corebyte_dolibar.corebyte_pedidos TO 'corebyte_a
 
 Aplica `backend/sql/010-datos-de-cuenta.sql` antes de iniciar la versión que incorpora el nick y la fecha de nacimiento. Ambos campos son opcionales. En `/perfil/mi-cuenta`, el cliente puede editar sus datos y cambiar su contraseña con la contraseña actual. El cambio conserva la sesión actual, cierra las demás e invalida los enlaces de recuperación pendientes.
 
+Aplica `backend/sql/011-eliminacion-de-cuenta.sql` para habilitar la eliminación de cuentas desde el perfil. La migración conserva los pedidos y permite desvincularlos cuando el cliente elimina su cuenta.
+
 La confirmación de una compra simulada requiere iniciar sesión. El backend verifica los precios y las existencias en Dolibarr y guarda una copia de los productos, el total y las direcciones del pedido. En `/perfil/pedidos`, cada cliente puede ver sus pedidos y registrar una solicitud de devolución por pedido. Las solicitudes forman parte de la demostración.
 
 Cada compra nueva también crea un pedido en borrador en Dolibarr. En Gestión CoreByte, abre **Pedidos → Pedidos de la tienda** y busca la referencia de cliente `DEMO-…`. La tienda confirma el pedido cuando ambos registros se guardan en la base compartida.

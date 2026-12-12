@@ -11,6 +11,7 @@ import {
 import { requestAuth } from '../services/authService';
 import PasswordRecoveryForm from './PasswordRecoveryForm';
 import PrivacyNotice from '../components/common/PrivacyNotice';
+import MarcaBitUno from '../components/layout/MarcaBitUno';
 import './AuthPage.css';
 
 export default function AuthPage({ user, onSessionChange }) {
@@ -87,7 +88,7 @@ export default function AuthPage({ user, onSessionChange }) {
         </nav>
 
         <div className="auth-shell">
-          <aside className="auth-info-panel" aria-label="Tu cuenta en CoreByte">
+          <aside className="auth-info-panel" aria-label="Tu cuenta en BitUno">
             <ul className="auth-benefits">
               <li>
                 <User size={48} strokeWidth={1.5} aria-hidden="true" />
@@ -107,6 +108,7 @@ export default function AuthPage({ user, onSessionChange }) {
           </aside>
 
           <div className="auth-form-card">
+            <MarcaBitUno className="auth-logo" />
             {token || recovering || mode === 'forgot' ? (
               <PasswordRecoveryForm key={token || 'forgot'} token={token} onBack={leaveRecovery} onReset={finishReset} />
             ) : user === undefined ? (

@@ -91,17 +91,23 @@ function mapProduct(raw) {
   const categoryPath = note.match(/^Categoría:[ \t]*(.+)$/m)?.[1].trim();
   const [category, subcategory] = categoryPath?.split(' / ') ?? [];
   const id = String(raw.id ?? raw.rowid ?? '');
-  const price = asNumber(raw.price_ttc ?? raw.price);
+  const precioVenta = asNumber(raw.price_ttc ?? raw.price);
   const stock = asNumber(raw.stock_reel);
-  const oldPrice = asNumber(options.options_old_price);
 
-  if (!isProductId(id) || !raw.ref || !raw.label || !Number.isFinite(price)) {
+  if (!isProductId(id) || !raw.ref || !raw.label || !Number.isFinite(precioVenta)) {
     throw new DolibarrError('Dolibarr devolvió un producto sin identificador, referencia, nombre o precio válido.');
   }
   if (!Number.isFinite(stock)) {
     throw new DolibarrError('Dolibarr no devolvió el stock. Revisa el permiso de lectura de existencias.');
   }
 
+  const precioBase = Math.round(precioVenta * 100);
+  const precioOferta = Math.round(asNumber(options.options_precio_oferta) * 100);
+  const precioAnterior = Math.round(asNumber(options.options_old_price) * 100);
+  const ofertaWeb = precioOferta > 0 && precioOferta < precioBase;
+  const precioActual = ofertaWeb ? precioOferta : precioBase;
+  const referencia = ofertaWeb ? precioBase : precioAnterior;
+  const oldPrice = Number.isFinite(referencia) && referencia > precioActual ? referencia / 100 : null;
   const isFeatured = isEnabled(options.options_featured);
   return {
     _id: id,
@@ -110,8 +116,8 @@ function mapProduct(raw) {
     ref: raw.ref,
     name: raw.label,
     description: raw.description ?? '',
-    price,
-    oldPrice: Number.isFinite(oldPrice) && oldPrice > price ? oldPrice : null,
+    price: precioActual / 100,
+    oldPrice,
     brand: options.options_brand || brand || '',
     category: options.options_category || category || '',
     subcategory: options.options_subcategory || subcategory || '',
@@ -119,7 +125,7 @@ function mapProduct(raw) {
     stock: Math.max(0, stock),
     featured: isFeatured,
     isFeatured,
-    isOffer: Number.isFinite(oldPrice) && oldPrice > price,
+    isOffer: oldPrice !== null,
     rating: 0,
     reviewsCount: 0,
     specs: [],

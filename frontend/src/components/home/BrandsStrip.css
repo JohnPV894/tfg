@@ -17,7 +17,7 @@
 .brands-strip__header h3 {
   margin: 0;
   font-size: 1rem;
-  color: var(--color-navy);
+  color: var(--color-tinta);
 }
 
 .brands-strip__header span {
@@ -39,11 +39,11 @@
   background: var(--color-surface-alt);
   font-size: 0.82rem;
   font-weight: 700;
-  color: var(--color-navy);
+  color: var(--color-tinta);
 }
 
 .brand-pill:hover {
-  border-color: var(--color-blue);
+  border-color: var(--color-acento);
 }
 
 @media (max-width: 900px) {

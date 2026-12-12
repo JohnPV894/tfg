@@ -209,6 +209,29 @@ export async function removeSession(token, connection) {
   await (connection ?? getPool()).execute('DELETE FROM sessions WHERE token_hash = ?', [tokenHash(token)]);
 }
 
+export async function eliminarCuenta(usuarioId, datos, token) {
+  const clave = typeof datos?.contrasenaActual === 'string' ? datos.contrasenaActual : '';
+  if (!validPassword(clave)) throw new AuthError(400, 'Ingresa tu contraseña actual.');
+  if (!tokenPattern.test(token)) throw new AuthError(401, 'Inicia sesión para acceder a tu perfil.');
+
+  await withTransaction(async conexion => {
+    const [[cuenta]] = await conexion.execute(
+      'SELECT password_hash FROM users WHERE id = ? AND is_active = TRUE FOR UPDATE', [usuarioId],
+    );
+    const [[sesion]] = await conexion.execute(
+      'SELECT user_id FROM sessions WHERE token_hash = ? AND user_id = ? AND expires_at > UTC_TIMESTAMP() FOR UPDATE',
+      [tokenHash(token), usuarioId],
+    );
+    if (!cuenta || !sesion) throw new AuthError(401, 'Inicia sesión para acceder a tu perfil.');
+    if (!await verificarContrasena(clave, cuenta.password_hash)) {
+      throw new AuthError(400, 'La contraseña actual no es correcta.');
+    }
+
+    await conexion.execute('UPDATE corebyte_pedidos SET usuario_id = NULL WHERE usuario_id = ?', [usuarioId]);
+    await conexion.execute('DELETE FROM users WHERE id = ?', [usuarioId]);
+  });
+}
+
 export async function issuePasswordReset(body) {
   const email = emailAddress(body?.email);
   if (!email) return null;

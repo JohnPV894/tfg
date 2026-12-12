@@ -1,6 +1,6 @@
 export const tarjetasDePrueba = {
-  visa: 'Visa de prueba ···· 4242',
-  mastercard: 'Mastercard de prueba ···· 4444',
+  visa: 'Tarjeta Visa',
+  mastercard: 'Tarjeta Mastercard',
 };
 
 function claveDeTarjeta(usuario) {

@@ -8,7 +8,7 @@
 
 body {
   margin: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: Inter, 'Segoe UI', sans-serif;
   background-color: var(--color-bg);
   color: var(--color-text);
   line-height: 1.45;
@@ -71,7 +71,7 @@ img {
   margin: 0;
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--color-navy);
+  color: var(--color-tinta);
 }
 
 .section-badge {
@@ -79,7 +79,7 @@ img {
   align-items: center;
   gap: 4px;
   background: var(--color-amber);
-  color: var(--color-navy);
+  color: var(--color-tinta);
   font-size: 0.72rem;
   font-weight: 700;
   padding: 3px 8px;
@@ -92,11 +92,11 @@ img {
   gap: 5px;
   font-size: 0.88rem;
   font-weight: 600;
-  color: var(--color-blue);
+  color: var(--color-acento);
 }
 
 .section-link:hover {
-  color: var(--color-cyan);
+  color: var(--color-acento-hover);
   text-decoration: underline;
 }
 
@@ -114,17 +114,17 @@ img {
 }
 
 .btn-primary {
-  background-color: var(--color-blue);
+  background-color: var(--color-acento);
   color: var(--color-white);
 }
 
 .btn-primary:hover {
-  background-color: var(--color-blue-hover);
+  background-color: var(--color-acento-hover);
 }
 
 .btn-accent {
   background-color: var(--color-amber);
-  color: var(--color-navy);
+  color: var(--color-tinta);
 }
 
 .btn-accent:hover {
@@ -133,13 +133,17 @@ img {
 
 .btn-outline {
   background-color: var(--color-white);
-  color: var(--color-navy);
+  color: var(--color-tinta);
   border-color: var(--color-border-strong);
 }
 
 .btn-outline:hover {
-  border-color: var(--color-blue);
-  color: var(--color-blue);
+  border-color: var(--color-acento);
+  color: var(--color-acento);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease; }
 }
 
 .products-grid {
@@ -170,7 +174,7 @@ img {
   }
 }
 
-:focus-visible { outline: 2px solid var(--color-blue); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--color-acento); outline-offset: 3px; }
 button:disabled { cursor: not-allowed; opacity: .5; }
 .not-found { padding-top: 60px; padding-bottom: 60px; }
 .rating-empty { font-size: .76rem; color: var(--color-text-muted); }

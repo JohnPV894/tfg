@@ -3,7 +3,7 @@ export const searchableText = p => normalize([p.name, p.sku, p.brand, p.descript
 export const categoryUrl = (category = '', subcategory = '') => '/catalogo?' + new URLSearchParams({ ...(category && { category }), ...(subcategory && { subcategory }) });
 
 export function readFilters(params) {
-  return { q: params.get('q') || '', category: params.get('category') || '', subcategory: params.get('subcategory') || '', min: params.get('min') || '', max: params.get('max') || '', brands: params.getAll('brand'), specs: params.getAll('spec'), stock: params.get('stock') === '1', sort: params.get('sort') || 'relevancia' };
+  return { q: params.get('q') || '', category: params.get('category') || '', subcategory: params.get('subcategory') || '', min: params.get('min') || '', max: params.get('max') || '', brands: params.getAll('brand'), specs: params.getAll('spec'), stock: params.get('stock') === '1', oferta: params.get('oferta') === '1', sort: params.get('sort') || 'relevancia' };
 }
 
 export function filterProducts(products, filters) {
@@ -17,6 +17,7 @@ export function filterProducts(products, filters) {
       (!finite(filters.min) || p.price >= Number(filters.min)) &&
       (!finite(filters.max) || p.price <= Number(filters.max)) &&
       (!filters.stock || p.stock > 0) &&
+      (!filters.oferta || p.isOffer) &&
       (!filters.brands?.length || filters.brands.some(b => normalize(b) === normalize(p.brand))) &&
       (!filters.specs?.length || filters.specs.every(s => text.includes(normalize(s))));
   });
