@@ -12,6 +12,7 @@ import ProfilePage from './pages/ProfilePage';
 import AuthPage from './pages/AuthPage';
 import AyudaPage from './pages/AyudaPage';
 import LegalPage, { legalTitles } from './pages/LegalPage';
+import ContactPage from './pages/ContactPage';
 import { requestAuth } from './services/authService';
 import { SavedProductsProvider } from './services/SavedProducts';
 
@@ -74,6 +75,7 @@ export default function App() {
             />
             <Route path="/favoritos" element={<FavoritesPage onDemoAction={handleAction} />} />
             <Route path="/ayuda" element={<AyudaPage />} />
+            <Route path="/contacto" element={<ContactPage />} />
             <Route path="/perfil/pedidos/:pedidoId" element={<ProfilePage key={user?.id} user={user} onSessionChange={setUser} />} />
             <Route
               path="/perfil/:section?"

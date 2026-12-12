@@ -125,6 +125,7 @@ export default function LegalPage({ page }) {
               </li>
             ))}
           </ul>
+          <Link className="legal-page__contacto" to="/contacto">Contacto <ChevronRight size={16} aria-hidden="true" /></Link>
         </nav>
         <article className="legal-page__document" aria-label={title}>
           {usaDatosLegales && !datos && (

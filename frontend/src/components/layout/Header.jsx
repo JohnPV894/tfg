@@ -171,6 +171,8 @@ export default function Header({ onDemoAction, user }) {
                 {item.label}
               </Link>
             ))}
+            <Link to="/ayuda" className="category-nav-pill" onClick={() => setMobileNavOpen(false)}>Ayuda</Link>
+            <Link to="/contacto" className="category-nav-pill" onClick={() => setMobileNavOpen(false)}>Contacto</Link>
           </div>
 
         </div>

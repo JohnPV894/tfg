@@ -175,3 +175,8 @@
     grid-template-columns: 1fr;
   }
 }
+
+.footer-main__grid { grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: clamp(20px,4vw,48px); }
+.footer-col--location p { margin: 0 0 12px; color: var(--color-text-muted); font-size: .86rem; line-height: 1.7; }
+@media (max-width: 980px) { .footer-main__grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 580px) { .footer-main__grid { grid-template-columns: 1fr; } }

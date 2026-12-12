@@ -28,10 +28,16 @@ export default function Footer() {
             <ul>
               <li><Link to="/ayuda#preguntas-pedidos">Envíos y devoluciones</Link></li>
               <li><Link to="/ayuda">Preguntas frecuentes</Link></li>
+              <li><Link to="/contacto">Contacto</Link></li>
               <li><Link to="/aviso-legal">Aviso legal</Link></li>
               <li><Link to="/politica-de-privacidad">Política de privacidad</Link></li>
               <li><Link to="/politica-de-cookies">Política de cookies</Link></li>
             </ul>
+          </div>
+          <div className="footer-col footer-col--location">
+            <h4>Bituno en Vigo</h4>
+            <p>Vigo, Pontevedra<br />Galicia · España</p>
+            <span className="footer-demo-pill">Proyecto académico · datos de ejemplo</span>
           </div>
         </div>
       </div>

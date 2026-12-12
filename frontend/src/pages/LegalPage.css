@@ -90,7 +90,9 @@
 
 .legal-page__document > :first-child { margin-top: 0; }
 .legal-page__document > :last-child { margin-bottom: 0; }
-.legal-page__document ul { list-style: disc; padding-inline-start: 1.35rem; }
+.legal-page__document p,.legal-page__document ul,.legal-page__document dl { margin: .85rem 0; }
+.legal-page__document ul { padding-left: 1.3rem; }
+.legal-page__contacto { display: flex; justify-content: space-between; gap: .5rem; margin-top: .75rem; color: var(--color-acento-hover); }
 .legal-page__document li + li { margin-top: .75rem; }
 
 .legal-page__document dl {
